@@ -113,6 +113,12 @@ ns.modules = {
   { addon = "PadKeys_Debug", does = "Saves errors to SavedVariables (/pkdebug)" },
 }
 
+-- Your role, for the group frame layouts (PadKeys_Fade) and the
+-- consumables on the buff bar (PadKeys_Combat): "auto" is the role you
+-- hold in the group, else your talents (most points in Holy, Discipline
+-- or Restoration means healer). "healer" or "other" decides it yourself.
+ns.config.role = "auto"
+
 -- The look every PadKeys addon shares: black and white, one font. Roboto
 -- Condensed ExtraBold comes with PadKeys (Fonts/, SIL Open Font License);
 -- WoW's own fonts work too, e.g. "Fonts\\FRIZQT__.TTF" or

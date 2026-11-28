@@ -139,14 +139,13 @@ ns.config.fade = {
   -- one and at the left in the other, and pick one of them once. From
   -- then on the layout follows your role, out of combat: the role you
   -- hold in the group, else your talents (most points in Holy,
-  -- Discipline or Restoration means healer). role = "healer" or "other"
-  -- decides it yourself instead of "auto". Any other layout you pick is
-  -- left alone. The layouts themselves belong to wow-settings.
+  -- Discipline or Restoration means healer); role in PadKeys/Config.lua
+  -- decides it yourself. Any other layout you pick is left alone. The
+  -- layouts themselves belong to wow-settings.
   roles = {
     enabled = true,
     healer_layout = "Healer",
     other_layout = "Damage",
-    role = "auto",
     announce = true,     -- a chat line when it switches
   },
 }

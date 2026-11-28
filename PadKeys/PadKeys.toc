@@ -9,6 +9,7 @@
 Config.lua
 Theme.lua
 Skin.lua
+Role.lua
 Core.lua
 Layout.lua
 KeyMap.lua

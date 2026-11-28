@@ -506,11 +506,48 @@ local function has_buff(name, spell)
   return false
 end
 
--- Each consumable in your bags (once per item) whose buff you don't have.
+-- Whether `name` holds any of `parts`, ignoring case.
+local function holds(name, parts)
+  if not name then
+    return false
+  end
+  name = name:lower()
+  for _, part in ipairs(parts or {}) do
+    if name:find(part:lower(), 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Whether a consumable is for another role (cfg.consumables_skip): its
+-- use spell's description holds one of the words listed for your role
+-- (ns.is_healer). A description not loaded yet keeps it for now.
+local descriptions = {}
+local function for_other_role(spell, skip)
+  if not (spell and skip and skip[1]) then
+    return false
+  end
+  local text = descriptions[spell]
+  if not text then
+    local describe = C_Spell and C_Spell.GetSpellDescription or GetSpellDescription
+    text = describe and describe(spell)
+    if not text or text == "" then
+      return false
+    end
+    descriptions[spell] = text
+  end
+  return holds(text, skip)
+end
+
+-- Each consumable in your bags (once per item) whose buff you don't have,
+-- and that is for your role.
 local function consumable_rows(rows)
   if not cfg.consumables or not buffs_of("player") then
     return
   end
+  local roles = cfg.consumables_skip or {}
+  local skip = roles[ns.is_healer() and "healer" or "other"]
   local seen, counts, found = {}, {}, {}
   for bag = 0, NUM_BAG_SLOTS or 4 do
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
@@ -532,6 +569,7 @@ local function consumable_rows(rows)
               wanted = is_weapon(GetInventoryItemID("player", SLOTS[1].inv)) and
                 enchant_left(SLOTS[1]) == nil
             end
+            wanted = wanted and not for_other_role(spell, skip)
           end
           if wanted then
             found[#found + 1] = { id = id, icon = icon,
@@ -700,20 +738,6 @@ local function max_level()
     return GetMaxPlayerLevel and GetMaxPlayerLevel() or MAX_PLAYER_LEVEL
   end)
   return ok and level or 60
-end
-
--- Whether `name` holds any of `parts`, ignoring case.
-local function holds(name, parts)
-  if not name then
-    return false
-  end
-  name = name:lower()
-  for _, part in ipairs(parts or {}) do
-    if name:find(part:lower(), 1, true) then
-      return true
-    end
-  end
-  return false
 end
 
 -- The first item in your bags whose name holds any of `parts`: its name
