@@ -168,7 +168,7 @@ ns.config.readout = {
     gap = 3,
     point = "BOTTOMLEFT",
     x = 22,
-    y = 22,
+    y = 26,
     beside_buffs = true,
     countdown = true,
     countdown_size = 12,
@@ -207,7 +207,7 @@ ns.config.readout = {
   boss = true,
   boss_rows = 3,
   boss_x = -22,
-  boss_y = 22,
+  boss_y = 26,
 
   -- Your tracked buffs (Blizzard's Cooldown Manager, "Tracked Buffs")
   -- beside the mouse, while they are on you, with their time left. Pick
@@ -219,7 +219,8 @@ ns.config.readout = {
   buffs = true,
   buffs_point = "BOTTOMLEFT",
   buffs_x = 22,
-  buffs_y = 22,
+  -- Clear of the big cooldowns' row (34 px icons, centred on the pointer).
+  buffs_y = 26,
   buffs_scale = 0.8,
 
   -- Icon size and text size of the target cast and boss rows, and the
