@@ -58,6 +58,13 @@ ns.config.combat.buffs = {
   -- Consumables in your bags whose buff you don't have (elixirs, flasks,
   -- scrolls, Well Fed food, sharpening stones and oils), out of combat.
   consumables = true,
+  -- Consumables for another role are left out: those whose effect (the
+  -- item's "Use:" text) holds any of these words, for your role
+  -- (PadKeys/Config.lua, role: healer or not). Any case, English only.
+  consumables_skip = {
+    healer = { "Strength", "Agility", "Attack Power", "weapon damage" },
+    other = { "increases healing done" },  -- not "damage and healing"
+  },
   -- In combat, fade out the long buffs in Blizzard's buff frame (over 90
   -- seconds left as combat starts, or no duration) and weapon enchants,
   -- so it shows the short ones (LongBuffs.lua).
