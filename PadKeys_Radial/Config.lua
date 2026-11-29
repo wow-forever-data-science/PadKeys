@@ -75,19 +75,47 @@ ns.config.radial = {
     -- the inner ones, by direction (1 = E, counter-clockwise; segment =
     -- Bar 8 slot). Flick further out to cast one; where a direction has
     -- none, flicking far still casts the inner icon. {} for one ring.
-    -- Laid out for a shaman's totems (drag these onto Bar 8 in game):
-    --   inner: 1 E Magma, 2 NE Searing, 3 N Totemic Recall,
-    --          4 NW Call of the Elements (all four), 5 W Call of the
-    --          Ancestors, 6 SW Healing Stream, 7 S Strength of Earth,
-    --          8 SE Windfury
-    --   outer: slot 9 SE Grace of Air, 10 S Stoneskin, 11 SW Mana Spring
-    -- Utility totems (Earthbind, Grounding, Tremor, Totemic Projection) go
-    -- on Ctrl+Q E R T: Action Bar 4, slots 1-4.
+    -- The shaman totems in `place` below fit this: Windfury SE with Grace
+    -- of Air outside it, Strength of Earth S with Stoneskin, Healing
+    -- Stream SW with Mana Spring.
     third_outer = { [8] = 9, [7] = 10, [6] = 11 },
     -- Target markers 1-8: star, circle, diamond, triangle, moon, square,
     -- cross, skull; sent as marker_macro. Skull at the top.
     markers = { 6, 7, 8, 1, 2, 3, 4, 5 },
     marker_macro = "/tm %d",
+  },
+
+  -- Spells put on their bar slots at login and when you learn a spell or
+  -- rank (Place.lua), per class (UnitClass's English name): bar number as
+  -- Edit Mode names it, then slot = spell name. Spells you don't know yet
+  -- are skipped; a slot that holds its spell is left alone; anything else
+  -- on a listed slot is replaced. Out of combat only. Unlisted slots are
+  -- yours to fill by hand. {} for a class (or no entry) places nothing.
+  place = {
+    SHAMAN = {
+      -- Cmd+G (Action Bar 8). Slots 1-8 go E, NE, N, NW, W, SW, S, SE;
+      -- 9-11 are the small icons outside SE, S, SW (ring.third_outer).
+      [8] = {
+        "Magma Totem",            -- 1 E
+        "Searing Totem",          -- 2 NE
+        "Totemic Recall",         -- 3 N
+        "Call of the Elements",   -- 4 NW: drops all four
+        "Call of the Ancestors",  -- 5 W
+        "Healing Stream Totem",   -- 6 SW
+        "Strength of Earth Totem", -- 7 S
+        "Windfury Totem",         -- 8 SE
+        "Grace of Air Totem",     -- 9 outside SE
+        "Stoneskin Totem",        -- 10 outside S
+        "Mana Spring Totem",      -- 11 outside SW
+      },
+      -- Ctrl+Q E R T (Action Bar 4, slots 1-4): utility totems.
+      [4] = {
+        "Earthbind Totem",        -- Ctrl+Q
+        "Grounding Totem",        -- Ctrl+E
+        "Tremor Totem",           -- Ctrl+R
+        "Totemic Projection",     -- Ctrl+T
+      },
+    },
   },
 
   -- The consumables (G's outer ring, Items.lua). Each set is eight segments
