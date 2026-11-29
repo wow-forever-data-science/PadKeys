@@ -35,18 +35,19 @@ ns.config.combat.buffs = {
   enabled = true,
   -- Seconds left under which a buff shows (5 minutes).
   warn_at = 300,
-  -- Where the list sits: over the PadKeys bar, wherever you drag it, with
-  -- room for the combo pips between them (y: the icons' bottom over the
-  -- bar's top). Without PadKeys_Bar it goes to "center". Other choices:
+  -- Where the list sits: just over the first of these frames that shows,
+  -- wherever Edit Mode or a drag puts it (y: the icons' bottom over its
+  -- top). A shaman's totem bar, else the PadKeys bar (room for the combo
+  -- pips between them); with neither it goes to "center". Other choices:
   -- "center" puts its top x, y from the middle of the screen, e.g.
   -- y = -120; a frame's name without above puts it under that frame,
   -- e.g. "PlayerFrame" or "TargetFrame" (party and pet frames sit under
   -- the player frame, so it can cover them).
   -- x, y move it, in pixels (positive y is up).
-  anchor = "PadKeysBar",
+  anchor = { "MultiCastActionBarFrame", "PadKeysBar" },
   above = true,
   x = 0,
-  y = 26,
+  y = 20,
   icon_size = 32,
   size = 14,           -- the numbers on the icons
   max_rows = 10,       -- icons at most
