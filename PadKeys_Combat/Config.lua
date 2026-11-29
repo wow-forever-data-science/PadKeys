@@ -16,6 +16,10 @@ ns.config.combat = {
   fade_in = 0.15,
   hold = 0.8,
   fade_out = 0.6,
+  -- Blizzard's damage meter starts empty as you enter combat (Meter.lua):
+  -- all its sessions are cleared, so it shows this fight only. false keeps
+  -- them.
+  reset_meter = true,
 }
 
 -- Buff bar (Buffs.lua): out of combat, a row of icons for what's missing

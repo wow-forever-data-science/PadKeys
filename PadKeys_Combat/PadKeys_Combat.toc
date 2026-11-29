@@ -1,6 +1,6 @@
 ## Interface: 11507, 16001
 ## Title: PadKeys - Combat
-## Notes: Changes the UI when you enter and leave combat: a short "Combat" / "Out of Combat" text, and out of combat a list of missing or expiring long buffs for your class and group that fades out in combat. Needs PadKeys.
+## Notes: Changes the UI when you enter and leave combat: a short "Combat" / "Out of Combat" text, the damage meter cleared for each fight, and out of combat a list of missing or expiring long buffs for your class and group that fades out in combat. Needs PadKeys.
 ## Author: wow-forever-data-science
 ## Version: 0.2.0
 ## Dependencies: PadKeys
@@ -8,5 +8,6 @@
 
 Config.lua
 Combat.lua
+Meter.lua
 Buffs.lua
 LongBuffs.lua
