@@ -716,7 +716,7 @@ about a third of its size. The modifier you press with G picks the radial:
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
 - **Cmd+G for a shaman's totems**: the default `third_outer` (SE, S
   and SW outside) fits pairs of totems. Fill Action Bar 8 in game:
-  slot 1 (E) and 2 (NE) your fire totems, 3 (N) Totemic Recall, 4 (NW)
+  slot 1 (E) Magma, 2 (NE) Searing, 3 (N) Totemic Recall, 4 (NW)
   Call of the Elements, 5 (W) Call of the Ancestors, 6 (SW) Healing
   Stream, 7 (S) Strength of Earth, 8 (SE) Windfury; outside, slot 9 (SE)
   Grace of Air, 10 (S) Stoneskin, 11 (SW) Mana Spring. Utility totems

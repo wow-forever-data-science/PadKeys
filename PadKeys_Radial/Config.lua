@@ -76,7 +76,7 @@ ns.config.radial = {
     -- Bar 8 slot). Flick further out to cast one; where a direction has
     -- none, flicking far still casts the inner icon. {} for one ring.
     -- Laid out for a shaman's totems (drag these onto Bar 8 in game):
-    --   inner: 1 E / 2 NE fire totems (Fire Nova ...), 3 N Totemic Recall,
+    --   inner: 1 E Magma, 2 NE Searing, 3 N Totemic Recall,
     --          4 NW Call of the Elements (all four), 5 W Call of the
     --          Ancestors, 6 SW Healing Stream, 7 S Strength of Earth,
     --          8 SE Windfury
