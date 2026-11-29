@@ -38,7 +38,7 @@ error points at one part:
 | **PadKeys** | Key layout (action bars, movement, F interact, X sit, targeting keys), soft targeting, F1 key map, `/padkeys` | — |
 | **PadKeys_Cursor** | UI cursor (windows, unit frames, buffs) and NPC dialogs (F = A, Esc = B) | PadKeys |
 | **PadKeys_Auras** | Aura highlight on the mouse wheel: your target's nameplate auras (Cmd+wheel), your debuffs (Ctrl+wheel), next and previous | PadKeys |
-| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target the tank (C), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
+| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target yourself (C), the tank (Cmd+C) or set focus (Shift+C), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
 | **PadKeys_Radial** | Radials: actions with consumables on an outer ring (G, by combat), Bar 8 (Cmd+G), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
@@ -83,7 +83,7 @@ keyboard with each layer's keys. It's also published at
 | \` | Ally mode (F targets allies, Cmd+F inspects) | | |
 | Tab / Shift+Tab | Next / previous enemy | Ctrl+F | Last target |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous group member | Cmd+F | Last hostile target |
-| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise, consumables on the outer ring; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C | Target the tank |
+| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise, consumables on the outer ring; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C / Cmd+C / Shift+C | Target yourself / the tank / focus your target |
 | Z | Sheathe / draw weapon | Cmd / Ctrl + wheel | Target's next aura / your next debuff (wheel up: previous) |
 | Shift+\` | UI cursor | X | Sit / stand |
 | F1 | Key map | B | Bags, with the UI cursor inside |
@@ -215,10 +215,11 @@ enemy target stays until you change it.
 What you lose from WoW's defaults:
 - Q/E strafe (now A/D) and R reply to whisper (type `/r`);
 - T attack (soft targeting starts attacks), Z sheathe, and C character
-  window (it's on the Ctrl+G menu radial; PadKeys_Targeting puts the tank key there);
+  window (it's on the Ctrl+G menu radial; C now targets yourself, Cmd+C the tank);
 - G target last hostile (now Cmd+F) and Ctrl+Tab nearest friend (F in
   ally mode targets the ally you face);
-- F1–F5 targeting yourself and party members (F1 is now the key map);
+- F1–F5 targeting yourself and party members (F1 is now the key map; C
+  targets yourself);
 - Shift+1–4 jumping to bar pages 1–4 (Shift+5/6, Shift+mouse wheel and
   the page arrows still page the main bar).
 
@@ -475,7 +476,7 @@ In combat, the reminder turns on Blizzard's buff consolidation
 icon, so the buff frame shows the short ones (procs, cooldowns, debuffs are
 untouched). Your own setting comes back as you leave combat. The target
 frame's and nameplates' auras are Blizzard's protected frames, so they keep
-Blizzard's own filters; inspect them with PadKeys_Auras (C).
+Blizzard's own filters; inspect them with PadKeys_Auras (Cmd+wheel).
 
 Settings are under `ns.config.combat.buffs` in `PadKeys_Combat/Config.lua`:
 the 5-minute limit (`warn_at`), position (`anchor = "PlayerFrame"` puts it
@@ -665,7 +666,9 @@ won't either. Sizes, places and switches are in
 | F | Outside ally mode, in combat with a living enemy targeted: start your attack (hunters: Auto Shot; with a wand equipped: Shoot, also on a living enemy you target out of combat; `auto_shot = false` or `wand = false` in `PadKeys_Targeting/Config.lua` turns them off). Else a corpse or NPC you face: interact. Else, in ally mode, with an ally or enemy targeted: target the next ally in front of you. Else, in ally mode, the ally you face: target them. Else: interact (mailbox, herb, chest) |
 | F in ally mode, in a raid | Hold F and move the mouse a little, wherever it is: a white frame moves over Blizzard's raid frames, from the member you last picked (out of combat: your target). Release F to target that member; a tap targets the one it starts on. `raid.step` and `raid.dead_zone` in `PadKeys_Targeting/Config.lua` set how far the mouse moves per frame. In combat the start doesn't follow a target picked another way, and raid frames created mid-combat can't be picked until combat ends |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous party or raid member, in raid frame order |
-| C | Target the tank, also in combat (see below) |
+| C | Target yourself |
+| Shift+C | Focus: make your target your focus |
+| Cmd+C | Target the tank, also in combat (see below) |
 | Shift+F | Assist: target your target's target |
 | Ctrl+F | Last target |
 | Cmd+F | Last hostile target. In ally mode with a living ally targeted: inspect them |
@@ -674,7 +677,7 @@ The mode toggle and group cycling are secure buttons, so they work in
 combat: the toggle rebinds Tab and Shift+Tab, and group cycling picks the
 next group member that exists.
 
-**Target the tank (C).** C is the targeting key beside F; Shift+C and Ctrl+C are kept free for more targeting. Out of combat PadKeys works out who your
+**Target the tank (Cmd+C).** C is the targeting key beside F: C targets yourself, Shift+C sets your focus, Cmd+C targets the tank, and Ctrl+C is kept free for more targeting. Out of combat PadKeys works out who your
 tank is, first match wins: a member with the tank role (dungeon finder or
 the leader's pick) or the raid's main tank; else a member of level 40 or
 more who looks like a tank, by talents (most points in Protection, or
@@ -1065,10 +1068,11 @@ is loaded.
    shows whether the client sees one). With an enemy targeted, face an
    ally and cast a heal: it should land on the ally.
    **Tank key**: in a dungeon group, `/pktank` should name the tank and
-   why; C targets them, also in combat. In a group with no tank
+   why; Cmd+C targets them, also in combat. In a group with no tank
    role, at level 40+, it should find a Protection warrior or paladin or
    a Feral druid (give the inspects a few seconds). With no tank, target
-   an enemy that hits an ally: C should target that ally.
+   an enemy that hits an ally: Cmd+C should target that ally. C should
+   target yourself, Shift+C make your target your focus.
 
 **Stage 5: + PadKeys_Radial**
 
