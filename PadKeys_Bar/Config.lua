@@ -8,7 +8,7 @@ ns.config.bar = {
   -- the same point of the screen, plus an offset in pixels.
   point = "BOTTOM",
   x = 0,
-  y = 40,
+  y = 70,
   size = 44,          -- button width
   -- Button height as a share of the width: 1 is square. Icons are cropped
   -- to the middle band so they don't stretch.

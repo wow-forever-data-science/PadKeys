@@ -8,7 +8,7 @@ ns.config.combo = {
   -- PadKeys bar.
   point = "BOTTOM",
   x = 0,
-  y = 80,
+  y = 110,
   size = 18,          -- pip width
   height = 8,         -- pip height
   spacing = 3,        -- gap between pips

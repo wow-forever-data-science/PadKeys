@@ -35,14 +35,15 @@ ns.config.combat.buffs = {
   enabled = true,
   -- Seconds left under which a buff shows (5 minutes).
   warn_at = 300,
-  -- Where the list sits. "center": just below the middle of the screen,
-  -- under your character (the combat banner is above it). Or a frame's
+  -- Where the list sits. "center": its top x, y from the middle of the
+  -- screen; y = -220 is just above the combo pips and the PadKeys bar at
+  -- the bottom (the combat banner is above your character). Or a frame's
   -- name to sit under it, e.g. "PlayerFrame" or "TargetFrame" (party and
   -- pet frames sit under the player frame, so it can cover them).
   -- x, y move it, in pixels (positive y is up).
   anchor = "center",
   x = 0,
-  y = -120,
+  y = -220,
   icon_size = 32,
   size = 14,           -- the numbers on the icons
   max_rows = 10,       -- icons at most
