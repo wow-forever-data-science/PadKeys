@@ -1012,10 +1012,22 @@ local GAP = 4
 -- the icons' bottom y over its top), or under a frame (its top left at
 -- the frame's bottom left), offset by x, y. A named frame is looked up
 -- each time the bar is drawn, so one moved in Edit Mode or dragged is
--- followed. The icons hang down from the bar's top.
+-- followed; with a list of names, the first one shown. The icons hang
+-- down from the bar's top.
+local function anchor_frame()
+  local names = type(cfg.anchor) == "table" and cfg.anchor or { cfg.anchor }
+  for _, name in ipairs(names) do
+    local frame = name ~= "center" and _G[name]
+    if frame and frame:IsShown() then
+      return frame
+    end
+  end
+  return nil
+end
+
 local centered
 local function place()
-  local frame = cfg.anchor ~= "center" and _G[cfg.anchor]
+  local frame = anchor_frame()
   centered = not frame or cfg.above
   bar:ClearAllPoints()
   if frame and cfg.above then
