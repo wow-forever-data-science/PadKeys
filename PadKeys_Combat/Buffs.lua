@@ -540,14 +540,152 @@ local function for_other_role(spell, skip)
   return holds(text, skip)
 end
 
+-- --- Stat values, as Consumabuddy ranks them ---------------------------------
+
+-- LibForeverData-1.0 (embedded by Consumabuddy) holds each buff
+-- consumable's stats and a stat-value profile per class and spec. A
+-- consumable is for you when Consumabuddy would list it: among the best
+-- TOP of its section for your profile and level, with a score above 0
+-- (Core:Profile, Core:Score, Core:Ranked, Core:Shown). Without the
+-- library, or for an item it doesn't list, the words in consumables_skip
+-- decide instead.
+
+-- Talent tab assumed before the first point (Consumabuddy's startTree).
+local START_TREE = {
+  DRUID = 2, HUNTER = 1, MAGE = 3, PALADIN = 3, PRIEST = 3, ROGUE = 2,
+  SHAMAN = 2, WARLOCK = 1, WARRIOR = 1,
+}
+local CASTER_REFERENCE = { SpellDamage = true, HealingPower = true }
+local TOP = 5
+-- Enchant slots only some classes can use (Consumabuddy's slotClasses).
+local SLOT_CLASSES = {
+  ["Shield"] = { WARRIOR = true, PALADIN = true, SHAMAN = true },
+  ["Ranged weapon"] = { HUNTER = true, WARRIOR = true, ROGUE = true },
+  ["Two-hand weapon"] = { DRUID = true, HUNTER = true, MAGE = true, PALADIN = true,
+                          PRIEST = true, SHAMAN = true, WARLOCK = true, WARRIOR = true },
+}
+
+local stat_data, by_id
+local function consumable_data()
+  if stat_data == nil then
+    stat_data = LibStub and LibStub("LibForeverData-1.0", true) or false
+    by_id = {}
+    for _, item in ipairs(stat_data and stat_data.consumables or {}) do
+      by_id[item.id] = item
+    end
+  end
+  return stat_data or nil
+end
+
+-- Flagged as a healer (PadKeys/Config.lua role, or your group role): your
+-- class's healing profile. Otherwise your talents: the profile of the tree
+-- with the most points.
+local function stat_profile(data)
+  local _, class = UnitClass("player")
+  local trees = data.trees[class]
+  if not trees then
+    return nil
+  end
+  local by_talents = data.profiles[trees[ns.talent_tree() or START_TREE[class] or 1] or trees[1]]
+  if ns.flagged_healer() and not (by_talents and by_talents.reference == "HealingPower") then
+    for _, id in ipairs(data.classProfiles[class] or {}) do
+      local profile = data.profiles[id]
+      if profile and profile.reference == "HealingPower" then
+        return profile
+      end
+    end
+  end
+  return by_talents
+end
+
+-- Melee- or spell-only crit, hit and haste count only for the matching
+-- kind of profile (Consumabuddy's Core:StatWeight).
+local SPLIT = {
+  CritMelee = { "CritRating", false }, CritSpell = { "CritRating", true },
+  HitMelee = { "HitRating", false }, HitSpell = { "HitRating", true },
+  HasteMelee = { "HasteRating", false }, HasteSpell = { "HasteRating", true },
+}
+local function score(item, profile)
+  local weights = profile.weights or {}
+  local caster = CASTER_REFERENCE[profile.reference] or false
+  local total = 0
+  for stat, amount in pairs(item.stats or {}) do
+    local split = SPLIT[stat]
+    local weight
+    if split then
+      weight = split[2] == caster and weights[split[1]] or 0
+    else
+      weight = weights[stat] or 0
+    end
+    total = total + amount * weight
+  end
+  return total
+end
+
+-- The IDs Consumabuddy would list for `profile` at your level: per
+-- section the best TOP with a score above 0 (enchants: the best per
+-- slot). Remembered until the profile or level changes.
+local listed, listed_key
+local function listed_ids(data, profile)
+  local _, class = UnitClass("player")
+  local level = UnitLevel("player")
+  local key = tostring(profile) .. ":" .. level
+  if key == listed_key then
+    return listed
+  end
+  local ranked = {}
+  for _, item in ipairs(data.consumables) do
+    local allowed = not item.slot or not SLOT_CLASSES[item.slot] or
+                    SLOT_CLASSES[item.slot][class]
+    if allowed and item.level <= level then
+      ranked[item.section] = ranked[item.section] or {}
+      table.insert(ranked[item.section], { item = item, score = score(item, profile) })
+    end
+  end
+  listed, listed_key = {}, key
+  for section, list in pairs(ranked) do
+    table.sort(list, function(a, b)
+      if a.score ~= b.score then return a.score > b.score end
+      if a.item.level ~= b.item.level then return a.item.level > b.item.level end
+      return a.item.name < b.item.name
+    end)
+    local taken, slots = 0, {}
+    for _, entry in ipairs(list) do
+      if entry.score > 0 then
+        if section == "Enchants" then
+          if not slots[entry.item.slot or ""] then
+            slots[entry.item.slot or ""] = true
+            listed[entry.item.id] = true
+          end
+        elseif taken < TOP then
+          taken = taken + 1
+          listed[entry.item.id] = true
+        end
+      end
+    end
+  end
+  return listed
+end
+
+-- Whether a consumable is for you: Consumabuddy's list, else the words.
+local function for_you(id, spell, ids, skip)
+  if ids and by_id[id] then
+    return ids[id] == true
+  end
+  return not for_other_role(spell, skip)
+end
+
 -- Each consumable in your bags (once per item) whose buff you don't have,
--- and that is for your role.
+-- and that is for you.
 local function consumable_rows(rows)
   if not cfg.consumables or not buffs_of("player") then
     return
   end
   local roles = cfg.consumables_skip or {}
   local skip = roles[ns.is_healer() and "healer" or "other"]
+  local data = cfg.stat_values ~= false and consumable_data()
+  local profile = data and stat_profile(data)
+  local ids = profile and listed_ids(data, profile)
   local seen, counts, found = {}, {}, {}
   for bag = 0, NUM_BAG_SLOTS or 4 do
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
@@ -569,7 +707,7 @@ local function consumable_rows(rows)
               wanted = is_weapon(GetInventoryItemID("player", SLOTS[1].inv)) and
                 enchant_left(SLOTS[1]) == nil
             end
-            wanted = wanted and not for_other_role(spell, skip)
+            wanted = wanted and for_you(id, spell, ids, skip)
           end
           if wanted then
             found[#found + 1] = { id = id, icon = icon,

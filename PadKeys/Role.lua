@@ -33,11 +33,10 @@ local function tab_points(i)
   return points
 end
 
-local function healer_by_talents()
-  local _, class = UnitClass("player")
-  local trees = HEAL_TREES[class]
-  if not (trees and GetNumTalentTabs and GetTalentTabInfo) then
-    return false
+-- The talent tab with the most points, or nil before the first point.
+function ns.talent_tree()
+  if not (GetNumTalentTabs and GetTalentTabInfo) then
+    return nil
   end
   local best, best_points = nil, 0
   for i = 1, GetNumTalentTabs() do
@@ -46,10 +45,19 @@ local function healer_by_talents()
       best, best_points = i, points
     end
   end
-  return best ~= nil and trees[best] == true
+  return best
 end
 
-function ns.is_healer()
+local function healer_by_talents()
+  local _, class = UnitClass("player")
+  local trees = HEAL_TREES[class]
+  local best = ns.talent_tree()
+  return trees ~= nil and best ~= nil and trees[best] == true
+end
+
+-- true / false when you are flagged: ns.config.role, else the role you
+-- hold in the group; nil when neither says.
+function ns.flagged_healer()
   local role = ns.config.role
   if role == "healer" then
     return true
@@ -61,6 +69,14 @@ function ns.is_healer()
     return true
   elseif assigned == "TANK" or assigned == "DAMAGER" then
     return false
+  end
+  return nil
+end
+
+function ns.is_healer()
+  local flagged = ns.flagged_healer()
+  if flagged ~= nil then
+    return flagged
   end
   return healer_by_talents()
 end

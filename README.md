@@ -442,10 +442,14 @@ combat (`fade_in`).
   is used, a sharpening stone or oil goes on your main hand, a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
-- **Consumables for your role** only: healing, no Strength, Agility or
-  Attack Power elixirs, scrolls, food or sharpening stones; otherwise no
-  healing-only ones (`consumables_skip`; your role as for the group
-  frames, `role` in `PadKeys/Config.lua`).
+- **Consumables that are for you** only, as Consumabuddy lists them:
+  among the best 5 of their section for your stat-value profile and
+  level. Flagged as a healer (`role` in `PadKeys/Config.lua`, or your
+  group role): your class's healing profile; otherwise your talent tree
+  with the most points. Needs Consumabuddy loaded (`stat_values`); items
+  it doesn't list, or without it, go by the words in `consumables_skip`
+  (healer: no Strength, Agility or Attack Power; otherwise no
+  healing-only ones).
 - **Supplies**: ammo (always with `supplies.always`, yellow under 200), reagents for spells you know (soul shards,
   poisons and Flash Powder, Sacred Candles, Arcane Powder and Runes of
   Teleportation, Wild Thornroot, Symbols of Kings, an Ankh), and for hunters and
@@ -1431,11 +1435,13 @@ is loaded.
     an Eating and a Drinking icon with the seconds left, in grey, also
     in an inn. Stand up or get full: they go. If nothing shows, send
     `/run for i=1,40 do local a=C_UnitAuras.GetAuraDataByIndex("player",i,"HELPFUL") if a then print(a.name, a.duration) end end`.
-67. **Consumables by role**: with an Elixir of Ogre's Strength (or any
-    Strength or Agility consumable) in your bags, out of combat: with
-    Restoration talents (or the healer role) it is not on the buff bar;
-    with other talents it is. If a healing item still shows, send its
-    "Use:" line.
+67. **Consumables by role**: with Consumabuddy loaded and both an Elixir
+    of the Mongoose and a Greater Cleric's Elixir (or Sage's Tea) in your
+    bags, out of combat: with the healer role (`role = "healer"`) only the
+    healing one is on the buff bar; with `role = "auto"`, no group role
+    and Enhancement talents only the Mongoose. Each matches Consumabuddy's
+    list for that spec. If an item is missing that you expect, send its
+    name.
 
 68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
     Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury
