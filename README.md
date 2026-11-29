@@ -574,7 +574,8 @@ What changes fast, beside the mouse pointer, only while it matters:
 
 - a **ring** around the pointer, empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
-    **green** for a heal (or another helpful spell);
+    **green** for a heal (or another helpful spell). Blizzard's cast bar
+    never shows (`ring.hide_cast_bar`);
   - **glowing yellow** instead when the cast will land while one of your
     listed buffs (`ring.buffs`, spell IDs: Clearcasting, Elemental
     Mastery, Power Infusion, ...) is still on you. This is decided as the
@@ -1213,7 +1214,9 @@ is loaded.
 
 29. **Ring**: in combat, cast an instant: a faint white ring fills around
     the pointer with the global cooldown. Cast something with a cast time:
-    a blue ring fills over the cast, on a grey track; a heal fills it green. If it drains instead
+    a blue ring fills over the cast, on a grey track; a heal fills it
+    green. Blizzard's cast bar doesn't show, also after opening and
+    closing Edit Mode. If it drains instead
     of filling, set `ring.fill = false` and say so. Get a listed buff
     (e.g. Clearcasting) and cast while it's up: the ring is yellow and
     glows. If the

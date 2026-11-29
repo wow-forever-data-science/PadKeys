@@ -33,6 +33,10 @@ ns.config.readout = {
       16886,  -- Nature's Grace
     },
 
+    -- Blizzard's cast bar never shows: the ring shows your cast instead.
+    -- false leaves it as Edit Mode has it.
+    hide_cast_bar = true,
+
     -- Out of a cast, the global cooldown fills it faintly.
     gcd = true,
     gcd_color = { 1, 1, 1 },
