@@ -10,6 +10,9 @@
 -- snippet picks the set with the "items-pick" macro condition, which can
 -- change in combat (Ring.lua).
 --
+-- { spell = { name, ... } } holds a spell instead: the first of those you
+-- know (Astral Recall beside the Hearthstone).
+--
 -- { quest_items = true } is a segment of its own: shown while you carry a
 -- quest item with a use, it opens the bags that hold them (by /clicking
 -- Blizzard's bag buttons), and QuestItems.lua lights them up there.
@@ -135,6 +138,18 @@ local function pick(family, by_name, by_use)
   return nil
 end
 
+-- The first of `names` your spellbook knows: its ID and name.
+local function known_spell(names)
+  for _, name in ipairs(names) do
+    local info = C_Spell.GetSpellInfo(name)
+    local id = info and info.spellID
+    if id and C_SpellBook.IsSpellKnown(id) then
+      return id, info.name
+    end
+  end
+  return nil
+end
+
 -- Set names are lower-case letters, so a segment name can't be confused
 -- with another page's ("itemsfight3").
 local function set_names()
@@ -167,6 +182,10 @@ local function fill()
       local family = config.sets[set][i]
       local segment = "items" .. set .. i
       local id = not (family and family.quest_items) and pick(family, by_name, by_use)
+      local spell_id, spell_name
+      if family and family.spell then
+        spell_id, spell_name = known_spell(family.spell)
+      end
       if family and family.quest_items and quest.first then
         picks[set][i] = { id = quest.first, quest = quest.count,
                           name = format("Quest items (%d)", quest.count) }
@@ -176,6 +195,10 @@ local function fill()
         picks[set][i] = { id = id, name = GetItemInfo(id) }
         button:SetAttribute("*type-" .. segment, "macro")
         button:SetAttribute("*macrotext-" .. segment, "/use item:" .. id)
+      elseif spell_id then
+        picks[set][i] = { spell = spell_id, name = spell_name }
+        button:SetAttribute("*type-" .. segment, "macro")
+        button:SetAttribute("*macrotext-" .. segment, "/cast " .. spell_name)
       else
         button:SetAttribute("*type-" .. segment, nil)
         button:SetAttribute("*macrotext-" .. segment, nil)
@@ -227,7 +250,29 @@ local function item_cooldown(id)
   return { start, duration }, cooling
 end
 
+-- A spell's cooldown: Blizzard's duration object and its plain isActive.
+local function spell_entry(item)
+  local ok, cd = pcall(C_Spell.GetSpellCooldown, item.spell)
+  local cooling = ok and ns.cooling(cd, cd and cd.isOnGCD) and true or false
+  local usable, no_mana = C_Spell.IsSpellUsable(item.spell)
+  local tint = 1
+  if not is_secret(usable) and not usable then
+    tint = no_mana and 0.6 or 0.35
+  end
+  return {
+    icon = C_Spell.GetSpellTexture(item.spell),
+    label = item.name,
+    enabled = true,
+    cooldown = cooling and C_Spell.GetSpellCooldownDuration(item.spell) or nil,
+    cooling = cooling,
+    tint = tint,
+  }
+end
+
 local function entry(item)
+  if item.spell then
+    return spell_entry(item)
+  end
   if item.quest then
     return { icon = GetItemIcon(item.id), label = item.name, enabled = true,
              count = item.quest }
@@ -267,7 +312,8 @@ end
 local events = CreateFrame("Frame")
 for _, event in ipairs({ "PLAYER_LOGIN", "BAG_UPDATE_DELAYED",
                          "PLAYER_LEVEL_UP", "PLAYER_REGEN_ENABLED",
-                         "GET_ITEM_INFO_RECEIVED", "ACTIONBAR_SLOT_CHANGED" }) do
+                         "GET_ITEM_INFO_RECEIVED", "ACTIONBAR_SLOT_CHANGED",
+                         "SPELLS_CHANGED" }) do
   events:RegisterEvent(event)
 end
 local pending = false

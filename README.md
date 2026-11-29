@@ -779,8 +779,10 @@ in combat and another out of it:
   potion east, Limited Invulnerability Potion north-east, Swiftness
   Potion north, Free Action Potion north-west, bandage west, mana potion
   south-west, healthstone south, healing potion south-east.
-- **Out of combat**: drink, food, Hearthstone, bandage, and west, while
-  you carry quest items with a Use:, **quest items**: it opens the bags
+- **Out of combat**: drink east, food north-east, Hearthstone north,
+  Astral Recall north-west (shamans; a spell segment,
+  `{ spell = { ... } }`), bandage south-west, and west, while you carry
+  quest items with a Use:, **quest items**: it opens the bags
   holding them (all of them with Combined Bags on). In any open bag
   those items pulse with a gold border, however you opened it.
 
@@ -1193,7 +1195,9 @@ is loaded.
 
 26. **Items**: `/padkeys apply` (5 goes back to unbound). Out of combat,
     hold G: Action Bar 7 inside, and your drink, food, Hearthstone and
-    bandage on the outer ring, with counts. Flick a short way: an inner
+    bandage on the outer ring, with counts; as a shaman Astral Recall
+    north-west, beside the Hearthstone, greyed with its cooldown after
+    you use it. Flick a short way: an inner
     icon highlights; flick further: an outer one, with a white square.
     Release on the drink: you drink. Pull a mob and hold G: Action Bar 6
     inside, healing potion, healthstone and the rest outside. If you
