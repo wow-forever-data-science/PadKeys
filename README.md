@@ -43,7 +43,7 @@ error points at one part:
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
 | **PadKeys_Look** | Every font in the game in the theme font (Roboto Condensed), and chat windows on a black background | PadKeys |
-| **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
+| **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
 | **PadKeys_CombatText** | Small combat text: your hits scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
 | **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, a swing timer ring around it, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
@@ -417,6 +417,13 @@ Texts, size, position and timings are in
 
 It only sets a text's alpha, so it works in combat. Later this addon is
 meant to show boss timers or, in PvP, enemy cooldowns.
+
+### Damage meter per fight
+
+As you enter combat, Blizzard's damage meter is cleared (the same as its
+"Reset all sessions" menu entry), so it shows the fight you are in and,
+after it, that fight until the next one. `reset_meter = false` in
+`PadKeys_Combat/Config.lua` keeps all sessions.
 
 ### Buff bar
 
@@ -1119,7 +1126,9 @@ is loaded.
 **Stage 7: + PadKeys_Combat**
 
 16. **Banner**: pull a mob; "Combat" fades in and out, then "Out of
-    Combat" as it dies.
+    Combat" as it dies. With the damage meter open, pull a second mob: the
+    meter empties as combat starts and counts only that fight. If your
+    first hit is missing from it, say so.
 17. **Buff bar**: out of combat, cancel a buff you cast yourself: its
     icon shows with a red frame; hover it for its name; click it: you
     cast it and the icon goes. In a group where you cast a buff, the icon
