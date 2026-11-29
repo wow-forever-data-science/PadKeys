@@ -428,8 +428,8 @@ after it, that fight until the next one. `reset_meter = false` in
 ### Buff bar
 
 Long buffs matter before a pull, not during it. Out of combat, a row of
-icons low on the screen (just above the combo pips and the PadKeys bar)
-shows what needs doing; when nothing does, it
+icons just over the PadKeys bar (above the combo pips; it follows the
+bar when you drag it) shows what needs doing; when nothing does, it
 isn't there. Combat hides it at once, and it fades back in as you leave
 combat (`fade_in`).
 
