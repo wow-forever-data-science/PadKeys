@@ -251,8 +251,9 @@ ns.config.radial = {
     -- Page keys while it is open, also with a modifier held (Ctrl from
     -- Ctrl+G): scroll the mouse wheel. Add keys ("Q") to page with them too.
     page_keys = {
-      previous = { "MOUSEWHEELUP" },
-      next = { "MOUSEWHEELDOWN" },
+      -- The Ctrl variants win over PadKeys_Auras' Ctrl+wheel while it's open.
+      previous = { "MOUSEWHEELUP", "CTRL-MOUSEWHEELUP" },
+      next = { "MOUSEWHEELDOWN", "CTRL-MOUSEWHEELDOWN" },
     },
     -- The page it opens on.
     start_page = 2,
