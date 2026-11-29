@@ -9,9 +9,10 @@ b["`"] = "CLICK PadKeysAllyMode:LeftButton"
 -- frame order. All of these work in combat.
 b["CTRL-TAB"] = "CLICK PadKeysGroupCycle:LeftButton"
 b["CTRL-SHIFT-TAB"] = "CLICK PadKeysGroupCycle:RightButton"
--- Option+F: target your group's tank, in combat too (Tank.lua). On Windows,
--- where Alt is the base MOD (Cmd+F's spot), pick another key, e.g. "F2".
-b["ALT-F"] = "CLICK PadKeysTargetTank:LeftButton"
+-- C: target your group's tank, in combat too (Tank.lua). C is the
+-- targeting key next to F (auras moved to the mouse wheel); Shift+C and
+-- Ctrl+C are kept free for more targeting.
+b.C = "CLICK PadKeysTargetTank:LeftButton"
 
 -- The tank key, out of combat, first match wins: a member with the tank
 -- role or the raid's main tank; else a member of spec_level or more who

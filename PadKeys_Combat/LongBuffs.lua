@@ -18,7 +18,7 @@
 -- timed icon sets its own alpha every frame (Blizzard's expiry flash,
 -- AuraButtonMixin:OnUpdate), so a hook on each icon's SetAlpha puts a
 -- hidden one back to 0. Your auras can still be inspected with
--- PadKeys_Auras (Ctrl+C).
+-- PadKeys_Auras (Ctrl+wheel).
 
 local ns = PadKeys
 local cfg = ns.config.combat.buffs

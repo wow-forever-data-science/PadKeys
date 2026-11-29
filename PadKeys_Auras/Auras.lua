@@ -1,16 +1,18 @@
 -- Inspect auras with keys, in combat too (Config.lua):
 --
--- * C highlights your target's first aura (close to what its nameplate
---   shows: debuffs, then buffs); each press after that highlights the
---   next, wrapping around. A label above the nameplate names it and its
---   place ("Debuff 2/5"), and its tooltip shows (tooltip_on_step).
--- * Ctrl+C does the same for your own debuffs; the highlighted one is
+-- * Cmd+wheel down highlights your target's first aura (close to what its
+--   nameplate shows: debuffs, then buffs); each step after that
+--   highlights the next, wrapping around, and Cmd+wheel up the previous.
+--   A label above the nameplate names it and its place ("Debuff 2/5"),
+--   and its tooltip shows (tooltip_on_step).
+-- * Ctrl+wheel does the same for your own debuffs; the highlighted one is
 --   framed on its icon, with the label under it.
--- * Holding Shift+C shows the highlighted aura's tooltip (Blizzard's own,
---   GameTooltip:SetUnitAura).
--- * The highlight stays a few seconds after the last press, and the
---   tooltip a moment after Shift+C is let go; then both fade. A press
---   after the highlight has faded starts at the first aura again.
+-- * The "show highlighted aura" binding (unbound by default) shows the
+--   tooltip while held (Blizzard's own, GameTooltip:SetUnitAura).
+-- * The highlight stays a few seconds after the last step, and the
+--   tooltip a moment after that key is let go; then both fade. A step
+--   after the highlight has faded starts at the first aura (wheel down)
+--   or the last (wheel up) again.
 --
 -- In combat auras are secret to addons, so nothing here reads them. A
 -- hidden tooltip of our own is filled with each aura instead: it has lines
@@ -30,7 +32,9 @@ local c = ns.config.auras
 
 BINDING_HEADER_PADKEYS_AURAS = "PadKeys: auras"
 _G["BINDING_NAME_CLICK PadKeysAura:target"] = "Highlight target's next aura"
+_G["BINDING_NAME_CLICK PadKeysAura:target-back"] = "Highlight target's previous aura"
 _G["BINDING_NAME_CLICK PadKeysAura:mine"] = "Highlight your next debuff"
+_G["BINDING_NAME_CLICK PadKeysAura:mine-back"] = "Highlight your previous debuff"
 _G["BINDING_NAME_CLICK PadKeysAura:tooltip"] = "Show highlighted aura (hold)"
 
 -- The click's button name is the group.
@@ -72,6 +76,18 @@ local function first_from(g, from)
     local i = (from + step - 1) % #g.lists + 1
     if aura_at(g.unit, g.lists[i].filter, 1) then
       return i, 1
+    end
+  end
+end
+
+-- The last aura of g from list `from` backwards, wrapping around: list,
+-- place.
+local function last_from(g, from)
+  for step = 0, #g.lists - 1 do
+    local i = (from - step - 1) % #g.lists + 1
+    local n = count(g.unit, g.lists[i].filter)
+    if n > 0 then
+      return i, n
     end
   end
 end
@@ -220,17 +236,26 @@ local function fill_tooltip()
   end
 end
 
-local function highlight(group_name)
+-- back: the previous aura instead of the next.
+local function highlight(group_name, back)
   local g = GROUPS[group_name]
   if g.unit == "target" and not UnitExists("target") then
     close()
     ns.flash("No target.")
     return
   end
-  if group == group_name and list and
-     aura_at(g.unit, g.lists[list].filter, place + 1) then
+  local same = group == group_name and list
+  if back then
+    if same and place > 1 then
+      place = place - 1
+    elseif same then
+      list, place = last_from(g, list - 1)
+    else
+      group, list, place = group_name, last_from(g, #g.lists)
+    end
+  elseif same and aura_at(g.unit, g.lists[list].filter, place + 1) then
     place = place + 1
-  elseif group == group_name and list then
+  elseif same then
     list, place = first_from(g, list + 1)
   else
     group, list, place = group_name, first_from(g, 1)
@@ -314,7 +339,8 @@ events:SetScript("OnEvent", function(_, event, unit)
   end
 end)
 
--- The click's button name is the action; Shift+C acts on press and release.
+-- The click's button name is the action ("target", "target-back", ...);
+-- the tooltip key acts on press and release.
 local button = CreateFrame("Button", "PadKeysAura", UIParent)
 button:RegisterForClicks("AnyDown", "AnyUp")
 button:SetScript("OnClick", function(_, action, down)
@@ -324,7 +350,10 @@ button:SetScript("OnClick", function(_, action, down)
     else
       release_tooltip()
     end
-  elseif GROUPS[action] and down then
-    highlight(action)
+  elseif down then
+    local name = action:gsub("%-back$", "")
+    if GROUPS[name] then
+      highlight(name, name ~= action)
+    end
   end
 end)

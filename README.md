@@ -37,8 +37,8 @@ error points at one part:
 |---|---|---|
 | **PadKeys** | Key layout (action bars, movement, F interact, X sit, targeting keys), soft targeting, F1 key map, `/padkeys` | — |
 | **PadKeys_Cursor** | UI cursor (windows, unit frames, buffs) and NPC dialogs (F = A, Esc = B) | PadKeys |
-| **PadKeys_Auras** | Aura highlight: your target's nameplate auras (C), your debuffs (Ctrl+C); hold Shift+C for the tooltip | PadKeys |
-| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target the tank (Option+F), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
+| **PadKeys_Auras** | Aura highlight on the mouse wheel: your target's nameplate auras (Cmd+wheel), your debuffs (Ctrl+wheel), next and previous | PadKeys |
+| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target the tank (C), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
 | **PadKeys_Radial** | Radials: actions with consumables on an outer ring (G, by combat), Bar 8 (Cmd+G), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
@@ -83,8 +83,8 @@ keyboard with each layer's keys. It's also published at
 | \` | Ally mode (F targets allies, Cmd+F inspects) | | |
 | Tab / Shift+Tab | Next / previous enemy | Ctrl+F | Last target |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous group member | Cmd+F | Last hostile target |
-| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise, consumables on the outer ring; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C | Target's next debuff tooltip |
-| Z | Sheathe / draw weapon | Cmd / Shift / Ctrl+C | Target buff / your debuff / your buff |
+| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise, consumables on the outer ring; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C | Target the tank |
+| Z | Sheathe / draw weapon | Cmd / Ctrl + wheel | Target's next aura / your next debuff (wheel up: previous) |
 | Shift+\` | UI cursor | X | Sit / stand |
 | F1 | Key map | B | Bags, with the UI cursor inside |
 | Side mouse button (hold) | Blizzard's ping key: click a unit, a spot or a bar slot | | |
@@ -94,7 +94,7 @@ keyboard with each layer's keys. It's also published at
 | UI cursor | WASD / arrows move · F / Space click (uses a bag item) · Shift+F right-click · Ctrl+F pick up · Cmd+F buy a stack / create all / open all mail / apply talents or Legacy tree / create auction · Tab / Shift+Tab next / previous window · Esc leave |
 | Radials | point with the mouse (further out for G's consumables) · release G: run · Ctrl+G only: mouse wheel pages |
 | NPC dialog | W / S move to an option or reward · F choose, accept, continue, complete · Esc close |
-| Auras | C: target's first aura, then the next · Ctrl+C: your debuffs · hold Shift+C: tooltip |
+| Auras | Cmd+wheel: target's auras · Ctrl+wheel: your debuffs · down: next, up: previous |
 | Faded frames | hold `\`: show them all |
 
 ## Install
@@ -215,7 +215,7 @@ enemy target stays until you change it.
 What you lose from WoW's defaults:
 - Q/E strafe (now A/D) and R reply to whisper (type `/r`);
 - T attack (soft targeting starts attacks), Z sheathe, and C character
-  window (it's on the Ctrl+G menu radial; PadKeys_Auras takes Shift+C);
+  window (it's on the Ctrl+G menu radial; PadKeys_Targeting puts the tank key there);
 - G target last hostile (now Cmd+F) and Ctrl+Tab nearest friend (F in
   ally mode targets the ally you face);
 - F1–F5 targeting yourself and party members (F1 is now the key map);
@@ -665,7 +665,7 @@ won't either. Sizes, places and switches are in
 | F | Outside ally mode, in combat with a living enemy targeted: start your attack (hunters: Auto Shot; with a wand equipped: Shoot, also on a living enemy you target out of combat; `auto_shot = false` or `wand = false` in `PadKeys_Targeting/Config.lua` turns them off). Else a corpse or NPC you face: interact. Else, in ally mode, with an ally or enemy targeted: target the next ally in front of you. Else, in ally mode, the ally you face: target them. Else: interact (mailbox, herb, chest) |
 | F in ally mode, in a raid | Hold F and move the mouse a little, wherever it is: a white frame moves over Blizzard's raid frames, from the member you last picked (out of combat: your target). Release F to target that member; a tap targets the one it starts on. `raid.step` and `raid.dead_zone` in `PadKeys_Targeting/Config.lua` set how far the mouse moves per frame. In combat the start doesn't follow a target picked another way, and raid frames created mid-combat can't be picked until combat ends |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous party or raid member, in raid frame order |
-| Option+F | Target the tank, also in combat (see below) |
+| C | Target the tank, also in combat (see below) |
 | Shift+F | Assist: target your target's target |
 | Ctrl+F | Last target |
 | Cmd+F | Last hostile target. In ally mode with a living ally targeted: inspect them |
@@ -674,7 +674,7 @@ The mode toggle and group cycling are secure buttons, so they work in
 combat: the toggle rebinds Tab and Shift+Tab, and group cycling picks the
 next group member that exists.
 
-**Target the tank (Option+F).** Out of combat PadKeys works out who your
+**Target the tank (C).** C is the targeting key beside F; Shift+C and Ctrl+C are kept free for more targeting. Out of combat PadKeys works out who your
 tank is, first match wins: a member with the tank role (dungeon finder or
 the leader's pick) or the raid's main tank; else a member of level 40 or
 more who looks like a tank, by talents (most points in Protection, or
@@ -685,8 +685,7 @@ key targets that tank (a dead tank only out of combat, to resurrect
 them). With no tank found it targets the ally your enemy target is
 attacking, else the melee member with the most max health. `/pktank` says
 who it picks now; `tank.spec_level` in `PadKeys_Targeting/Config.lua`
-sets the level. On Windows Alt is the base modifier (Cmd+F's spot), so
-move the key there, e.g. to F2.
+sets the level.
 
 A macro can't do this: macro conditions don't know group roles or
 talents. The key stays within Blizzard's rules because the addon only
@@ -921,17 +920,21 @@ combat, so it switches off when combat starts.
 
 | Key | Does |
 |---|---|
-| C | Highlight your target's first aura and show its tooltip, then the next with each press: debuffs first, then buffs, wrapping around |
-| Ctrl+C | The same for your own debuffs |
-| Shift+C (hold) | Keep the highlighted aura's tooltip up |
+| Cmd+wheel down | Highlight your target's first aura and show its tooltip, then the next with each step: debuffs first, then buffs, wrapping around |
+| Cmd+wheel up | The same backwards, from the last aura |
+| Ctrl+wheel down / up | The same for your own debuffs |
+
+The plain wheel stays camera zoom. While the Ctrl+G menu is open,
+Ctrl+wheel pages it as before. "Show highlighted aura (hold)" is still in
+Key Bindings, unbound, for a key that keeps the tooltip up.
 
 A label names the highlighted aura and its place ("Debuff 2/5"): above
 your target's nameplate (under the target frame without one), or under
 your debuff's icon, which also gets a white frame. The highlight stays 12 s
-after the last press (with its tooltip; `tooltip_on_step = false` shows
-the tooltip only on Shift+C) and the tooltip 2 s after you let go of
-Shift+C; then
-they fade over 1 s. A press after that starts at the first aura again.
+after the last step (with its tooltip; `tooltip_on_step = false` shows
+the tooltip only on the hold key) and the tooltip 2 s after you let go of
+that key; then they fade over 1 s. A step after that starts at the first
+aura again (the last, scrolling up).
 Timings are in `PadKeys_Auras/Config.lua`.
 
 The auras are your target's: all its debuffs, then all its buffs (a
@@ -1044,11 +1047,11 @@ is loaded.
 
 **Stage 3: + PadKeys_Auras**
 
-8. **Auras in combat**: put a debuff on a mob and press C. The label above
-   its nameplate should name it ("Debuff 1/1"); C again steps on, Shift+C
-   held shows the tooltip, which stays 2 s after you let go and then
-   fades. On a mob that debuffs you, Ctrl+C should frame your debuff's
-   icon. Check that the label follows the nameplate and that the name
+8. **Auras in combat**: put a debuff on a mob and scroll down with Cmd
+   held. The label above its nameplate should name it ("Debuff 1/1") with
+   its tooltip; each notch steps on, Cmd+scroll up steps back. On a mob
+   that debuffs you, Ctrl+scroll should frame your debuff's icon. Open
+   Ctrl+G and scroll: the menu should still page. Check that the label follows the nameplate and that the name
    shows in combat.
 
 **Stage 4: + PadKeys_Targeting**
@@ -1062,10 +1065,10 @@ is loaded.
    shows whether the client sees one). With an enemy targeted, face an
    ally and cast a heal: it should land on the ally.
    **Tank key**: in a dungeon group, `/pktank` should name the tank and
-   why; Option+F targets them, also in combat. In a group with no tank
+   why; C targets them, also in combat. In a group with no tank
    role, at level 40+, it should find a Protection warrior or paladin or
    a Feral druid (give the inspects a few seconds). With no tank, target
-   an enemy that hits an ally: Option+F should target that ally.
+   an enemy that hits an ally: C should target that ally.
 
 **Stage 5: + PadKeys_Radial**
 

@@ -84,6 +84,8 @@ local function sections()
       "CLICK PadKeysGroupCycle:LeftButton", "Next group member")
     target_rows[#target_rows + 1] = action_row(
       "CLICK PadKeysGroupCycle:RightButton", "Previous group member")
+    target_rows[#target_rows + 1] = action_row(
+      "CLICK PadKeysTargetTank:LeftButton", "Target the tank")
   end
   target_rows[#target_rows + 1] = action_row("ASSISTTARGET")
   target_rows[#target_rows + 1] = action_row("TARGETLASTTARGET")
@@ -109,7 +111,9 @@ local function sections()
   end
   if loaded("PadKeys_Auras") then
     menu_rows[#menu_rows + 1] = action_row("CLICK PadKeysAura:target")
+    menu_rows[#menu_rows + 1] = action_row("CLICK PadKeysAura:target-back")
     menu_rows[#menu_rows + 1] = action_row("CLICK PadKeysAura:mine")
+    menu_rows[#menu_rows + 1] = action_row("CLICK PadKeysAura:mine-back")
     menu_rows[#menu_rows + 1] = action_row("CLICK PadKeysAura:tooltip")
   end
   menu_rows[#menu_rows + 1] = action_row("PADKEYS_KEYMAP")
