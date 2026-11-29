@@ -38,7 +38,7 @@ error points at one part:
 | **PadKeys** | Key layout (action bars, movement, F interact, X sit, targeting keys), soft targeting, F1 key map, `/padkeys` | — |
 | **PadKeys_Cursor** | UI cursor (windows, unit frames, buffs) and NPC dialogs (F = A, Esc = B) | PadKeys |
 | **PadKeys_Auras** | Aura highlight: your target's nameplate auras (C), your debuffs (Ctrl+C); hold Shift+C for the tooltip | PadKeys |
-| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
+| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target the tank (Option+F), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
 | **PadKeys_Radial** | Radials: actions with consumables on an outer ring (G, by combat), Bar 8 (Cmd+G), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
@@ -665,6 +665,7 @@ won't either. Sizes, places and switches are in
 | F | Outside ally mode, in combat with a living enemy targeted: start your attack (hunters: Auto Shot; with a wand equipped: Shoot, also on a living enemy you target out of combat; `auto_shot = false` or `wand = false` in `PadKeys_Targeting/Config.lua` turns them off). Else a corpse or NPC you face: interact. Else, in ally mode, with an ally or enemy targeted: target the next ally in front of you. Else, in ally mode, the ally you face: target them. Else: interact (mailbox, herb, chest) |
 | F in ally mode, in a raid | Hold F and move the mouse a little, wherever it is: a white frame moves over Blizzard's raid frames, from the member you last picked (out of combat: your target). Release F to target that member; a tap targets the one it starts on. `raid.step` and `raid.dead_zone` in `PadKeys_Targeting/Config.lua` set how far the mouse moves per frame. In combat the start doesn't follow a target picked another way, and raid frames created mid-combat can't be picked until combat ends |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous party or raid member, in raid frame order |
+| Option+F | Target the tank, also in combat (see below) |
 | Shift+F | Assist: target your target's target |
 | Ctrl+F | Last target |
 | Cmd+F | Last hostile target. In ally mode with a living ally targeted: inspect them |
@@ -672,6 +673,26 @@ won't either. Sizes, places and switches are in
 The mode toggle and group cycling are secure buttons, so they work in
 combat: the toggle rebinds Tab and Shift+Tab, and group cycling picks the
 next group member that exists.
+
+**Target the tank (Option+F).** Out of combat PadKeys works out who your
+tank is, first match wins: a member with the tank role (dungeon finder or
+the leader's pick) or the raid's main tank; else a member of level 40 or
+more who looks like a tank, by talents (most points in Protection, or
+Feral for druids), Bear or Dire Bear Form, or Righteous Fury, the most max
+health winning. Talents of other players come from an inspect, one member
+at a time out of combat, as inspecting them by hand does. In combat the
+key targets that tank (a dead tank only out of combat, to resurrect
+them). With no tank found it targets the ally your enemy target is
+attacking, else the melee member with the most max health. `/pktank` says
+who it picks now; `tank.spec_level` in `PadKeys_Targeting/Config.lua`
+sets the level. On Windows Alt is the base modifier (Cmd+F's spot), so
+move the key there, e.g. to F2.
+
+A macro can't do this: macro conditions don't know group roles or
+talents. The key stays within Blizzard's rules because the addon only
+decides out of combat, as raid frames assign their units; in combat it
+uses the same checks a `/target` macro could (does the unit exist, is it
+dead, is your target an enemy, who does it target).
 
 ## Radials (PadKeys_Radial)
 
@@ -1040,6 +1061,11 @@ is loaded.
    targeting settings in `wow-settings`; `/dump UnitName("softfriend")`
    shows whether the client sees one). With an enemy targeted, face an
    ally and cast a heal: it should land on the ally.
+   **Tank key**: in a dungeon group, `/pktank` should name the tank and
+   why; Option+F targets them, also in combat. In a group with no tank
+   role, at level 40+, it should find a Protection warrior or paladin or
+   a Feral druid (give the inspects a few seconds). With no tank, target
+   an enemy that hits an ally: Option+F should target that ally.
 
 **Stage 5: + PadKeys_Radial**
 
@@ -1408,5 +1434,8 @@ PadKeys.zip also carries SpellActivationOverlay unchanged, under its MIT
 licence; the rest of this section is about PadKeys.
 
 It only uses Blizzard's public UI API. Every key press does one thing, and
-nothing runs on its own, reads game memory or automates play. That's in
+nothing runs on its own, reads game memory or automates play. Keys that
+pick a unit in combat (the tank key, group cycling, raid picking) decide
+from macro conditions and from choices made out of combat, never from
+combat information a macro couldn't use. That's in
 line with Blizzard's UI Add-On Development Policy.

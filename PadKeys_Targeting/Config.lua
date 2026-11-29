@@ -9,6 +9,20 @@ b["`"] = "CLICK PadKeysAllyMode:LeftButton"
 -- frame order. All of these work in combat.
 b["CTRL-TAB"] = "CLICK PadKeysGroupCycle:LeftButton"
 b["CTRL-SHIFT-TAB"] = "CLICK PadKeysGroupCycle:RightButton"
+-- Option+F: target your group's tank, in combat too (Tank.lua). On Windows,
+-- where Alt is the base MOD (Cmd+F's spot), pick another key, e.g. "F2".
+b["ALT-F"] = "CLICK PadKeysTargetTank:LeftButton"
+
+-- The tank key, out of combat, first match wins: a member with the tank
+-- role or the raid's main tank; else a member of spec_level or more who
+-- looks like a tank (most talent points in Protection, or Feral for
+-- druids, from an inspect; or in Bear Form, Dire Bear Form or with
+-- Righteous Fury), the most max health winning. In combat it targets that
+-- tank, or without one the ally your enemy target attacks, else the melee
+-- member with the most max health. /pktank says who it picks now.
+ns.config.tank = {
+  spec_level = 40,
+}
 
 -- The Interact key (F), picked by what is around you, first match wins:
 --   1. outside ally mode, a living enemy targeted, in combat: start your

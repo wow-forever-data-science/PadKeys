@@ -96,7 +96,7 @@ ns.config = {
 ns.modules = {
   { addon = "PadKeys_Cursor", does = "UI cursor and NPC dialogs" },
   { addon = "PadKeys_Auras", does = "Aura highlight: target (C), yours (Ctrl+C), tooltip (Shift+C)" },
-  { addon = "PadKeys_Targeting", does = "Group cycling, F attacks or targets allies" },
+  { addon = "PadKeys_Targeting", does = "Group cycling, target the tank (Option+F), F attacks or targets allies" },
   { addon = "PadKeys_Radial", does = "Action ring (G, by combat), consumables (5), main menu (Ctrl+G)" },
   { addon = "PadKeys_Bar", does = "One bar that shows the layer you hold" },
   { addon = "PadKeys_Fade", does = "Blizzard's bars and frames fade in when you need them" },
