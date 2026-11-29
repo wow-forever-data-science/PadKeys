@@ -1006,13 +1006,21 @@ end
 local bar = CreateFrame("Frame", "PadKeysBuffReminder", UIParent,
                         "SecureHandlerStateTemplate")
 bar:SetSize(1, 1)
--- Centred under the middle of the screen, or under a frame (its top left
--- at the frame's bottom left), offset by x, y. A named frame is looked up
--- as the bar is set up, so one moved in Edit Mode is followed.
+local ICON = cfg.icon_size or 32
+local GAP = 4
+-- Centred under the middle of the screen, centred over a frame (above:
+-- the icons' bottom y over its top), or under a frame (its top left at
+-- the frame's bottom left), offset by x, y. A named frame is looked up
+-- each time the bar is drawn, so one moved in Edit Mode or dragged is
+-- followed. The icons hang down from the bar's top.
+local centered
 local function place()
   local frame = cfg.anchor ~= "center" and _G[cfg.anchor]
+  centered = not frame or cfg.above
   bar:ClearAllPoints()
-  if frame then
+  if frame and cfg.above then
+    bar:SetPoint("TOP", frame, "TOP", cfg.x, cfg.y + ICON)
+  elseif frame then
     bar:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", cfg.x, cfg.y)
   else
     bar:SetPoint("TOP", UIParent, "CENTER", cfg.x, cfg.y)
@@ -1022,9 +1030,6 @@ place()
 bar:SetFrameStrata("MEDIUM")
 bar:SetAlpha(0)
 RegisterStateDriver(bar, "visibility", "[combat] hide; show")
-
-local ICON = cfg.icon_size or 32
-local GAP = 4
 local buttons = {}
 
 local SHADES = {
@@ -1100,7 +1105,7 @@ local function draw(rows)
     local b = button(i)
     b.row = row
     b:ClearAllPoints()
-    if cfg.anchor == "center" then
+    if centered then
       b:SetPoint("TOPLEFT", bar, "TOP", -width / 2 + (i - 1) * (ICON + GAP), 0)
     else
       b:SetPoint("TOPLEFT", bar, "TOPLEFT", (i - 1) * (ICON + GAP), 0)
