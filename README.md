@@ -326,7 +326,10 @@ PadKeys_Fade keeps Blizzard's frames and makes them invisible instead:
   - the **quest tracker** for 5 seconds as you take a quest or an
     objective moves. The quest you just took, or whose objective just
     moved, goes to its top, tracked if it wasn't (PadKeys_Cursor,
-    `quest.newest_first`, `quest.progress_first`);
+    `quest.newest_first`, `quest.progress_first`). It is untracked again
+    after the flash (accepted) or 30 seconds after its last progress;
+    quests you shift-click in the quest log stay (`quest.accepted_for`,
+    `quest.progress_for`);
   - **chat** out of combat and while you type. In combat it fades, and
     comes back for 8 seconds on a whisper, party, raid or instance chat, a
     raid warning, or a boss's emote, yell or speech. Raid warnings and boss
@@ -1427,6 +1430,12 @@ is loaded.
     new rank: it replaces the old one on its slot. A totem missing from
     its slot that you know: send
     `/run local i=C_Spell.GetSpellInfo("Magma Totem") print(i and i.spellID, i and C_SpellBook.IsSpellKnown(i.spellID), GetActionInfo(169))`.
+70. **Quests untracked again**: accept a quest: the tracker flashes with
+    it on top, and 5 seconds later it is gone from the tracker. Kill a mob
+    for it: it is back on top; kill nothing for 30 seconds and it goes
+    again. Shift-click a quest in the quest log, progress it, wait 30
+    seconds: it stays. If a quest stays or goes at the wrong time, send
+    `/run for _,w in ipairs(QUEST_WATCH_LIST) do print(w.id, w.timer) end`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

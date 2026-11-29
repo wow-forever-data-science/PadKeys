@@ -114,4 +114,12 @@ ns.config.quest = {
   -- So does a quest whose objective just moved (a looted quest item, a
   -- kill), tracked if it wasn't.
   progress_first = true,
+  -- Seconds until the quest you just accepted is untracked again: it shows
+  -- while the tracker flashes (PadKeys_Fade, 5 s), then goes. false keeps
+  -- it tracked, as the game does.
+  accepted_for = 5,
+  -- Seconds after its last progress until a quest is untracked again; each
+  -- progress re-tracks it and starts over. false keeps it tracked. Quests
+  -- you track yourself (shift-click in the quest log) always stay.
+  progress_for = 30,
 }
