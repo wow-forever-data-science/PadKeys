@@ -158,6 +158,31 @@ local function ready(slot)
   return usable and not ns.cooling(cd, cd and cd.isOnGCD) and true or false
 end
 
+-- Whether action slot `slot` holds one of `names` (a set of lower-case
+-- spell names).
+local function holds(slot, names)
+  local ok, kind, id = pcall(GetActionInfo, slot or 0)
+  if not ok or kind ~= "spell" or is_secret(id) or not id then
+    return false
+  end
+  local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+  return name ~= nil and not is_secret(name) and names[name:lower()] or false
+end
+
+-- `spells` on a rule, as a set of lower-case names, made once.
+local spell_sets = {}
+local function spell_set(rule)
+  local set = spell_sets[rule]
+  if not set then
+    set = {}
+    for _, name in ipairs(rule.spells) do
+      set[name:lower()] = true
+    end
+    spell_sets[rule] = set
+  end
+  return set
+end
+
 local function combo(points)
   local ok, n = pcall(GetComboPoints, "player", "target")
   if not ok or n == nil or is_secret(n) then
@@ -209,6 +234,11 @@ end
 function ns.light_alpha(page, index, off, on)
   local rule = rule_for(page, index)
   if not rule then
+    return off
+  end
+  -- `spells`: lit only while the slot holds one of them.
+  if type(rule) == "table" and rule.spells and
+     not holds(ns.ring_slot and ns.ring_slot(page, index), spell_set(rule)) then
     return off
   end
   -- `hits`: also lit for a few seconds after heavy damage, as the

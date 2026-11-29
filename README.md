@@ -810,7 +810,9 @@ glows. By default:
   shows on cooldown too, greyed with a dark swipe and the seconds left;
   in combat the seconds need the item on an action bar as well (a hidden
   one is fine), as a bag item's cooldown is secret there;
-- on Action Bar 6: **slot 6** (south-west, a mana spell) under 25% mana;
+- on Action Bar 6: **slot 6** (south-west) under 25% mana, only while
+  it holds a mana spell (Evocation, Innervate, Life Tap, Mana Tide
+  Totem; `spells` in `lights`);
   **slot 7** (south, heal your pet), with a pulsing red frame, while
   your pet is under 35% or just took heavy damage, or with no pet out like the healthstone, for a
   second heal or defensive of your own; and **slot 8** (south-east, your
@@ -1198,9 +1200,10 @@ is loaded.
 28. **Lights**: put Mend Pet on Action Bar 6 slot 7. In combat, let your
     pet drop under 35%: its icon shows below the mouse, and its
     slice glows when you hold G. Dismiss the pet and drop under 50%
-    health: slot 7 lights for you instead. As a caster, drop under 25%
-    mana: slot 6 and the mana potion light south-west; as a warrior
-    slot 6 never lights. Drop under 50% health with a healthstone
+    health: slot 7 lights for you instead. As a mage, drop under 25%
+    mana with Evocation on slot 6: it and the mana potion light
+    south-west. With another spell there (Cure Disease), only the mana
+    potion lights; as a warrior slot 6 never lights. Drop under 50% health with a healthstone
     in your bags: it lights south on the outer ring; under 35% the healing
     potion south-east too. Take several quick hits: both light for 3 s. If
     neither ever lights, the health curve may need a different scale:
