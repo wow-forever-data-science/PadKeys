@@ -10,7 +10,7 @@
 -- * extra: Action Bar 7, slots 1-8, the same way;
 -- * third (Cmd+G): Action Bar 8, slots 1-8, the same way, with slots 9-12
 --   as small icons on an outer ring in the directions third_outer gives
---   (a shaman's totems: Strength of Earth inside, Stoneskin outside it); flick
+--   (a shaman's totems: Windfury inside, Grace of Air outside it); flick
 --   further to pick one, and where no outer icon is, the inner one runs;
 -- * markers (Shift+G): target markers, sent as /tm macros;
 -- * menu (Ctrl+G): Blizzard's main-menu entries (Menu.lua), several pages
