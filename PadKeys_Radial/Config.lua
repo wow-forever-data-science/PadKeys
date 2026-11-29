@@ -75,8 +75,8 @@ ns.config.radial = {
     -- the inner ones, by direction (1 = E, counter-clockwise; segment =
     -- Bar 8 slot). Flick further out to cast one; where a direction has
     -- none, flicking far still casts the inner icon. {} for one ring.
-    -- The shaman totems in `place` below fit this: Windfury SE with Grace
-    -- of Air outside it, Strength of Earth S with Stoneskin, Healing
+    -- The shaman totems in `place` below fit this: Strength of Earth SE
+    -- with Stoneskin outside it, Windfury S with Grace of Air, Healing
     -- Stream SW with Mana Spring.
     third_outer = { [8] = 9, [7] = 10, [6] = 11 },
     -- Target markers 1-8: star, circle, diamond, triangle, moon, square,
@@ -102,10 +102,10 @@ ns.config.radial = {
         "Call of the Elements",   -- 4 NW: drops all four
         "Call of the Ancestors",  -- 5 W
         "Healing Stream Totem",   -- 6 SW
-        "Strength of Earth Totem", -- 7 S
-        "Windfury Totem",         -- 8 SE
-        "Grace of Air Totem",     -- 9 outside SE
-        "Stoneskin Totem",        -- 10 outside S
+        "Windfury Totem",         -- 7 S
+        "Strength of Earth Totem", -- 8 SE
+        "Stoneskin Totem",        -- 9 outside SE
+        "Grace of Air Totem",     -- 10 outside S
         "Mana Spring Totem",      -- 11 outside SW
       },
       -- Ctrl+Q E R T (Action Bar 4, slots 1-4): utility totems and Recall.

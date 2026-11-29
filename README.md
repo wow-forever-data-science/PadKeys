@@ -722,9 +722,9 @@ about a third of its size. The modifier you press with G picks the radial:
   itself (`place` in `PadKeys_Radial/Config.lua`, at login and when you
   learn a spell or rank, out of combat). Action Bar 8: slot 1 (E) Magma,
   2 (NE) Searing, 3 (N) Totemic Projection, 4 (NW) Call of the Elements, 5
-  (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Strength of
-  Earth, 8 (SE) Windfury; outside, 9 (SE) Grace of Air, 10 (S)
-  Stoneskin, 11 (SW) Mana Spring. Action Bar 4 slots 1-4 (Ctrl+Q E R T):
+  (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Windfury, 8
+  (SE) Strength of Earth; outside, 9 (SE) Stoneskin, 10 (S) Grace of
+  Air, 11 (SW) Mana Spring. Action Bar 4 slots 1-4 (Ctrl+Q E R T):
   Earthbind, Grounding, Tremor, Totemic Recall. Spells you don't know
   yet are skipped; anything else on a listed slot is replaced, so change
   the list there rather than dragging. Other classes get a `place` entry
@@ -1418,11 +1418,10 @@ is loaded.
     with other talents it is. If a healing item still shows, send its
     "Use:" line.
 
-68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
-    Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury
-    shows south-east, Grace of Air smaller just outside it. Flick
-    south-east a little and release: Windfury; flick further: Grace of
-    Air. Flick far north (no outer icon there): the north icon still
+68. **Cmd+G outer ring (totems)**: as a shaman, hold Cmd+G: Strength of
+    Earth shows south-east, Stoneskin smaller just outside it; Windfury
+    south, Grace of Air outside it. Flick south-east a little and
+    release: Strength of Earth; flick further: Stoneskin. Flick far north (no outer icon there): the north icon still
     casts. Both work in combat. If the outer ring doesn't show, send
     `/run print(PadKeysRing:GetAttribute("third-outer"), PadKeysRing:GetAttribute("*action-thirdo8"))`.
 
