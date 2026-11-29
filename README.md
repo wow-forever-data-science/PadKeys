@@ -714,14 +714,17 @@ about a third of its size. The modifier you press with G picks the radial:
 - **The title names the bar**: an action page's title says which bar to
   fill, e.g. "Actions · Action Bar 6", "More actions · Action Bar 7",
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
-- **Cmd+G for a shaman's totems**: the default `third_outer` (SE, S
-  and SW outside) fits pairs of totems. Fill Action Bar 8 in game:
-  slot 1 (E) Magma, 2 (NE) Searing, 3 (N) Totemic Recall, 4 (NW)
-  Call of the Elements, 5 (W) Call of the Ancestors, 6 (SW) Healing
-  Stream, 7 (S) Strength of Earth, 8 (SE) Windfury; outside, slot 9 (SE)
-  Grace of Air, 10 (S) Stoneskin, 11 (SW) Mana Spring. Utility totems
-  (Earthbind, Grounding, Tremor, Totemic Projection) go on Ctrl+Q E R T,
-  Action Bar 4 slots 1-4.
+- **Cmd+G for a shaman's totems**: PadKeys puts them on their slots
+  itself (`place` in `PadKeys_Radial/Config.lua`, at login and when you
+  learn a spell or rank, out of combat). Action Bar 8: slot 1 (E) Magma,
+  2 (NE) Searing, 3 (N) Totemic Recall, 4 (NW) Call of the Elements, 5
+  (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Strength of
+  Earth, 8 (SE) Windfury; outside, 9 (SE) Grace of Air, 10 (S)
+  Stoneskin, 11 (SW) Mana Spring. Action Bar 4 slots 1-4 (Ctrl+Q E R T):
+  Earthbind, Grounding, Tremor, Totemic Projection. Spells you don't know
+  yet are skipped; anything else on a listed slot is replaced, so change
+  the list there rather than dragging. Other classes get a `place` entry
+  the same way.
 - **G follows the fight**: which page it opens is a macro condition,
   read on press (`main_pick = "[combat][harm,nodead] actions; [resting]
   town; extra"` under `ring` in `PadKeys_Radial/Config.lua`). Any page
@@ -1416,6 +1419,14 @@ is loaded.
     Air. Flick far north (no outer icon there): the north icon still
     casts. Both work in combat. If the outer ring doesn't show, send
     `/run print(PadKeysRing:GetAttribute("third-outer"), PadKeysRing:GetAttribute("*action-thirdo8"))`.
+
+69. **Totems placed by themselves**: as a shaman, log in: chat says
+    "PadKeys: placed ..." for each totem that moved, and Cmd+G shows Magma
+    east, Searing north-east and so on; Ctrl+Q casts Earthbind. Drag
+    another spell onto Bar 8 slot 1 and `/reload`: Magma is back. Learn a
+    new rank: it replaces the old one on its slot. A totem missing from
+    its slot that you know: send
+    `/run local i=C_Spell.GetSpellInfo("Magma Totem") print(i and i.spellID, i and C_SpellBook.IsSpellKnown(i.spellID), GetActionInfo(169))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
