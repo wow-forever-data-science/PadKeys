@@ -121,6 +121,8 @@ ns.config.radial = {
   -- The consumables (G's outer ring, Items.lua). Each set is eight segments
   -- (east, then counter-clockwise; false leaves one empty). A segment is a
   -- list of item names, best first: the first one in your bags is used.
+  -- { spell = { "Astral Recall" } } holds the first of those spells you
+  -- know instead of an item.
   -- { use = "Drink" } instead takes any item in your bags whose use is
   -- that spell (Drink, Food, First Aid for bandages), the highest item
   -- level your level allows. The picks are made out of combat, as your
@@ -148,14 +150,15 @@ ns.config.radial = {
           "Minor Healing Potion" },                                     -- SE
       },
       rest = {
-        { use = "Drink" },
-        { use = "Food" },
-        { "Hearthstone" },
-        { use = "First Aid" },
+        { use = "Drink" },                                       -- E
+        { use = "Food" },                                        -- NE
+        { "Hearthstone" },                                       -- N
+        -- NW: the shaman's second hearthstone, beside the first.
+        { spell = { "Astral Recall", "Ancestral Recall" } },
         -- W: while you carry quest items you can use, opens the bags
         -- holding them, with those items lit (QuestItems.lua).
         { quest_items = true },
-        false,
+        { use = "First Aid" },                                   -- SW
         false,
         false,
       },
