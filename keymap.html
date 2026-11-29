@@ -162,7 +162,7 @@ footer p { margin: 0; max-width: 75ch; }
           <p>Hold G, point with the mouse, release G. The modifier picks the radial; only plain G changes with combat.</p>
           <dl>
             <dt>G</dt><dd>Action Bar 6 in combat, Action Bar 7 out; consumables on the outer ring: flick further (in combat too)</dd>
-            <dt>Cmd+G</dt><dd>Action Bar 8, slots 1-8 (in combat too)</dd>
+            <dt>Cmd+G</dt><dd>Action Bar 8, slots 1-8, with slots 9-12 on a small outer ring (SE, S, SW; flick further), in combat too. Shaman totems</dd>
             <dt>Shift+G</dt><dd>Target markers (in combat too)</dd>
             <dt>Ctrl+G</dt><dd>Main menu; the mouse wheel pages it</dd>
           </dl>
@@ -258,7 +258,7 @@ const MAP = {
     ...bar("Action Bar 2", "Bar2"),
     F: { a: "Last hostile", c: "target", long: "Last hostile target; in ally mode, inspect your ally target" },
     C: { a: "Tank", c: "target", long: "Target the tank: tank role or main tank, else a tank by talents or form (level 40+), else the ally your enemy hits", combat: true },
-    G: { a: "Bar 8", c: "menu", long: "Action radial, Action Bar 8", hold: true, combat: true },
+    G: { a: "Bar 8", c: "menu", long: "Action radial, Action Bar 8 (9-12 outside SE, S, SW)", hold: true, combat: true },
   },
 };
 const LAYER_NAMES = { plain: "No modifier", shift: "Shift", ctrl: "Control", opt: "Option", cmd: "Command" };

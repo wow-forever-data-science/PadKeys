@@ -707,13 +707,21 @@ about a third of its size. The modifier you press with G picks the radial:
 | Key | Radial | In combat |
 |---|---|---|
 | G | In combat or with an enemy targeted, Action Bar 6, slots 1-8: drag spells, items and macros there. Resting in an inn or a city, the town page: Consumabuddy and town tracking. Otherwise Action Bar 7 (mount, food, buffs). Your consumables on a second ring outside (not on the town page): flick further to pick one | yes |
-| Cmd+G | Action Bar 8, slots 1-8, the same way | yes |
+| Cmd+G | Action Bar 8, slots 1-8, the same way, and slots 9-12 as small icons on a second ring outside chosen directions (`third_outer`; by default SE, S and SW): flick further to pick one. Where a direction has no outer icon, a far flick still picks the inner one | yes |
 | Shift+G | Target markers on your target, skull at the top | yes |
 | Ctrl+G | Blizzard's main-menu entries, three pages | yes |
 
 - **The title names the bar**: an action page's title says which bar to
   fill, e.g. "Actions · Action Bar 6", "More actions · Action Bar 7",
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
+- **Cmd+G for a shaman's totems**: the default `third_outer` (SE, S
+  and SW outside) fits pairs of totems. Fill Action Bar 8 in game:
+  slot 1 (E) and 2 (NE) your fire totems, 3 (N) Totemic Recall, 4 (NW)
+  Call of the Elements, 5 (W) Call of the Ancestors, 6 (SW) Healing
+  Stream, 7 (S) Strength of Earth, 8 (SE) Windfury; outside, slot 9 (SE)
+  Grace of Air, 10 (S) Stoneskin, 11 (SW) Mana Spring. Utility totems
+  (Earthbind, Grounding, Tremor, Totemic Projection) go on Ctrl+Q E R T,
+  Action Bar 4 slots 1-4.
 - **G follows the fight**: which page it opens is a macro condition,
   read on press (`main_pick = "[combat][harm,nodead] actions; [resting]
   town; extra"` under `ring` in `PadKeys_Radial/Config.lua`). Any page
@@ -1400,6 +1408,14 @@ is loaded.
     Restoration talents (or the healer role) it is not on the buff bar;
     with other talents it is. If a healing item still shows, send its
     "Use:" line.
+
+68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
+    Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury
+    shows south-east, Grace of Air smaller just outside it. Flick
+    south-east a little and release: Windfury; flick further: Grace of
+    Air. Flick far north (no outer icon there): the north icon still
+    casts. Both work in combat. If the outer ring doesn't show, send
+    `/run print(PadKeysRing:GetAttribute("third-outer"), PadKeysRing:GetAttribute("*action-thirdo8"))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
