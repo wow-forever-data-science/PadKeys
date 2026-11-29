@@ -98,7 +98,7 @@ ns.config.radial = {
       [8] = {
         "Magma Totem",            -- 1 E
         "Searing Totem",          -- 2 NE
-        "Totemic Recall",         -- 3 N
+        "Totemic Projection",     -- 3 N: moves your totems
         "Call of the Elements",   -- 4 NW: drops all four
         "Call of the Ancestors",  -- 5 W
         "Healing Stream Totem",   -- 6 SW
@@ -108,12 +108,12 @@ ns.config.radial = {
         "Stoneskin Totem",        -- 10 outside S
         "Mana Spring Totem",      -- 11 outside SW
       },
-      -- Ctrl+Q E R T (Action Bar 4, slots 1-4): utility totems.
+      -- Ctrl+Q E R T (Action Bar 4, slots 1-4): utility totems and Recall.
       [4] = {
         "Earthbind Totem",        -- Ctrl+Q
         "Grounding Totem",        -- Ctrl+E
         "Tremor Totem",           -- Ctrl+R
-        "Totemic Projection",     -- Ctrl+T
+        "Totemic Recall",         -- Ctrl+T: removes your totems
       },
     },
   },
