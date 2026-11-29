@@ -67,9 +67,17 @@ ns.config.combat.buffs = {
   -- Consumables in your bags whose buff you don't have (elixirs, flasks,
   -- scrolls, Well Fed food, sharpening stones and oils), out of combat.
   consumables = true,
-  -- Consumables for another role are left out: those whose effect (the
+  -- Only consumables that are for you, as Consumabuddy lists them: among
+  -- the best 5 of their section (elixirs, food, weapon buffs, ...) for
+  -- your stat-value profile and level, with a score above 0. Flagged as
+  -- a healer (PadKeys/Config.lua role, or your group role): your class's
+  -- healing profile; otherwise the profile of your talent tree with the
+  -- most points. Needs Consumabuddy (its LibForeverData-1.0); false, or
+  -- without it, uses consumables_skip below for everything.
+  stat_values = true,
+  -- Items Consumabuddy doesn't list: left out when their effect (the
   -- item's "Use:" text) holds any of these words, for your role
-  -- (PadKeys/Config.lua, role: healer or not). Any case, English only.
+  -- (healer or not). Any case, English only.
   consumables_skip = {
     healer = { "Strength", "Agility", "Attack Power", "weapon damage" },
     other = { "increases healing done" },  -- not "damage and healing"
