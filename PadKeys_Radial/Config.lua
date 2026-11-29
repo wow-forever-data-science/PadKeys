@@ -11,7 +11,7 @@ local ns = PadKeys
 -- keys never change.
 local b = ns.config.bindings
 b.G = "CLICK PadKeysRing:main"              -- Bar 6 in combat, Bar 7 out (main_pick), consumables outside
-b[ns.config.mod .. "G"] = "CLICK PadKeysRing:third" -- Action Bar 8, slots 1-8
+b[ns.config.mod .. "G"] = "CLICK PadKeysRing:third" -- Action Bar 8, slots 1-8 (9-12 outside: third_outer)
 -- Option+G is free on a Mac (on Windows Alt is the Cmd+G key above).
 if ns.config.mod ~= "ALT-" then
   b["ALT-G"] = false
@@ -71,6 +71,19 @@ ns.config.radial = {
     extra_first_slot = 157,
     -- The Cmd+G page: Action Bar 8 (MultiBar7) starts at slot 169.
     third_first_slot = 169,
+    -- Cmd+G's outer ring: Bar 8 slots 9-12 as smaller icons just outside
+    -- the inner ones, by direction (1 = E, counter-clockwise; segment =
+    -- Bar 8 slot). Flick further out to cast one; where a direction has
+    -- none, flicking far still casts the inner icon. {} for one ring.
+    -- Laid out for a shaman's totems (drag these onto Bar 8 in game):
+    --   inner: 1 E / 2 NE fire totems (Fire Nova ...), 3 N Totemic Recall,
+    --          4 NW Call of the Elements (all four), 5 W Call of the
+    --          Ancestors, 6 SW Healing Stream, 7 S Strength of Earth,
+    --          8 SE Windfury
+    --   outer: slot 9 SE Grace of Air, 10 S Stoneskin, 11 SW Mana Spring
+    -- Utility totems (Earthbind, Grounding, Tremor, Totemic Projection) go
+    -- on Ctrl+Q E R T: Action Bar 4, slots 1-4.
+    third_outer = { [8] = 9, [7] = 10, [6] = 11 },
     -- Target markers 1-8: star, circle, diamond, triangle, moon, square,
     -- cross, skull; sent as marker_macro. Skull at the top.
     markers = { 6, 7, 8, 1, 2, 3, 4, 5 },

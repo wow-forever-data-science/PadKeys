@@ -401,9 +401,15 @@ end
 -- Back inside the dead zone picks nothing, as Ring.lua's snippet does.
 function Wheel:track()
   local x, y = cursor()
-  self:select(ns.pick_index(x - self.origin_x, y - self.origin_y,
-                            ns.config.radial.dead_zone,
-                            self.two_rings and ns.wheel_outer_from() or nil))
+  local index = ns.pick_index(x - self.origin_x, y - self.origin_y,
+                              ns.config.radial.dead_zone,
+                              self.two_rings and ns.wheel_outer_from() or nil)
+  -- As Ring.lua's snippet does on Cmd+G: no outer icon, the inner one.
+  if index and index > SEGMENT_COUNT and self.outer_falls_back and
+     not (self.entries and self.entries[index]) then
+    index = index - SEGMENT_COUNT
+  end
+  self:select(index)
 end
 
 -- The picked entry's index, or nil.
@@ -426,6 +432,7 @@ function Wheel:open(title)
   self.title:SetText(title)
   self.current = nil
   self.two_rings = false
+  self.outer_falls_back = false
   for i = SEGMENT_COUNT + 1, 2 * SEGMENT_COUNT do
     self.segments[i].lit:SetAlpha(0)
   end

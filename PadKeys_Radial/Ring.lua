@@ -8,7 +8,10 @@
 --   from it;
 -- * actions: Action Bar 6, slots 1-8 (drag spells, items, macros there);
 -- * extra: Action Bar 7, slots 1-8, the same way;
--- * third (Cmd+G): Action Bar 8, slots 1-8, the same way;
+-- * third (Cmd+G): Action Bar 8, slots 1-8, the same way, with slots 9-12
+--   as small icons on an outer ring in the directions third_outer gives
+--   (a shaman's totems: Windfury inside, Grace of Air outside it); flick
+--   further to pick one, and where no outer icon is, the inner one runs;
 -- * markers (Shift+G): target markers, sent as /tm macros;
 -- * menu (Ctrl+G): Blizzard's main-menu entries (Menu.lua), several pages
 --   turned with the mouse wheel while it is open;
@@ -55,18 +58,20 @@ local TITLES = {
 -- macro conditions such as "[combat] fight; rest"), so what shows on
 -- press is what runs on release.
 local ON_CLICK = [[
-  local outer = false
+  local outer = false -- "items" (G's consumables), "third" (Bar 8, 9-12)
   if button == "main" then
     if down then
       main_page = SecureCmdOptionParse(self:GetAttribute("main-pick") or "") or ""
     end
     button = main_page or ""
     -- The town page is one ring: nothing to drink or eat in a city.
-    outer = self:GetAttribute("main-outer") and button ~= "town" and true or false
+    outer = self:GetAttribute("main-outer") and button ~= "town" and "items" or false
+  elseif button == "third" and self:GetAttribute("third-outer") then
+    outer = "third"
   end
   if down then
     origin_x, origin_y = owner:GetMousePosition()
-    if button == "items" or outer then
+    if button == "items" or outer == "items" then
       items_set = SecureCmdOptionParse(self:GetAttribute("items-pick") or "") or ""
     end
     if button == "menu" then
@@ -102,7 +107,11 @@ local ON_CLICK = [[
   local segment = button .. index
   local outer_from = self:GetAttribute("outer-from")
   if outer and outer_from and dx * dx + dy * dy >= outer_from * outer_from then
-    segment = "items" .. (items_set or "") .. index
+    if outer == "items" then
+      segment = "items" .. (items_set or "") .. index
+    elseif self:GetAttribute("*type-thirdo" .. index) then
+      segment = "thirdo" .. index
+    end
   elseif button == "menu" then
     segment = "menu" .. self:GetAttribute("menu-page") .. "x" .. index
   elseif button == "items" then
@@ -197,6 +206,8 @@ local function setup()
   button:SetAttribute("main-pick", config.main_pick)
   button:SetAttribute("main-outer", config.main_outer and true or nil)
   button:SetAttribute("outer-from", ns.wheel_outer_from())
+  local third_outer = config.third_outer or {}
+  button:SetAttribute("third-outer", next(third_outer) and true or nil)
   for i = 1, ns.wheel_segments do
     button:SetAttribute("*type-actions" .. i, "action")
     button:SetAttribute("*action-actions" .. i, config.first_slot + i - 1)
@@ -204,6 +215,10 @@ local function setup()
     button:SetAttribute("*action-extra" .. i, config.extra_first_slot + i - 1)
     button:SetAttribute("*type-third" .. i, "action")
     button:SetAttribute("*action-third" .. i, config.third_first_slot + i - 1)
+    local outer_slot = third_outer[i]
+    button:SetAttribute("*type-thirdo" .. i, outer_slot and "action" or nil)
+    button:SetAttribute("*action-thirdo" .. i,
+                        outer_slot and config.third_first_slot + outer_slot - 1 or nil)
     local marker = config.markers[i]
     set_macro("markers" .. i, marker and format(config.marker_macro, marker))
     for page, names in ipairs(menu.pages) do
@@ -238,7 +253,7 @@ local function read_gcd()
   local config = ring_config()
   for _, first in ipairs({ config.first_slot, config.extra_first_slot,
                             config.third_first_slot }) do
-    for slot = first, first + ns.wheel_segments - 1 do
+    for slot = first, first + 11 do -- a whole bar: Cmd+G's outer ring too
       local cd = ab.HasAction(slot) and ab.GetActionCooldown(slot)
       on_gcd[slot] = cd and cd.isOnGCD or nil
     end
@@ -277,22 +292,26 @@ local function slot_tint(slot)
   return 0.35
 end
 
+local function slot_entry(slot)
+  if not ab.HasAction(slot) then
+    return nil
+  end
+  local cooldown, cooling = slot_cooldown(slot)
+  return {
+    icon = ab.GetActionTexture(slot),
+    label = action_name(slot),
+    enabled = true,
+    cooldown = cooldown,
+    cooling = cooling,
+    tint = slot_tint(slot),
+    count = ab.GetActionDisplayCount(slot),
+  }
+end
+
 local function slot_entries(first)
   local entries = {}
   for i = 1, ns.wheel_segments do
-    local slot = first + i - 1
-    if ab.HasAction(slot) then
-      local cooldown, cooling = slot_cooldown(slot)
-      entries[i] = {
-        icon = ab.GetActionTexture(slot),
-        label = action_name(slot),
-        enabled = true,
-        cooldown = cooldown,
-        cooling = cooling,
-        tint = slot_tint(slot),
-        count = ab.GetActionDisplayCount(slot),
-      }
-    end
+    entries[i] = slot_entry(first + i - 1)
   end
   return entries
 end
@@ -307,6 +326,20 @@ end
 
 local function third_entries()
   return slot_entries(ring_config().third_first_slot)
+end
+
+-- Cmd+G's outer ring: Bar 8 slots 9-12, in the directions third_outer gives.
+local function third_outer_entries()
+  local config = ring_config()
+  local entries = {}
+  for i, n in pairs(config.third_outer or {}) do
+    entries[i] = slot_entry(config.third_first_slot + n - 1)
+  end
+  return entries
+end
+
+local function has_third_outer()
+  return next(ring_config().third_outer or {}) ~= nil
 end
 
 local function marker_entries()
@@ -389,14 +422,14 @@ local function show_lights(page)
   local n = ns.wheel_segments
   for i = 1, n do
     wheel:set_lit(i, ns.light_alpha and ns.light_alpha(page, i, 0, 0.45) or 0)
-    if wheel.two_rings then
+    if wheel.two_rings and page ~= "third" then
       wheel:set_lit(n + i, ns.light_alpha and ns.light_alpha("items", i, 0, 0.8) or 0)
     end
   end
 end
 
--- A page's entries, with the consumables after them (9-16) while G's
--- wheel has its outer ring.
+-- A page's entries, with its outer ring after them (9-16): the
+-- consumables on G's wheel, Bar 8 slots 9-12 on Cmd+G's.
 local function entries_for(page)
   local entries = ENTRIES[page]()
   if wheel.two_rings then
@@ -405,7 +438,8 @@ local function entries_for(page)
     for i = 1, n do
       combined[i] = entries[i]
     end
-    for i, entry in pairs(ENTRIES.items()) do
+    local outer = page == "third" and third_outer_entries() or ENTRIES.items()
+    for i, entry in pairs(outer) do
       combined[n + i] = entry
     end
     return combined
@@ -436,7 +470,7 @@ button:HookScript("OnClick", function(_, page, down)
   end
   local two_rings = page == "main" and ring_config().main_outer and true or false
   page = ns.ring_page(page)
-  two_rings = two_rings and page ~= "town"
+  two_rings = two_rings and page ~= "town" or page == "third" and has_third_outer()
   shown_page = page
   if page == "menu" then
     wheel:open(TITLES.menu)
@@ -451,6 +485,8 @@ button:HookScript("OnClick", function(_, page, down)
   local bar = bar_name(page)
   wheel:open(bar and format("%s \194\183 %s", TITLES[page], bar) or TITLES[page])
   wheel.two_rings = two_rings and page ~= "items"
+  -- Cmd+G: flicking far where no outer icon is still runs the inner one.
+  wheel.outer_falls_back = page == "third"
   wheel:set_entries(entries_for(page))
   wheel:set_page(1, 1)
   show_lights(page)
