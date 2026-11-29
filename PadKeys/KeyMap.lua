@@ -87,6 +87,8 @@ local function sections()
     target_rows[#target_rows + 1] = action_row(
       "CLICK PadKeysTargetTank:LeftButton", "Target the tank")
   end
+  target_rows[#target_rows + 1] = action_row("TARGETSELF", "Target yourself")
+  target_rows[#target_rows + 1] = action_row("FOCUSTARGET", "Focus your target")
   target_rows[#target_rows + 1] = action_row("ASSISTTARGET")
   target_rows[#target_rows + 1] = action_row("TARGETLASTTARGET")
   target_rows[#target_rows + 1] = action_row("TARGETLASTHOSTILE")
