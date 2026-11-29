@@ -421,3 +421,22 @@ events:SetScript("OnEvent", function(_, event, _, a, b, c4)
     update_gcd()
   end
 end)
+
+-- --- Blizzard's cast bar -------------------------------------------------------
+
+-- Moved into a hidden frame of ours, as PadKeys_Combo does with the combo
+-- points: nothing of Blizzard's is written, so its cast code stays
+-- untainted. Edit Mode or the managed frame container may give it its
+-- parent back; the hook moves it again.
+local bar = PlayerCastingBarFrame
+if r.hide_cast_bar and bar then
+  local hidden = CreateFrame("Frame")
+  hidden:Hide()
+  local function park()
+    if bar:GetParent() ~= hidden then
+      bar:SetParent(hidden)
+    end
+  end
+  park()
+  hooksecurefunc(bar, "SetParent", park)
+end
