@@ -250,6 +250,9 @@ ns.config.radial = {
   --   "ready"            usable and off cooldown; action pages only
   --   "casting"          your target is casting (to interrupt)
   --   { combo = 5 }      5 combo points on your target
+  --   spells = { ... }   added to any rule on an action page: lit only
+  --                      while the slot holds one of these spells (names
+  --                      as the spellbook shows them)
   --   "boss"             Blizzard's encounter timeline highlights a boss
   --                      ability (a few seconds before it lands): put it on
   --                      a defensive or a movement spell
@@ -263,7 +266,8 @@ ns.config.radial = {
   --     ready right of the mouse);
   --   slot 2 (north-east): your big self-buff (tracked buffs upper right);
   --   slot 6 (south-west): a mana spell (Evocation, Innervate, Life Tap),
-  --     lit under 25% mana, beside the mana potion;
+  --     lit under 25% mana, beside the mana potion. Anything else there
+  --     stays unlit;
   --   slot 7 (south): heal your pet (Mend Pet, Health Funnel; the pet
   --     warning shows below the mouse). No pet: a second heal or
   --     defensive for you, lit by your own health instead;
@@ -273,7 +277,9 @@ ns.config.radial = {
   -- Ready cooldowns aren't lit: the column right of the mouse shows them.
   lights = {
     actions = {
-      [6] = { mana = 0.25 },                -- mana spell, south-west
+      [6] = { mana = 0.25,                  -- mana spell, south-west
+              spells = { "Evocation", "Innervate", "Life Tap",
+                         "Mana Tide Totem" } },
       [7] = { pet = 0.35, health = 0.5, hits = true, -- heal pet, south:
               color = { 1, 0.1, 0.1 }, pulse = true },  -- a red frame, pulsing
       [8] = { health = 0.35, hits = true }, -- your heal, south-east
