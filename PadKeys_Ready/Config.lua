@@ -27,7 +27,8 @@ ns.config.ready = {
   -- spellbook shows them, in your client's language. Fire Nova is usable
   -- only with a fire totem down, and its cooldown is under cooldown_min:
   -- it flashes as you drop a fire totem with it ready, or as it comes
-  -- back with one down.
+  -- back with one down. Mana, rage or energy coming back doesn't flash
+  -- them.
   reactive = {
     "Overpower", "Revenge", "Execute", "Riposte", "Counterattack",
     "Mongoose Bite", "Victory Rush", "Hammer of Wrath", "Kill Shot",

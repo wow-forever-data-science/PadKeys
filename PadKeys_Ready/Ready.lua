@@ -182,9 +182,11 @@ local function scan()
           end
         end
 
-        -- A reactive ability that lights up.
+        -- A reactive ability that lights up. Lacking only mana, rage or
+        -- energy counts as lit, so a resource coming back doesn't flash it.
         if REACTIVE[lname] then
-          local usable = ab.IsUsableAction(action) and not cooling or false
+          local usable, no_mana = ab.IsUsableAction(action)
+          usable = (usable or no_mana) and not cooling or false
           if usable and s.usable == false and fighting() then
             ready = action
           end

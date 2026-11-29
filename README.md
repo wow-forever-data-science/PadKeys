@@ -555,7 +555,8 @@ fade out. `anchor = "center"` puts it above the middle of the screen.
 - **Reactive abilities** flash as they light up: Overpower after a dodge,
   Revenge after a block, Execute under 20%, Riposte, Counterattack,
   Mongoose Bite, and Fire Nova as a fire totem goes down or it comes back
-  with one down (the `reactive` list in `Config.lua`).
+  with one down (the `reactive` list in `Config.lua`). Mana, rage or
+  energy coming back doesn't flash them.
 - **Cooldowns**: any spell or item on your action bars flashes as it
   comes back, if its cooldown lasted 30 seconds or more (`cooldown_min`):
   Evocation, Innervate, trinkets, potions. `ignore` leaves some out
@@ -1172,7 +1173,9 @@ is loaded.
 25. **Ready**: as a warrior, fight until a mob dodges: Overpower pops up
     above the mouse pointer. Use a spell with a cooldown of 30 s or
     more in combat: it pops up as it comes back. A short cooldown, and the
-    global cooldown, never pop up.
+    global cooldown, never pop up. As a shaman with a fire totem down,
+    run low on mana and drink or regenerate past Fire Nova's cost: it
+    doesn't pop up.
 
 **Stage 13: PadKeys_Radial consumables (G's outer ring)**
 
