@@ -1,10 +1,10 @@
 -- Your swing timer around the mouse pointer (Config.lua, readout.swing):
--- a thin ring just outside the cast ring that fills from one auto attack
+-- a thin ring around the pointer that fills from one auto attack
 -- to the next: white for your main hand, orange for Auto Shot, and the off
 -- hand if you ask for it.
 --
 -- Its faint track is the line the readouts sit on: shown all through
--- combat (swing.track = "combat"), with the cast ring inside it and the
+-- combat (swing.track = "combat"), with the cast ring upper left and the
 -- big cooldowns, tracked buffs, totems, boss rows, debuffs, your pet and
 -- the hits you take just outside it.
 --
