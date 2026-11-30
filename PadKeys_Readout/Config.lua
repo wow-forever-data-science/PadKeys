@@ -9,7 +9,7 @@ ns.config.readout = {
   -- A ring at the centre (Ring.lua), empty most of the time.
   ring = {
     enabled = true,
-    size = 34,           -- pixels across; the line is about 6 px thick
+    size = 34,           -- pixels across; the line is about 5 px thick
                          -- (Media/CastRing.tga, tools/make_ring.py)
     track_alpha = 0.25,  -- the grey track under the fill, while it fills
     -- true: the colour grows round the ring as time passes (fills up);
