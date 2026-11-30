@@ -583,8 +583,8 @@ hidden ones too) count; macros don't.
 
 What changes fast, beside the mouse pointer, only while it matters:
 
-- a **ring** upper left of the pointer (`ring.x`, `ring.y`), where the
-  pointer's arrow doesn't cover it, empty most of the time:
+- a **ring** upper left of the pointer, where the pointer's arrow doesn't
+  cover it, empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
     **green** for a heal (or another helpful spell). Blizzard's cast bar
     never shows (`ring.hide_cast_bar`);
@@ -602,8 +602,9 @@ What changes fast, beside the mouse pointer, only while it matters:
   combat and is the line everything else sits on.
 
 Everything else sits outside the swing ring with some room (about 28 px
-from the pointer), at about two thirds of the size it had; holding G covers it
-while the wheel is open:
+from the centre, upper left of the pointer by `offset_x`, `offset_y`), at
+about two thirds of the size it had; holding G covers it while the wheel
+is open:
 
 - your **big cooldowns that are ready**, to the right: a row of icons
   for self-buffs, trinkets and impactful spells, one per spell or item

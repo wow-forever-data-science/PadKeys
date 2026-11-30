@@ -32,9 +32,7 @@ local MAIN, OFF, RANGED = types.MainHand or 0, types.OffHand or 1, types.Ranged 
 
 local frame = CreateFrame("Frame", "PadKeysReadoutSwing", readout)
 frame:SetSize(size, size)
--- Centred on the cast ring, wherever that is.
-local r = c.ring or {}
-frame:SetPoint("CENTER", readout, "CENTER", r.x or 0, r.y or 0)
+frame:SetPoint("CENTER")
 frame:EnableMouse(false)
 
 -- The faint track: in combat, or only under a filling ring.

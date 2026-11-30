@@ -4,6 +4,7 @@
 #                                                   outer radius (1 = edge)
 #   python3 make_ring.py CastRing.tga 0.63 0.97    the cast ring, twice as
 #                                                   thick, same outer edge
+#   python3 make_ring.py Thin.tga 0.82 0.97        the swing ring
 #   python3 make_ring.py RingGlow.tga 0.62 1.0 soft the same, fading out
 #                                                   towards both edges
 import math, struct, sys
