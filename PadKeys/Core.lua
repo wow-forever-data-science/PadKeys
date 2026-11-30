@@ -11,6 +11,15 @@ function ns.say(msg)
   print(ns.paint("PadKeys", "white") .. ": " .. msg)
 end
 
+-- The mouse pointer in UIParent units, moved by ns.config.cursor_offset:
+-- the centre of what PadKeys draws at the mouse.
+function ns.cursor_centre()
+  local x, y = GetCursorPosition()
+  local scale = UIParent:GetEffectiveScale()
+  local o = ns.config.cursor_offset or {}
+  return x / scale + (o.x or 0), y / scale + (o.y or 0)
+end
+
 -- A cooldown "on hold": used, but its timer only starts later, when its
 -- buff ends (e.g. Rapid Fire). Blizzard reports it as isEnabled false,
 -- which also makes isActive false, and it has no time left to show yet.

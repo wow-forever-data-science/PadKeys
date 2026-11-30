@@ -184,11 +184,8 @@ frame:SetScript("OnUpdate", function(self)
   if IsMouselooking and IsMouselooking() then
     return
   end
-  local x, y = GetCursorPosition()
-  local scale = UIParent:GetEffectiveScale()
   self:ClearAllPoints()
-  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
-                x / scale + (c.offset_x or 0), y / scale + (c.offset_y or 0))
+  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", ns.cursor_centre())
 end)
 
 local events = CreateFrame("Frame")
