@@ -1,6 +1,5 @@
 -- Your swing timer around the mouse pointer (Config.lua, readout.swing):
--- a thin ring just outside the cast ring (centred with it, upper left of
--- the pointer) that fills from one auto attack
+-- a thin ring just outside the cast ring that fills from one auto attack
 -- to the next: white for your main hand, orange for Auto Shot, and the off
 -- hand if you ask for it.
 --

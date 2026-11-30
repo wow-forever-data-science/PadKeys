@@ -115,10 +115,10 @@ ns.modules = {
 
 -- The centre of what PadKeys draws at the mouse (PadKeys_Readout's rings
 -- and icons, the ready and not-ready flashes, combat text at the mouse),
--- from the pointer's tip, in pixels (positive y is up). Upper left keeps
--- it clear of the arrow; 0, 0 centres it all on the tip. The G wheel stays
--- on the tip, where its flick is measured from. Edit, then /reload.
-ns.config.cursor_offset = { x = -16, y = 16 }
+-- from the pointer's tip, in pixels (positive y is up). 0, 0 centres it
+-- all on the tip, as the G wheel always is; e.g. -16, 16 moves it upper
+-- left, clear of the arrow. Edit, then /reload.
+ns.config.cursor_offset = { x = 0, y = 0 }
 
 -- Your role, for the group frame layouts (PadKeys_Fade) and the
 -- consumables on the buff bar (PadKeys_Combat): "auto" is the role you

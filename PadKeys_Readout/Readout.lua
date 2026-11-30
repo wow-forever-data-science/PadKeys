@@ -1,6 +1,6 @@
 -- Fast-changing information beside the mouse, where your eyes already
 -- are, and only while it matters:
--- - a ring upper left of the pointer (Ring.lua): your cast, the global cooldown
+-- - a ring around the pointer (Ring.lua): your cast, the global cooldown
 --   and hits you take;
 -- - your big cooldowns that are ready (Big.lua);
 -- - your target's cast or channel, to interrupt: icon, drain and name
