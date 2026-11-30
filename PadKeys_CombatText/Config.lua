@@ -48,6 +48,21 @@ ns.config.combattext.target = {
   show_misses = true,
 }
 
+-- Your misses at the mouse: a miss, dodge, parry, block, resist, absorb
+-- or immune on your target shows as a short word over the top of the G
+-- wheel, x, y from its centre (PadKeys/Config.lua cursor_offset; positive
+-- y is up): between its two rings, under PadKeys_Ready's flash. It follows
+-- the target scroll's rules (group_only_linked), with or without its
+-- show_misses.
+ns.config.combattext.misses = {
+  enabled = true,
+  size = 14,
+  lines = 2,
+  direction = "up",
+  x = 0,
+  y = 60,
+}
+
 -- The hits you take, near your character. The whole list fades in as your
 -- health drops: hidden at full health, clear when you're low. As a tank it
 -- shows from full health, so you see the damage coming in earlier.
@@ -57,7 +72,8 @@ ns.config.combattext.incoming = {
   lines = 5,
   direction = "down",
   -- "cursor": lower right of the mouse pointer, just outside the swing
-  -- ring (PadKeys_Readout), offset by x, y (positive y is up). "center":
+  -- ring (PadKeys_Readout), x, y from the rings' centre (PadKeys/Config.lua
+  -- cursor_offset; positive y is up). "center":
   -- under your character.
   anchor = "cursor",
   x = 84,

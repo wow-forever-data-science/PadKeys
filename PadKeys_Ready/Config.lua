@@ -3,11 +3,12 @@
 local ns = PadKeys
 
 ns.config.ready = {
-  -- Where it flashes. "cursor": above the mouse pointer, just outside
-  -- the swing ring (PadKeys_Readout; its icon's centre x, y from the
-  -- pointer, positive y is up; the name above it). "center": x, y from
+  -- Where it flashes. "cursor": above the rings at the mouse, just
+  -- outside the swing ring (PadKeys_Readout; its icon's centre x, y from
+  -- their centre, PadKeys/Config.lua cursor_offset; positive y is up; the
+  -- name above it). "center": x, y from
   -- the middle of the screen, e.g. y = 70. PadKeys_NotReady flashes
-  -- under it, at y = 50 from the pointer. The same size as that flash,
+  -- under it, at y = 50 from that centre. The same size as that flash,
   -- a little bigger than the icons around the pointer.
   anchor = "cursor",
   size = 42,

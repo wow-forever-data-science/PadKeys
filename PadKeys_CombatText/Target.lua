@@ -23,6 +23,23 @@ local M = ns.combattext
 local scroll = M.new_scroll(t, true)
 local frame = scroll.frame
 
+-- Misses also over the top of the G wheel at the mouse (combattext.misses).
+local m = c.misses
+local at_mouse
+if m and m.enabled then
+  at_mouse = M.new_scroll(m, false)
+  at_mouse.frame:SetScript("OnUpdate", function(self)
+    -- Turning with the mouse hides the pointer: stay where it was.
+    if IsMouselooking and IsMouselooking() then
+      return
+    end
+    local x, y = ns.cursor_centre()
+    self:ClearAllPoints()
+    self:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
+                  x + (m.x or 0), y + (m.y or 0))
+  end)
+end
+
 local PHYSICAL = 1
 local MAIN_HAND = 16
 -- Casts that are plain auto attacks: white, with their icon.
@@ -130,12 +147,18 @@ local function on_hit(event, flags, amount, school)
   else
     return -- heals, energize and the rest
   end
-  if word and not t.show_misses then
+  if word and not (t.show_misses or at_mouse) then
     return
   end
 
   local cast = take_cast()
   if not cast and IsInGroup() and t.group_only_linked then
+    return
+  end
+  if word and at_mouse then
+    at_mouse:add(word, "normal")
+  end
+  if word and not t.show_misses then
     return
   end
 
