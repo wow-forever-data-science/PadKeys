@@ -1,5 +1,5 @@
--- A ring around the mouse pointer (Config.lua, readout.ring), empty most
--- of the time:
+-- A ring upper left of the mouse pointer (Config.lua, readout.ring, x
+-- and y), clear of the pointer's arrow, empty most of the time:
 -- - your cast or channel fills it: blue for a damaging spell, green for
 --   a healing one (C_Spell.IsSpellHelpful, asked as the cast starts);
 -- - yellow and glowing instead when the cast lands while one of your
@@ -64,7 +64,7 @@ end
 
 local frame = CreateFrame("Frame", "PadKeysReadoutRing", readout)
 frame:SetSize(size, size)
-frame:SetPoint("CENTER")
+frame:SetPoint("CENTER", readout, "CENTER", r.x or 0, r.y or 0)
 frame:EnableMouse(false)
 
 -- The grey track the fill runs along, while anything fills.

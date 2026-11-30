@@ -583,7 +583,8 @@ hidden ones too) count; macros don't.
 
 What changes fast, beside the mouse pointer, only while it matters:
 
-- a **ring** around the pointer, empty most of the time:
+- a **ring** upper left of the pointer (`ring.x`, `ring.y`), where the
+  pointer's arrow doesn't cover it, empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
     **green** for a heal (or another helpful spell). Blizzard's cast bar
     never shows (`ring.hide_cast_bar`);
@@ -595,7 +596,7 @@ What changes fast, beside the mouse pointer, only while it matters:
   - out of a cast, the **global cooldown** fills it faintly, in combat;
   - hits you take no longer flash it red: they show lower right of the
     mouse (PadKeys_CombatText). `ring.hits = true` brings the flash back;
-- a **swing ring** just outside it: a thin ring that fills from one auto
+- a **swing ring** around the pointer: a thin ring that fills from one auto
   attack to the next, white for melee, orange for Auto Shot (the client's
   own swing timer, `PLAYER_SWING`). Its faint track stays on all through
   combat and is the line everything else sits on.
@@ -1229,8 +1230,8 @@ is loaded.
 
 **Stage 15: + PadKeys_Readout**
 
-29. **Ring**: in combat, cast an instant: a faint white ring fills around
-    the pointer with the global cooldown. Cast something with a cast time:
+29. **Ring**: in combat, cast an instant: a faint white ring fills upper
+    left of the pointer, clear of the arrow, with the global cooldown. Cast something with a cast time:
     a blue ring fills over the cast, on a grey track; a heal fills it
     green. Blizzard's cast bar doesn't show, also after opening and
     closing Edit Mode. If it drains instead
@@ -1294,7 +1295,7 @@ is loaded.
 **Stage 17: cursor readout closer, swing timer, sleeping bag**
 
 38. **Swing ring**: new files, so restart the client first. In combat a
-    faint thin circle sits just outside the cast ring all the time. Melee
+    faint thin circle sits around the pointer all the time. Melee
     a mob: a white ring fills around it from one swing to the next. As a
     hunter, Auto Shot fills it orange. If it never fills, send
     `/run print(C_SwingTimer and "yes" or "no")`.
