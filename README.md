@@ -587,8 +587,8 @@ hidden ones too) count; macros don't.
 
 What changes fast, beside the mouse pointer, only while it matters:
 
-- a **ring** upper left of the pointer, where the pointer's arrow doesn't
-  cover it, empty most of the time:
+- a **ring** around the pointer, just inside the G wheel's inner icons,
+  empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
     **green** for a heal (or another helpful spell). Blizzard's cast bar
     never shows (`ring.hide_cast_bar`);
@@ -605,9 +605,9 @@ What changes fast, beside the mouse pointer, only while it matters:
   own swing timer, `PLAYER_SWING`). Its faint track stays on all through
   combat and is the line everything else sits on.
 
-Everything else sits outside the swing ring with some room (about 28 px
-from the centre, upper left of the pointer by `cursor_offset` in
-`PadKeys/Config.lua`; the G wheel stays on the tip), at about two thirds
+Everything else sits outside the swing ring with some room (about 40 px
+from the pointer, or the centre `cursor_offset` in `PadKeys/Config.lua`
+sets), at about two thirds
 of the size it had; holding G covers it while the wheel is open:
 
 - your **big cooldowns that are ready**, to the right: a row of icons
@@ -1372,7 +1372,7 @@ is loaded.
     `/run for i=1,40 do local a=C_UnitAuras.GetAuraDataByIndex("player",i) if a and a.name:find("Fed") then local t=C_TooltipInfo.GetUnitBuffByAuraInstanceID("player",a.auraInstanceID) print(a.spellId,t and t.lines[2] and t.lines[2].leftText) end end`.
 51. **Readout on the small rings**: target a mob with a big cooldown
     ready and a totem down: every group sits right outside the swing
-    ring, about 28 px from the pointer. With no tracked buff on, the
+    ring, about 40 px from the pointer. With no tracked buff on, the
     totems sit at the ring's upper right; when a tracked buff shows they
     move to its right, on the same line. If two groups overlap, say
     which.
@@ -1473,8 +1473,8 @@ is loaded.
 71. **Misses at the mouse**: attack a mob several levels above you until
     a swing misses or a spell is resisted: "Miss" or "Resist" shows above
     the rings at the mouse, under where the ready flash shows, and fades.
-    The ready flash, the not-ready flash and the hits you take sit
-    centred on the rings (`cursor_offset`). Hold G and move over its
+    The rings, the ready flash and the not-ready flash are centred on
+    the G wheel. Hold G and move over its
     icons: the slice under the pointer lights, and releasing G without
     moving picks nothing.
 72. **Welcoming Campfire**: rest at a Welcoming Campfire: the buff bar

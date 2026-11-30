@@ -60,7 +60,7 @@ ns.config.combattext.misses = {
   lines = 2,
   direction = "up",
   x = 0,
-  y = 60,
+  y = 72,
 }
 
 -- The hits you take, near your character. The whole list fades in as your
