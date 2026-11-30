@@ -3,16 +3,17 @@
 local ns = PadKeys
 
 ns.config.readout = {
-  -- A ring around the mouse pointer (Ring.lua), empty most of the time.
+  -- A ring upper left of the mouse pointer (Ring.lua), empty most of the
+  -- time.
   ring = {
     enabled = true,
     size = 34,           -- pixels across; the line is about 6 px thick
                          -- (Media/CastRing.tga, tools/make_ring.py)
-    -- Its centre from the pointer: upper left, where the pointer's arrow
-    -- doesn't cover it, outside the swing ring and above the debuffs.
-    -- 0, 0 puts it back around the pointer.
-    x = -26,
-    y = 32,
+    -- Its centre from the pointer, the swing ring's too: upper left,
+    -- just clear of the pointer's arrow. 0, 0 puts both back around the
+    -- pointer.
+    x = -16,
+    y = 16,
     track_alpha = 0.25,  -- the grey track under the fill, while it fills
     -- true: the colour grows round the ring as time passes (fills up);
     -- false: it shrinks (drains).
@@ -65,14 +66,14 @@ ns.config.readout = {
     hit_by_health = { { 0, 1 }, { 0.5, 1 }, { 0.8, 0 }, { 1, 0 } },
   },
 
-  -- Your swing timer (Swing.lua): a thin ring around the pointer
-  -- that fills from one auto attack to the next, white for melee, orange
+  -- Your swing timer (Swing.lua): a thin ring just outside the cast ring
+  -- (centred with it, at ring.x, ring.y) that fills from one auto attack to the next, white for melee, orange
   -- for Auto Shot. Its faint track stays on all through combat
   -- (track = "combat"; "swing" shows it only while it fills): it is the
   -- line the icons below sit on.
   swing = {
     enabled = true,
-    size = 35,           -- pixels across
+    size = 42,           -- pixels across: 25% over the cast ring (34)
     alpha = 0.85,
     track = "combat",
     track_alpha = 0.2,
