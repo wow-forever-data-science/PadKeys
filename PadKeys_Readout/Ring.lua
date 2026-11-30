@@ -11,7 +11,7 @@
 --   health is low (nothing at full health).
 --
 -- The fill is a Cooldown frame whose swipe texture is a ring
--- (Media/Ring.tga, made by tools/make_ring.py), so the client draws it
+-- (Media/CastRing.tga, made by tools/make_ring.py), so the client draws it
 -- from Blizzard's duration objects (UnitCastingDuration,
 -- C_Spell.GetSpellCooldownDuration): times are secret in combat and
 -- nothing here reads them.
@@ -39,7 +39,7 @@ if not (r and r.enabled and readout) then
 end
 
 local MEDIA = "Interface\\AddOns\\PadKeys_Readout\\Media\\"
-local RING, GLOW = MEDIA .. "Ring", MEDIA .. "RingGlow"
+local RING, GLOW = MEDIA .. "CastRing", MEDIA .. "RingGlow"
 local GCD_SPELL = 61304
 local size = r.size or 56
 
