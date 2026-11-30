@@ -602,9 +602,9 @@ What changes fast, beside the mouse pointer, only while it matters:
   combat and is the line everything else sits on.
 
 Everything else sits outside the swing ring with some room (about 28 px
-from the centre, upper left of the pointer by `offset_x`, `offset_y`), at
-about two thirds of the size it had; holding G covers it while the wheel
-is open:
+from the centre, upper left of the pointer by `cursor_offset` in
+`PadKeys/Config.lua`, which the G wheel uses too), at about two thirds
+of the size it had; holding G covers it while the wheel is open:
 
 - your **big cooldowns that are ready**, to the right: a row of icons
   for self-buffs, trinkets and impactful spells, one per spell or item

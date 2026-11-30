@@ -422,9 +422,11 @@ function Wheel:open(title)
   local frame = self.frame
   self.origin_x, self.origin_y = cursor()
   -- On the mouse, the direction you point is the direction on screen.
+  -- Drawn at cursor_offset from it (PadKeys/Config.lua); the flick is
+  -- still measured from the pointer.
   frame:ClearAllPoints()
   if config.at_cursor then
-    frame:SetPoint("CENTER", UIParent, "BOTTOMLEFT", self.origin_x, self.origin_y)
+    frame:SetPoint("CENTER", UIParent, "BOTTOMLEFT", ns.cursor_centre())
   else
     frame:SetPoint("CENTER", UIParent, "CENTER", config.x, config.y)
   end

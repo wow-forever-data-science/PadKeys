@@ -113,6 +113,12 @@ ns.modules = {
   { addon = "PadKeys_Debug", does = "Saves errors to SavedVariables (/pkdebug)" },
 }
 
+-- The centre of what PadKeys draws at the mouse (PadKeys_Readout's rings
+-- and icons, the G wheel and its faint copy), from the pointer's tip, in
+-- pixels (positive y is up). Upper left keeps it clear of the arrow; 0, 0
+-- centres it all on the tip. Edit, then /reload.
+ns.config.cursor_offset = { x = -16, y = 16 }
+
 -- Your role, for the group frame layouts (PadKeys_Fade) and the
 -- consumables on the buff bar (PadKeys_Combat): "auto" is the role you
 -- hold in the group, else your talents (most points in Holy, Discipline

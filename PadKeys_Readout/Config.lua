@@ -3,12 +3,8 @@
 local ns = PadKeys
 
 ns.config.readout = {
-  -- Where all of it sits: its centre from the pointer, in pixels
-  -- (positive y is up). Upper left, so the rings sit just clear of the
-  -- pointer's arrow; every x, y below is from this centre. 0, 0 puts it
-  -- all back around the pointer.
-  offset_x = -16,
-  offset_y = 16,
+  -- All of it sits around one centre, upper left of the pointer
+  -- (PadKeys/Config.lua, cursor_offset); every x, y below is from there.
 
   -- A ring at the centre (Ring.lua), empty most of the time.
   ring = {

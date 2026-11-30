@@ -1,6 +1,6 @@
--- A ring upper left of the mouse pointer (Config.lua, readout.ring; the
--- readout's offset_x, offset_y), clear of its arrow, empty most of the
--- time:
+-- A ring upper left of the mouse pointer (Config.lua, readout.ring; where,
+-- PadKeys/Config.lua cursor_offset), clear of its arrow, empty most of
+-- the time:
 -- - your cast or channel fills it: blue for a damaging spell, green for
 --   a healing one (C_Spell.IsSpellHelpful, asked as the cast starts);
 -- - yellow and glowing instead when the cast lands while one of your
