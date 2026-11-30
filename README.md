@@ -464,6 +464,7 @@ combat (`fade_in`).
   cap: its time left bottom right (45m, then 30s), its stacks top right; red while
   missing (click to use the bag), yellow under 5 minutes; and the
   campfire's Cozy Fire while you know Basic Campfire (click lights one);
+  a Welcoming Campfire's buff, its seconds counting down from 60 (grey);
   and Well Fed's time left while it is on (hover for its stat or damage
   bonus, without its experience bonus); and Camp Benefits' time left,
   hover for what it gives now; and while you eat or drink, Food's and
@@ -1476,6 +1477,9 @@ is loaded.
     centred on the rings (`cursor_offset`). Hold G and move over its
     icons: the slice under the pointer lights, and releasing G without
     moving picks nothing.
+72. **Welcoming Campfire**: rest at a Welcoming Campfire: the buff bar
+    shows its icon with 1m, then 59s counting down to 0. If nothing shows
+    with the buff on, send the Camp Benefits line above (step 54).
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
