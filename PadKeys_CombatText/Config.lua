@@ -49,9 +49,9 @@ ns.config.combattext.target = {
 }
 
 -- Your misses at the mouse: a miss, dodge, parry, block, resist, absorb
--- or immune on your target shows as a short word over the top of the G
--- wheel, x, y from its centre (PadKeys/Config.lua cursor_offset; positive
--- y is up): between its two rings, under PadKeys_Ready's flash. It follows
+-- or immune on your target shows as a short word above the rings at the
+-- mouse, x, y from their centre (PadKeys/Config.lua cursor_offset;
+-- positive y is up), under PadKeys_Ready's flash. It follows
 -- the target scroll's rules (group_only_linked), with or without its
 -- show_misses.
 ns.config.combattext.misses = {

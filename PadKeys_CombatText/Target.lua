@@ -23,7 +23,7 @@ local M = ns.combattext
 local scroll = M.new_scroll(t, true)
 local frame = scroll.frame
 
--- Misses also over the top of the G wheel at the mouse (combattext.misses).
+-- Misses also above the rings at the mouse (combattext.misses).
 local m = c.misses
 local at_mouse
 if m and m.enabled then

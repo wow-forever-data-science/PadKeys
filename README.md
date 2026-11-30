@@ -515,8 +515,8 @@ a new line glides the older ones further up to make room.
   same, so there only hits that follow one of your casts show
   (`group_only_linked = false` shows all of them).
 - **Your misses** (miss, dodge, parry, block, resist, absorb, immune)
-  also show as a word over the top of the G wheel at the mouse, between
-  its two rings and under the ready flash (`combattext.misses`).
+  also show as a word above the rings at the mouse, under the ready flash
+  (`combattext.misses`).
 - **Hits you take** show lower right of the mouse pointer, outside the G
   radial, with no icon (the game doesn't name the spell). The whole
   scroll fades in as your health drops: hidden above 75%, fully shown at
@@ -606,7 +606,7 @@ What changes fast, beside the mouse pointer, only while it matters:
 
 Everything else sits outside the swing ring with some room (about 28 px
 from the centre, upper left of the pointer by `cursor_offset` in
-`PadKeys/Config.lua`, which the G wheel uses too), at about two thirds
+`PadKeys/Config.lua`; the G wheel stays on the tip), at about two thirds
 of the size it had; holding G covers it while the wheel is open:
 
 - your **big cooldowns that are ready**, to the right: a row of icons
@@ -1470,10 +1470,12 @@ is loaded.
     seconds: it stays. If a quest stays or goes at the wrong time, send
     `/run for _,w in ipairs(QUEST_WATCH_LIST) do print(w.id, w.timer) end`.
 71. **Misses at the mouse**: attack a mob several levels above you until
-    a swing misses or a spell is resisted: "Miss" or "Resist" shows over
-    the top of the G wheel, under where the ready flash shows, and fades.
+    a swing misses or a spell is resisted: "Miss" or "Resist" shows above
+    the rings at the mouse, under where the ready flash shows, and fades.
     The ready flash, the not-ready flash and the hits you take sit
-    centred on the rings at the mouse (`cursor_offset`).
+    centred on the rings (`cursor_offset`). Hold G and move over its
+    icons: the slice under the pointer lights, and releasing G without
+    moving picks nothing.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

@@ -114,9 +114,10 @@ ns.modules = {
 }
 
 -- The centre of what PadKeys draws at the mouse (PadKeys_Readout's rings
--- and icons, the G wheel and its faint copy), from the pointer's tip, in
--- pixels (positive y is up). Upper left keeps it clear of the arrow; 0, 0
--- centres it all on the tip. Edit, then /reload.
+-- and icons, the ready and not-ready flashes, combat text at the mouse),
+-- from the pointer's tip, in pixels (positive y is up). Upper left keeps
+-- it clear of the arrow; 0, 0 centres it all on the tip. The G wheel stays
+-- on the tip, where its flick is measured from. Edit, then /reload.
 ns.config.cursor_offset = { x = -16, y = 16 }
 
 -- Your role, for the group frame layouts (PadKeys_Fade) and the
