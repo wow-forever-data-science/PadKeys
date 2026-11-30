@@ -64,11 +64,10 @@ if c.anchor == "cursor" then
     if IsMouselooking and IsMouselooking() then
       return
     end
-    local x, y = GetCursorPosition()
-    local scale = UIParent:GetEffectiveScale()
+    local x, y = ns.cursor_centre()
     self:ClearAllPoints()
     self:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
-                  x / scale + (c.x or 0), y / scale + (c.y or 0))
+                  x + (c.x or 0), y + (c.y or 0))
   end)
 else
   frame:SetPoint("CENTER", UIParent, "CENTER", c.x or 0, c.y or 0)

@@ -501,7 +501,7 @@ under the player frame instead), size, `ignore` to drop a buff,
 
 ## Combat text (PadKeys_CombatText)
 
-Two small scrolls in place of Blizzard's floating combat text (turn that
+Small scrolls in place of Blizzard's floating combat text (turn that
 off in `wow-settings`: its CVars belong there). Lines are white, crits
 red and special abilities yellow; nothing is coloured by school or source.
 Each line drifts smoothly upward (24 px) and fades out over 1 s;
@@ -514,6 +514,9 @@ a new line glides the older ones further up to make room.
   shows your weapon. In a group the target's hits from others look the
   same, so there only hits that follow one of your casts show
   (`group_only_linked = false` shows all of them).
+- **Your misses** (miss, dodge, parry, block, resist, absorb, immune)
+  also show as a word over the top of the G wheel at the mouse, between
+  its two rings and under the ready flash (`combattext.misses`).
 - **Hits you take** show lower right of the mouse pointer, outside the G
   radial, with no icon (the game doesn't name the spell). The whole
   scroll fades in as your health drops: hidden above 75%, fully shown at
@@ -1466,6 +1469,11 @@ is loaded.
     again. Shift-click a quest in the quest log, progress it, wait 30
     seconds: it stays. If a quest stays or goes at the wrong time, send
     `/run for _,w in ipairs(QUEST_WATCH_LIST) do print(w.id, w.timer) end`.
+71. **Misses at the mouse**: attack a mob several levels above you until
+    a swing misses or a spell is resisted: "Miss" or "Resist" shows over
+    the top of the G wheel, under where the ready flash shows, and fades.
+    The ready flash, the not-ready flash and the hits you take sit
+    centred on the rings at the mouse (`cursor_offset`).
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

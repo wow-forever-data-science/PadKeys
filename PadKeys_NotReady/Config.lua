@@ -8,8 +8,9 @@ ns.config.not_ready = {
   -- around the pointer (29-37) so it stands out; PadKeys_Ready's flash,
   -- the same size, sits just above it. "center": above your
   -- character, under the combat banner (PadKeys_Combat), e.g. y = 80.
-  -- x, y is the icon's centre from the pointer or the middle of the
-  -- screen (positive y is up).
+  -- x, y is the icon's centre from the rings' centre at the mouse
+  -- (PadKeys/Config.lua cursor_offset) or the middle of the screen
+  -- (positive y is up).
   anchor = "cursor",
   size = 42,
   x = 0,
