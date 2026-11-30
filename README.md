@@ -596,7 +596,7 @@ What changes fast, beside the mouse pointer, only while it matters:
   - out of a cast, the **global cooldown** fills it faintly, in combat;
   - hits you take no longer flash it red: they show lower right of the
     mouse (PadKeys_CombatText). `ring.hits = true` brings the flash back;
-- a **swing ring** around the pointer: a thin ring that fills from one auto
+- a **swing ring** just outside it: a thin ring that fills from one auto
   attack to the next, white for melee, orange for Auto Shot (the client's
   own swing timer, `PLAYER_SWING`). Its faint track stays on all through
   combat and is the line everything else sits on.
@@ -1295,7 +1295,7 @@ is loaded.
 **Stage 17: cursor readout closer, swing timer, sleeping bag**
 
 38. **Swing ring**: new files, so restart the client first. In combat a
-    faint thin circle sits around the pointer all the time. Melee
+    faint thin circle sits just outside the cast ring all the time. Melee
     a mob: a white ring fills around it from one swing to the next. As a
     hunter, Auto Shot fills it orange. If it never fills, send
     `/run print(C_SwingTimer and "yes" or "no")`.
