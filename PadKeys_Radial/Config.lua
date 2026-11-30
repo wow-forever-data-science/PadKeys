@@ -136,6 +136,7 @@ ns.config.radial = {
     sets = {
       -- In the directions of the readouts at the mouse: buffs upper
       -- right, healing lower right (where your incoming damage shows).
+      -- Bandages west in both sets.
       fight = {
         { "Mighty Rage Potion", "Great Rage Potion", "Rage Potion" },   -- E
         { "Limited Invulnerability Potion" },                           -- NE
@@ -156,10 +157,11 @@ ns.config.radial = {
         { "Hearthstone" },                                       -- N
         -- NW: the shaman's second hearthstone, beside the first.
         { spell = { "Astral Recall", "Ancestral Recall" } },
-        -- W: while you carry quest items you can use, opens the bags
+        -- W: bandages, as in the fight set, in combat or out.
+        { use = "First Aid" },
+        -- SW: while you carry quest items you can use, opens the bags
         -- holding them, with those items lit (QuestItems.lua).
         { quest_items = true },
-        { use = "First Aid" },                                   -- SW
         false,
         false,
       },

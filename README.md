@@ -791,9 +791,9 @@ in combat and another out of it:
   south-west, healthstone south, healing potion south-east.
 - **Out of combat**: drink east, food north-east, Hearthstone north,
   Astral Recall north-west (shamans; a spell segment,
-  `{ spell = { ... } }`), bandage south-west, and west, while you carry
-  quest items with a Use:, **quest items**: it opens the bags
-  holding them (all of them with Combined Bags on). In any open bag
+  `{ spell = { ... } }`), bandage west (as in combat), and south-west,
+  while you carry quest items with a Use:, **quest items**: it opens the
+  bags holding them (all of them with Combined Bags on). In any open bag
   those items pulse with a gold border, however you opened it.
 
 Each segment takes the best one you carry: the first of its list in your
@@ -1293,8 +1293,8 @@ is loaded.
     damage role: `Damage`. If nothing happens, send
     `/run local l=C_EditMode.GetLayouts() print(l.activeLayout, #l.layouts, l.layouts[1] and l.layouts[1].layoutName)`.
 37. **Quest items**: carry a quest item you can use (right-click to use).
-    Out of combat away from a city, hold G and flick far west: the bag
-    with it opens and the item pulses gold. Open your bags with B: it
+    Out of combat away from a city, hold G and flick far south-west: the
+    bag with it opens and the item pulses gold. Open your bags with B: it
     pulses too. Without such an item the segment is empty.
 
 **Stage 17: cursor readout closer, swing timer, sleeping bag**
