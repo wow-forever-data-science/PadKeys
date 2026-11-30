@@ -28,7 +28,7 @@ ns.config.radial = {
   scale = 0.35,
   -- Icon size against Blizzard's (1 = the same), on top of scale.
   icon_scale = 1.5,
-  -- Open centred on the mouse (moved by cursor_offset in
+  -- Open centred on the pointer's tip (not moved by cursor_offset in
   -- PadKeys/Config.lua), so pointing at an icon picks it. false opens at
   -- x, y from the screen centre.
   at_cursor = true,

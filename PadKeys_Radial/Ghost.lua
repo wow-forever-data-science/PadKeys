@@ -1,6 +1,5 @@
 -- A faint copy of the wheels that follows the mouse: each configured page
--- as a ring of small icons around the cursor (Config.lua, `ghost`; upper
--- left of it by PadKeys/Config.lua cursor_offset, as the wheel; by
+-- as a ring of small icons around the cursor (Config.lua, `ghost`; by
 -- default the G wheel inside, its consumables outside). The G ring sits
 -- exactly where the G wheel's icons will when you press G there, so a
 -- glance tells you which way to flick. A lit segment (Lights.lua) shows
@@ -191,8 +190,10 @@ local since_icons = 1
 local fade_speed = 1 / (c.fade or 0.2)
 
 frame:SetScript("OnUpdate", function(self, elapsed)
+  local x, y = GetCursorPosition()
+  local scale = UIParent:GetEffectiveScale()
   self:ClearAllPoints()
-  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", ns.cursor_centre())
+  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / scale, y / scale)
 
   since_icons = since_icons + elapsed
   if since_icons >= 0.1 then
