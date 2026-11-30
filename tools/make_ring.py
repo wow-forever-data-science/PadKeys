@@ -2,6 +2,8 @@
 # alpha = coverage of a ring, antialiased by 4x4 supersampling.
 #   python3 make_ring.py Ring.tga 0.80 0.97        sharp ring, inner and
 #                                                   outer radius (1 = edge)
+#   python3 make_ring.py CastRing.tga 0.63 0.97    the cast ring, twice as
+#                                                   thick, same outer edge
 #   python3 make_ring.py RingGlow.tga 0.62 1.0 soft the same, fading out
 #                                                   towards both edges
 import math, struct, sys
