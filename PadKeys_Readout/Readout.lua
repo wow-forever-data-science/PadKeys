@@ -1,6 +1,6 @@
 -- Fast-changing information beside the mouse, where your eyes already
 -- are, and only while it matters:
--- - a ring around the pointer (Ring.lua): your cast, the global cooldown
+-- - a ring upper left of the pointer (Ring.lua): your cast, the global cooldown
 --   and hits you take;
 -- - your big cooldowns that are ready (Big.lua);
 -- - your target's cast or channel, to interrupt: icon, drain and name
@@ -187,7 +187,8 @@ frame:SetScript("OnUpdate", function(self)
   local x, y = GetCursorPosition()
   local scale = UIParent:GetEffectiveScale()
   self:ClearAllPoints()
-  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x / scale, y / scale)
+  self:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
+                x / scale + (c.offset_x or 0), y / scale + (c.offset_y or 0))
 end)
 
 local events = CreateFrame("Frame")

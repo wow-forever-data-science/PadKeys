@@ -3,17 +3,18 @@
 local ns = PadKeys
 
 ns.config.readout = {
-  -- A ring upper left of the mouse pointer (Ring.lua), empty most of the
-  -- time.
+  -- Where all of it sits: its centre from the pointer, in pixels
+  -- (positive y is up). Upper left, so the rings sit just clear of the
+  -- pointer's arrow; every x, y below is from this centre. 0, 0 puts it
+  -- all back around the pointer.
+  offset_x = -16,
+  offset_y = 16,
+
+  -- A ring at the centre (Ring.lua), empty most of the time.
   ring = {
     enabled = true,
     size = 34,           -- pixels across; the line is about 6 px thick
                          -- (Media/CastRing.tga, tools/make_ring.py)
-    -- Its centre from the pointer, the swing ring's too: upper left,
-    -- just clear of the pointer's arrow. 0, 0 puts both back around the
-    -- pointer.
-    x = -16,
-    y = 16,
     track_alpha = 0.25,  -- the grey track under the fill, while it fills
     -- true: the colour grows round the ring as time passes (fills up);
     -- false: it shrinks (drains).
@@ -67,7 +68,7 @@ ns.config.readout = {
   },
 
   -- Your swing timer (Swing.lua): a thin ring just outside the cast ring
-  -- (centred with it, at ring.x, ring.y) that fills from one auto attack to the next, white for melee, orange
+  -- (about 3 px, Media/Thin.tga) that fills from one auto attack to the next, white for melee, orange
   -- for Auto Shot. Its faint track stays on all through combat
   -- (track = "combat"; "swing" shows it only while it fills): it is the
   -- line the icons below sit on.
@@ -87,7 +88,7 @@ ns.config.readout = {
   },
 
   -- Everything below sits outside the swing ring with some room (about
-  -- 28 px from the pointer). Holding G covers it while the wheel is open.
+  -- 28 px from the centre). Holding G covers it while the wheel is open.
 
   -- Your big cooldowns that are ready (Big.lua), right of the pointer: a
   -- row of icons for self-buffs, trinkets and impactful spells on any
@@ -108,7 +109,7 @@ ns.config.readout = {
     icon_size = 34,
     gap = 3,
     grow = "right",       -- a row growing right; "down": a column
-    x = 28,               -- left edge of the first icon, from the pointer
+    x = 28,               -- left edge of the first icon, from the centre
     y = 0,
     only_when_fighting = true,  -- in combat or with an enemy targeted
     names = {},           -- e.g. { "Recklessness", "Innervate" }
@@ -136,7 +137,7 @@ ns.config.readout = {
     -- heal slice at the mouse pulses red instead (PadKeys_Radial lights).
     portrait = false,
     size = 40,
-    x = 20,              -- its top right, from the pointer
+    x = 20,              -- its top right, from the centre
     y = -28,
     low = 0.35,
     burst_hits = 3,
@@ -148,7 +149,7 @@ ns.config.readout = {
 
   -- Your debuffs, left of the pointer: Blizzard's debuff frame (Dock.lua),
   -- with its icons, times and dispel-type borders. debuffs_point is the
-  -- frame's point placed at x, y from the pointer ("RIGHT": it grows
+  -- frame's point placed at x, y from the centre ("RIGHT": it grows
   -- leftwards from there). debuffs_scale against its Edit Mode size. Edit
   -- Mode still shows it where Blizzard keeps it.
   debuffs = true,
@@ -168,7 +169,7 @@ ns.config.readout = {
   -- Your totems above right of the pointer, over the tracked buffs
   -- (Totems.lua): timers running on you, like them. One icon per totem
   -- that is down, draining with its time left, the seconds on it. point
-  -- is the row's point placed at x, y from the pointer: "BOTTOMLEFT"
+  -- is the row's point placed at x, y from the centre: "BOTTOMLEFT"
   -- grows right from there, "TOP" centres the row under it.
   -- beside_buffs: on the tracked buffs' line, right after the last one
   -- showing; x, y (the buffs' corner) while none does. For one line, set
@@ -193,7 +194,7 @@ ns.config.readout = {
   missing = {
     enabled = true,
     size = 29,
-    point = "BOTTOM",    -- the icon's point placed at x, y from the pointer
+    point = "BOTTOM",    -- the icon's point placed at x, y from the centre
     x = 0,
     y = 28,
     buffs = {
@@ -223,19 +224,19 @@ ns.config.readout = {
   -- Your tracked buffs (Blizzard's Cooldown Manager, "Tracked Buffs")
   -- beside the mouse, while they are on you, with their time left. Pick
   -- the buffs in the Cooldown Manager's options. buffs_point is the
-  -- viewer's point placed at x, y from the pointer: "BOTTOMLEFT" puts it
+  -- viewer's point placed at x, y from the centre: "BOTTOMLEFT" puts it
   -- above and to the right, on the swing ring and above the big
   -- cooldowns. buffs_scale shrinks it against its Edit Mode size while
   -- docked.
   buffs = true,
   buffs_point = "BOTTOMLEFT",
   buffs_x = 22,
-  -- Clear of the big cooldowns' row (34 px icons, centred on the pointer).
+  -- Clear of the big cooldowns' row (34 px icons, at the centre).
   buffs_y = 26,
   buffs_scale = 0.8,
 
   -- Icon size and text size of the target cast and boss rows, and the
-  -- target cast's place against the mouse pointer, in pixels (positive y
+  -- target cast's place against the centre, in pixels (positive y
   -- is up).
   icon_size = 37,
   text_size = 13,
