@@ -107,6 +107,10 @@ ns.config.combat.buffs = {
       item = { "Sleeping Bag" }, leveling = true },
     -- Basic Campfire (cooking) and its Cozy Fire buff.
     { label = "Campfire", buff = { "Cozy Fire" }, spell = 818 },
+    -- A Welcoming Campfire's buff (rested): its seconds counting down
+    -- from 60, only while it is on. Grey to the end (warn_at = 0).
+    { label = "Welcoming Campfire", buff = { "Welcoming Campfire" },
+      warn_at = 0 },
     -- Well Fed's time left while it is on, and on hover its bonus; once
     -- it is gone, food in your bags shows as a consumable (click to eat).
     -- One buff gives both a stat and more experience ("Your Agility is
