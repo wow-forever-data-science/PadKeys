@@ -242,4 +242,11 @@ ns.config.readout = {
   y = -80,
   -- Slightly rounded corners, as on the PadKeys bar; false for square.
   rounded = true,
+
+  -- The game's arrow hidden over the 3D world (Pointer.lua), so the ring
+  -- and the G wheel's copy are your pointer. It stays over the interface,
+  -- while you drag something and while a spell waits for a target.
+  -- Without flicker it needs the software cursor (CVar HardwareCursor 0,
+  -- set in wow-settings). false: the arrow as always.
+  hide_pointer = true,
 }

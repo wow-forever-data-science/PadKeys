@@ -37,7 +37,7 @@ what is untested.
 - Managed frames - an Edit Mode system in its default place is re-anchored by `BottomManagedFrameContainer` on every `Layout`; re-dock in a post-hook on the container's `Layout`
 - Edit Mode systems replace `SetScale` - call the widget's own: `getmetatable(frame).__index.SetScale`
 - No "not ready" error - an action pressed on cooldown sends no `UI_ERROR_MESSAGE`; decide from the slot's cooldown state before the press (PadKeys_NotReady)
-- No custom cursor - `SetCursor` with an addon's own image leaves the arrow as it is, also after a restart; the pointer can't be hidden
+- Cursor images - `SetCursor` ignores an addon's own image, also after a restart; a transparent image from the game's data works (`Interface\WorldMap\Talador\Gulrok4`, as Glint does), set again on `CURSOR_CHANGED` and every frame (PadKeys_Readout `Pointer.lua`)
 - Health curves - pass `usePredicted = false` to `UnitHealthPercent`; a heal on its way pushes the predicted percent over 100%
 - Item cooldowns - a bag item's numbers are secret in combat and have no duration object; an action slot holding the item gives one
 - Texture colour sets alpha - `SetVertexColor` after `SetAlpha` undoes the alpha (unlit frames showed as white squares); set the colour first, and pulse on a frame of its own
