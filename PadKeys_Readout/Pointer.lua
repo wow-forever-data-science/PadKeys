@@ -9,9 +9,10 @@
 --   cursor (CVar HardwareCursor 0) draws once a frame, after the change.
 --   That CVar belongs to wow-settings, so it is not set here.
 --
--- The arrow stays over the interface (bags, bars, windows), while
--- something is on the cursor, while a spell waits for a target, and while
--- you turn with the mouse (the client hides it then). Nothing covers the
+-- Over the interface (bags, bars, windows) it hides too with
+-- c.hide_pointer_ui; the ring's centre is where you click. The arrow
+-- stays while something is on the cursor, while a spell waits for a
+-- target, and while you turn with the mouse (the client hides it then). Nothing covers the
 -- world: tooltips, mouseover, clicks and the camera work as always.
 
 local ns = PadKeys
@@ -39,7 +40,7 @@ local function over_world()
 end
 
 local function wanted()
-  return over_world() and not GetCursorInfo() and
+  return (c.hide_pointer_ui or over_world()) and not GetCursorInfo() and
          not (SpellIsTargeting and SpellIsTargeting())
 end
 

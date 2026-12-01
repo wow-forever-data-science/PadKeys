@@ -673,8 +673,9 @@ of the size it had; holding G covers it while the wheel is open:
   Mode still shows them where Blizzard keeps them.
 
 Over the 3D world the game's **arrow is hidden** (`hide_pointer`), so
-the ring and the G wheel's copy are your pointer. It shows over the
-interface, while you drag something and while a spell waits for a
+the ring and the G wheel's copy are your pointer. Over the interface
+it hides too (`hide_pointer_ui`): you click with the ring's centre. It
+shows while you drag something and while a spell waits for a
 target; tooltips, clicks and the camera work as always. The arrow is a
 transparent image from the game's own data, as the Glint addon does it
 (an addon's own image is ignored). It needs the software cursor (CVar
@@ -1492,8 +1493,8 @@ is loaded.
     with the buff on, send the Camp Benefits line above (step 54).
 73. **No arrow over the world**: after a full client restart, move the
     mouse over open ground, a mob and an NPC: no arrow, only the rings;
-    the mob's tooltip still shows and a click still targets it. Over a
-    bag or the bars the arrow is back; pick up an item or cast a ground
+    the mob's tooltip still shows and a click still targets it. Pick
+    up an item or cast a ground
     spell (Flare, Blizzard): the arrow is back until you place it. If the
     arrow flickers, check `/run print(C_CVar.GetCVar("HardwareCursor"))`
     is 0. If it never hides, send
@@ -1503,6 +1504,10 @@ is loaded.
     same ring, no second ring outside it. Cast a spell with a cast time
     while swinging: the blue fill draws over the white one; after the
     cast the white swing shows again.
+75. **No arrow over windows**: open a crafting window and your bags:
+    no arrow, only the ring; click a recipe and a bag item with the
+    ring's centre: each one is picked. Pick up an item: the arrow shows
+    while you hold it.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
