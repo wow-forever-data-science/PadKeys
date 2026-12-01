@@ -68,7 +68,11 @@ frame:SetSize(size, size)
 frame:SetPoint("CENTER")
 frame:EnableMouse(false)
 
--- The grey track the fill runs along, while anything fills.
+-- Over the swing timer, which shares the ring (Swing.lua).
+frame:SetFrameLevel(readout:GetFrameLevel() + 5)
+
+-- The grey track the fill runs along: always (r.track = "always"), the
+-- pointer while the arrow is hidden, or only while anything fills.
 local track = frame:CreateTexture(nil, "BACKGROUND")
 track:SetAllPoints()
 track:SetTexture(RING)
@@ -208,7 +212,8 @@ end
 local casting = false
 
 local function refresh_track()
-  track:SetShown(gcd:IsShown() or blue:IsShown() or yellow:IsShown())
+  track:SetShown(r.track == "always" or gcd:IsShown() or blue:IsShown()
+                 or yellow:IsShown())
 end
 
 local function update_gcd()

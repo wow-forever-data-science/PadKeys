@@ -13,7 +13,10 @@ ns.config.readout = {
     size = 48,           -- pixels across, just inside the G wheel's inner
                          -- icons; the line is about 7 px thick
                          -- (Media/CastRing.tga, tools/make_ring.py)
-    track_alpha = 0.25,  -- the grey track under the fill, while it fills
+    -- The grey track: "always" shows it all the time, the pointer while
+    -- the game's arrow is hidden (hide_pointer); "fill" only under a fill.
+    track = "always",
+    track_alpha = 0.25,
     -- true: the colour grows round the ring as time passes (fills up);
     -- false: it shrinks (drains).
     fill = true,
@@ -65,16 +68,18 @@ ns.config.readout = {
     hit_by_health = { { 0, 1 }, { 0.5, 1 }, { 0.8, 0 }, { 1, 0 } },
   },
 
-  -- Your swing timer (Swing.lua): a thin ring just outside the cast ring
-  -- (about 4 px, Media/Thin.tga) that fills from one auto attack to the
-  -- next, white for melee, orange for Auto Shot. Its faint track stays on all through combat
-  -- (track = "combat"; "swing" shows it only while it fills): it is the
-  -- line the icons below sit on.
+  -- Your swing timer (Swing.lua): it fills the cast ring itself (same
+  -- size, line and grey track) from one auto attack to the next, white
+  -- for melee, orange for Auto Shot. A cast or the global cooldown draws
+  -- over it while it fills. size = nil takes the cast ring's size; a
+  -- number makes it a thin ring of its own (Media/Thin.tga) again, with
+  -- its own track: track = "combat" all through combat, "swing" only
+  -- while it fills, "none" never.
   swing = {
     enabled = true,
-    size = 60,           -- pixels across: 25% over the cast ring (48)
+    size = nil,
     alpha = 0.85,
-    track = "combat",
+    track = "none",
     track_alpha = 0.2,
     fill = true,         -- as the cast ring: true fills up, false drains
     main_hand = true,
@@ -85,8 +90,8 @@ ns.config.readout = {
     off_color = { 0.7, 0.7, 0.7 },
   },
 
-  -- Everything below sits outside the swing ring with some room (about
-  -- 40 px from the centre). Holding G covers it while the wheel is open.
+  -- Everything below sits outside the ring with some room (about 40 px
+  -- from the centre). Holding G covers it while the wheel is open.
 
   -- Your big cooldowns that are ready (Big.lua), right of the pointer: a
   -- row of icons for self-buffs, trinkets and impactful spells on any
