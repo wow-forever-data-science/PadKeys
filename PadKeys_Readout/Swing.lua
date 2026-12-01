@@ -1,12 +1,9 @@
 -- Your swing timer around the mouse pointer (Config.lua, readout.swing):
--- a thin ring just outside the cast ring that fills from one auto attack
--- to the next: white for your main hand, orange for Auto Shot, and the off
--- hand if you ask for it.
---
--- Its faint track is the line the readouts sit on: shown all through
--- combat (swing.track = "combat"), with the cast ring inside it and the
--- big cooldowns, tracked buffs, totems, boss rows, debuffs, your pet and
--- the hits you take just outside it.
+-- it fills the cast ring itself from one auto attack to the next: white
+-- for your main hand, orange for Auto Shot, and the off hand if you ask
+-- for it. The cast ring's frame sits above, so a cast or the global
+-- cooldown draws over it. With swing.size set it is a thin ring of its
+-- own instead, with its own faint track (swing.track).
 --
 -- The client tells us each swing as it happens (PLAYER_SWING, from
 -- C_SwingTimer) with the time to the next one, so nothing is guessed from
@@ -24,7 +21,9 @@ if not (s and s.enabled and readout) then
 end
 
 local MEDIA = "Interface\\AddOns\\PadKeys_Readout\\Media\\"
-local size = s.size or 70
+local ring = c.ring and c.ring.enabled and c.ring
+local size = s.size or (ring and ring.size) or 48
+local texture = MEDIA .. (s.size and "Thin" or "CastRing")
 
 local types = Enum and Enum.PlayerSwingType or {}
 local MAIN, OFF, RANGED = types.MainHand or 0, types.OffHand or 1, types.Ranged or 2
@@ -37,7 +36,7 @@ frame:EnableMouse(false)
 -- The faint track: in combat, or only under a filling ring.
 local track = frame:CreateTexture(nil, "BACKGROUND")
 track:SetAllPoints()
-track:SetTexture(MEDIA .. "Thin")
+track:SetTexture(texture)
 track:SetVertexColor(0.5, 0.5, 0.5, s.track_alpha or 0.2)
 track:Hide()
 
@@ -48,6 +47,10 @@ local function in_combat()
 end
 
 local function refresh_track()
+  if s.track ~= "combat" and s.track ~= "swing" then
+    track:Hide()
+    return
+  end
   local any = s.track == "combat" and in_combat() or false
   for _, layer in pairs(layers) do
     any = any or layer:IsShown()
@@ -67,7 +70,7 @@ local function make_layer(color, layer_size)
   -- Reverse: the coloured part is the time gone, so it fills up towards
   -- the next swing.
   cd:SetReverse(s.fill ~= false)
-  pcall(cd.SetSwipeTexture, cd, MEDIA .. "Thin")
+  pcall(cd.SetSwipeTexture, cd, texture)
   pcall(cd.SetUseCircularEdge, cd, true)
   cd:SetSwipeColor(color[1], color[2], color[3], s.alpha or 0.85)
   cd:HookScript("OnCooldownDone", function()

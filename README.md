@@ -46,7 +46,7 @@ error points at one part:
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
 | **PadKeys_CombatText** | Small combat text: your hits scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
-| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, a swing timer ring around it, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
+| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
@@ -600,12 +600,14 @@ What changes fast, beside the mouse pointer, only while it matters:
   - out of a cast, the **global cooldown** fills it faintly, in combat;
   - hits you take no longer flash it red: they show lower right of the
     mouse (PadKeys_CombatText). `ring.hits = true` brings the flash back;
-- a **swing ring** just outside it: a thin ring that fills from one auto
-  attack to the next, white for melee, orange for Auto Shot (the client's
-  own swing timer, `PLAYER_SWING`). Its faint track stays on all through
-  combat and is the line everything else sits on.
+- its **grey track** always shows (`ring.track`), so with the arrow
+  hidden the ring is your pointer;
+- your **swing timer** fills the same ring from one auto attack to the
+  next, white for melee, orange for Auto Shot (the client's own swing
+  timer, `PLAYER_SWING`). A cast or the global cooldown draws over it.
+  `swing.size` makes it a thin ring of its own again.
 
-Everything else sits outside the swing ring with some room (about 40 px
+Everything else sits outside the ring with some room (about 40 px
 from the pointer, or the centre `cursor_offset` in `PadKeys/Config.lua`
 sets), at about two thirds
 of the size it had; holding G covers it while the wheel is open:
@@ -1496,6 +1498,11 @@ is loaded.
     arrow flickers, check `/run print(C_CVar.GetCVar("HardwareCursor"))`
     is 0. If it never hides, send
     `/run print(SetCursor("Interface\\WorldMap\\Talador\\Gulrok4"), GetMouseFoci()[1])`.
+74. **One ring**: out of combat with no cast, a faint grey ring sits at
+    the hidden arrow's tip. Melee a mob: the swing fills white in that
+    same ring, no second ring outside it. Cast a spell with a cast time
+    while swinging: the blue fill draws over the white one; after the
+    cast the white swing shows again.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
