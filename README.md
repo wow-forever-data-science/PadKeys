@@ -670,6 +670,14 @@ of the size it had; holding G covers it while the wheel is open:
   buffs, so this works in combat; PadKeys only moves the icons, and Edit
   Mode still shows them where Blizzard keeps them.
 
+Over the 3D world the game's **arrow is hidden** (`hide_pointer`), so
+the ring and the G wheel's copy are your pointer. It shows over the
+interface, while you drag something and while a spell waits for a
+target; tooltips, clicks and the camera work as always. The arrow is a
+transparent image from the game's own data, as the Glint addon does it
+(an addon's own image is ignored). It needs the software cursor (CVar
+`HardwareCursor` 0, owned by `wow-settings`) to not flicker.
+
 While you turn with the right mouse button the pointer is hidden, so the
 readout stays where it was. Times, names and icons are secret in combat
 and during encounters; they go straight from Blizzard's duration objects
@@ -1480,6 +1488,14 @@ is loaded.
 72. **Welcoming Campfire**: rest at a Welcoming Campfire: the buff bar
     shows its icon with 1m, then 59s counting down to 0. If nothing shows
     with the buff on, send the Camp Benefits line above (step 54).
+73. **No arrow over the world**: after a full client restart, move the
+    mouse over open ground, a mob and an NPC: no arrow, only the rings;
+    the mob's tooltip still shows and a click still targets it. Over a
+    bag or the bars the arrow is back; pick up an item or cast a ground
+    spell (Flare, Blizzard): the arrow is back until you place it. If the
+    arrow flickers, check `/run print(C_CVar.GetCVar("HardwareCursor"))`
+    is 0. If it never hides, send
+    `/run print(SetCursor("Interface\\WorldMap\\Talador\\Gulrok4"), GetMouseFoci()[1])`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
