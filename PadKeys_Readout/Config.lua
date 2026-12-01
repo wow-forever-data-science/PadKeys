@@ -254,4 +254,7 @@ ns.config.readout = {
   -- Without flicker it needs the software cursor (CVar HardwareCursor 0,
   -- set in wow-settings). false: the arrow as always.
   hide_pointer = true,
+  -- Hidden over the interface too (bags, bars, windows): you click with
+  -- the ring's centre (PadKeys/Config.lua cursor_offset at 0, 0).
+  hide_pointer_ui = true,
 }
