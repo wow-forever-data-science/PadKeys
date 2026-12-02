@@ -65,8 +65,10 @@ ns.config.cursor = {
   -- (a number is a list index), or a list of paths where the first one
   -- shown wins; otherwise the top-left button. Vendors land on the first
   -- item and trainers on the next skill you can learn (Services.lua).
-  -- Professions land on the first profession tab on the right, to pick one
-  -- with W/S and F; the cursor then moves into its recipes. Space or F on a text field lets you type in it;
+  -- Professions land on the recipe search box (F or Space to type), or on
+  -- the first profession tab on the right when no profession is shown, to
+  -- pick one with W/S and F; the cursor then moves to its search box.
+  -- Space or F on a text field lets you type in it;
   -- Escape or Enter goes back to moving. Popups land on their text field
   -- (e.g. "type DELETE") or else on the accept button. The auction house
   -- lands on its search box (F or Space to type), then on Search once you
@@ -88,8 +90,8 @@ ns.config.cursor = {
                           "ItemSellFrame.ItemDisplay",
                           "CommoditiesSellFrame.ItemDisplay",
                           "SearchBar.SearchBox" },
-    ProfessionsFrame = { "rightProfessionTabs.1",
-                         "CraftingPage.RecipeList.SearchBox" },
+    ProfessionsFrame = { "CraftingPage.RecipeList.SearchBox",
+                         "rightProfessionTabs.1" },
     StaticPopup1 = { "EditBox", "ButtonContainer.Button1" },
     StaticPopup2 = { "EditBox", "ButtonContainer.Button1" },
     StaticPopup3 = { "EditBox", "ButtonContainer.Button1" },
