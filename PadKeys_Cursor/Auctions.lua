@@ -1,5 +1,6 @@
--- The auction house: the cursor lands on Search when the window opens, and
--- on Create Auction when the sell tab opens or an item is put up for sale
+-- The auction house: the cursor lands on the search box when the window
+-- opens (F or Space to type, Enter to search), and on Create Auction when
+-- the sell tab opens or an item is put up for sale
 -- (autoFocus in Config.lua). Blizzard switches tabs with SetDisplayMode,
 -- not by opening the window again, so the cursor follows each switch.
 -- On the sell tab the all key (Cmd+F) creates the auction.
