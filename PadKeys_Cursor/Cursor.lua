@@ -863,8 +863,9 @@ end
 
 -- The bags key: opens the bags by clicking Blizzard's backpack button
 -- through a secure button (opened from addon code they would be tainted),
--- then puts the cursor on the sort bags button (BagItemAutoSortButton),
--- else the search box, else the first slot. In combat the cursor is off, so
+-- then puts the cursor on the search box (BagItemSearchBox; F or Space to
+-- type, Escape or Enter goes back to moving), else the sort bags button,
+-- else the first slot. In combat the cursor is off, so
 -- it only opens the bags; a second press closes them.
 local function open_bag()
   if ContainerFrameCombinedBags and ContainerFrameCombinedBags:IsVisible() then
@@ -890,7 +891,7 @@ bags:HookScript("OnClick", function()
     if not root then
       return
     end
-    for _, name in ipairs({ "BagItemAutoSortButton", "BagItemSearchBox" }) do
+    for _, name in ipairs({ "BagItemSearchBox", "BagItemAutoSortButton" }) do
       local frame = _G[name]
       if frame and frame:IsVisible() then
         ns.cursor_select(frame)

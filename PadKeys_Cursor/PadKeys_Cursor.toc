@@ -8,7 +8,6 @@
 
 Config.lua
 Cursor.lua
-BagSearch.lua
 Dialogs.lua
 Services.lua
 Professions.lua

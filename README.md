@@ -941,25 +941,9 @@ the first press selects it), on a vendor
 item it buys a full stack (or as many as you can afford), at a mailbox it
 opens all mail or sends the letter (with the cursor off too, after
 dragging items in with the mouse), in the talents it applies your picks. **B** opens your bags with the
-cursor on sort bags (in combat it only opens them; press B again to
-close). It clicks Blizzard's backpack button through a secure button, so
+cursor on the bag search box: F or Space to type, Escape or Enter to
+move again (in combat it only opens them; press B again to close). It clicks Blizzard's backpack button through a secure button, so
 the bags aren't tainted.
-
-**/** searches the open bags, like `/` in vim (out of combat; the cursor
-needn't be on). A search line opens above the bags; as you type, items
-that don't match grey out and the cursor jumps to the best match. It's a
-fuzzy match, as in fzf: the letters in order with gaps allowed (`mhp`
-finds Minor Healing Potion), and every space-separated word must match
-(`pot heal`). Word starts and runs of letters rank higher, shorter names
-first; an item's type also matches as written (`food`, `cloth`), below
-name matches. Tab, Down or Ctrl+N goes to the next match, Shift+Tab, Up or
-Ctrl+P to the previous; **Enter** keeps the matches and gives the keys back
-to the cursor, so F / Space uses the item, and then **N** / **Shift+N** step
-through the matches. Escape, or Backspace on an empty line, clears the
-search; so does closing the bags or combat. `/` is only taken while the
-bags are open (Enter, then `/`, still starts a chat command), and N only
-while kept matches show (it keeps its own binding otherwise). Keys and dimming in
-`ns.config.bag_search` (PadKeys_Cursor `Config.lua`).
 
 | Key | Does |
 |---|---|
@@ -969,7 +953,6 @@ while kept matches show (it keeps its own binding otherwise). Keys and dimming i
 | Ctrl+F | Pick up a spell or item; move to an action bar slot or bag slot and click to place it (takes over Last target while the cursor is on) |
 | Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab |
 | Tab / Shift+Tab | Jump to the next / previous open window (the gamepad's "Next Frame") |
-| / | With the bags open: fuzzy-search them; Enter keeps the matches, N / Shift+N step through them |
 | Esc / Backspace | Close the window the cursor is in (the gamepad's B). Where there's nothing to close (unit frames, auras, popups), leave the cursor. |
 
 While the cursor is on, these keys drive it instead of moving you, like the
@@ -1111,11 +1094,8 @@ is loaded.
 6. **Cursor**: open the spellbook and bags, press Shift+\`, move with WASD,
    Tab between the windows, Space on a spell, Shift+F on a bag item,
    Esc to close the window.
-   **Bag search**: open the bags with B, press /, type `pot` (the
-   non-potions grey out, the cursor is on the best potion), Tab to the
-   next, Enter, then N / Shift+N; F uses the item. / again and Escape
-   clears it; Backspace on an empty line too. Type `food`: food and drink
-   match by type. Pressing / with the bags closed still opens chat.
+   **Bag search**: press B (cursor on), the cursor is on the bags' search
+   box; F, type `pot`, Enter, then move to a potion and F uses it.
 7. **NPC dialogs**: talk to a quest giver with F and keep pressing F; pick a
    reward with S and F. Talk to an innkeeper or banker, move to an option
    with S and press F. Esc closes.
