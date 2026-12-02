@@ -294,7 +294,8 @@ ns.config.radial = {
       fight = {
         [6] = { mana = 0.25 },                -- mana potion, south-west
         [7] = { health = 0.5, hits = true },  -- healthstone, south
-        [8] = { health = 0.6, hits = true },  -- healing potion, south-east
+        -- Health only: lit by heavy hits it lit at almost full health.
+        [8] = { health = 0.6 },               -- healing potion, south-east
       },
     },
   },

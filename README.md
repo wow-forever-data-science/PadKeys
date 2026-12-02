@@ -525,7 +525,7 @@ a new line glides the older ones further up to make room.
   or the tank role) it is half shown at full health and fully shown at
   70%. **Heavy damage** (a crit, a crushing blow, or 4 hits within 1.5 s)
   shows it fully for 3 seconds whatever your health, and lights G's
-  healing slices. `anchor = "center"` puts it under your character.
+  healing slices (not the healing potion). `anchor = "center"` puts it under your character.
 
 Damage amounts and health are secret in combat: they can be shown but not
 compared, so the alpha comes from Blizzard's health curve
@@ -835,8 +835,8 @@ A segment **lights up** when its moment comes: on the faint copy it shows
 at full strength with a white frame, and on the open wheel its slice
 glows. By default:
 
-- the **healing potion** (south-east) under 60% health and the
-  **healthstone** (south) under 50%, and both for 3 seconds after heavy
+- the **healing potion** (south-east) under 60% health, and the
+  **healthstone** (south) under 50% or for 3 seconds after heavy
   damage; the **mana potion** (south-west) under 25% mana. A lit item
   shows on cooldown too, greyed with a dark swipe and the seconds left;
   in combat the seconds need the item on an action bar as well (a hidden
@@ -1396,7 +1396,8 @@ is loaded.
     health: the healing potion shows lower right of the mouse. Drink it,
     stay under 60%: it stays, greyed with a dark swipe. With the potion
     also on an action bar (a hidden one), the seconds left show on it in
-    combat; without, only out of combat.
+    combat; without, only out of combat. At full health, take a crit: the
+    potion stays unlit (the healthstone lights for 3 seconds).
 53. **Only worn items in the big cooldowns**: with potions and a bag
     item with a cooldown (sleeping bag) on an action bar, target an enemy
     out of combat at full health and mana: only Stoneform (and other big
