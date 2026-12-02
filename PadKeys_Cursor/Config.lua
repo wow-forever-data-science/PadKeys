@@ -96,6 +96,25 @@ ns.config.cursor = {
   },
 }
 
+-- Fuzzy search in the bags, like / in vim (BagSearch.lua). With the bags
+-- open and out of combat, / opens a search line above them: type part of
+-- a name, letters in order ("mhp" finds Minor Healing Potion, "pot heal"
+-- needs both words). Items that don't match grey out and the cursor jumps
+-- to the best match. Tab / Down / Ctrl+N next, Shift+Tab / Up / Ctrl+P
+-- previous; Enter keeps the matches (F / Space uses the item), Escape or
+-- Backspace on an empty line clears them. The keys are only taken while
+-- the bags are open; next / previous only after Enter (N keeps its own
+-- binding otherwise).
+ns.config.bag_search = {
+  open = { "/" },
+  next = { "N" },
+  previous = { "SHIFT-N" },
+  -- Also match an item's type ("food", "potion", "cloth"), below names.
+  types = true,
+  -- How dark the cover over an item that doesn't match (0 to 1).
+  dim = 0.75,
+}
+
 ns.config.vendor = {
   -- Repair all gear from your own money when a vendor window opens.
   autoRepair = true,
