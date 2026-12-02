@@ -925,9 +925,10 @@ it is already on. Where it lands depends on the window:
 
 - vendor: the first item;
 - trainer: the next skill you can learn;
-- professions: the recipe search box, so F or Space starts typing; with no
-  profession shown, the first profession tab on the right, to pick one
-  with W/S and F, and the cursor then moves to its search box;
+- professions: in the recipe search box, so you can type straight away
+  (Escape or Enter goes back to moving); with no profession shown, the
+  first profession tab on the right, to pick one with W/S and F, and the
+  cursor then moves into its search box;
 - popup: its text field or accept button. Popups the game raises on its
   own (a resurrect offer, release spirit, an invite, a duel, a summon, a
   trade) never take the cursor, so a jump or an interact can't accept
@@ -1191,9 +1192,9 @@ is loaded.
 19. **Chat**: every chat window, and a new whisper tab, on a black
     background.
 20. **Menu cursor** (PadKeys_Cursor): open a profession (e.g. Alchemy);
-    the cursor should sit on the recipe search box, and F should let you
-    type. Pick another tab on the right with F; the cursor should move to
-    its search box. Cmd+F on a recipe selects it, a second press
+    the recipe search box should take your typing straight away. Escape,
+    then pick another tab on the right with F; its search box should take
+    your typing. Cmd+F on a recipe selects it, a second press
     creates all; Cmd+F on a
     vendor's reagent buys a stack.
 

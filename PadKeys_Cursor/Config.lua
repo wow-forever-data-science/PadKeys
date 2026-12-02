@@ -65,9 +65,9 @@ ns.config.cursor = {
   -- (a number is a list index), or a list of paths where the first one
   -- shown wins; otherwise the top-left button. Vendors land on the first
   -- item and trainers on the next skill you can learn (Services.lua).
-  -- Professions land on the recipe search box (F or Space to type), or on
-  -- the first profession tab on the right when no profession is shown, to
-  -- pick one with W/S and F; the cursor then moves to its search box.
+  -- Professions land in the recipe search box, ready to type (autoType), or
+  -- on the first profession tab on the right when no profession is shown,
+  -- to pick one with W/S and F; the cursor then moves into its search box.
   -- Space or F on a text field lets you type in it;
   -- Escape or Enter goes back to moving. Popups land on their text field
   -- (e.g. "type DELETE") or else on the accept button. The auction house
@@ -97,6 +97,10 @@ ns.config.cursor = {
     StaticPopup3 = { "EditBox", "ButtonContainer.Button1" },
     StaticPopup4 = { "EditBox", "ButtonContainer.Button1" },
   },
+  -- Windows whose autoFocus text field gets the caret as they open, so you
+  -- type straight away without F first; Escape or Enter goes back to
+  -- moving. Add "AuctionHouseFrame" for its search box.
+  autoType = { "ProfessionsFrame" },
 }
 
 -- Fuzzy search in the bags, like / in vim (BagSearch.lua). With the bags

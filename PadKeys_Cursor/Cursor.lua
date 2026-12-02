@@ -822,6 +822,16 @@ function ns.cursor_select(frame)
   end
 end
 
+-- Put the cursor on a text field with the caret in it, so you can type
+-- straight away; Escape or Enter gives the keys back to the cursor.
+function ns.cursor_type(text_field)
+  ns.cursor_select(text_field)
+  if ns.cursor_current() == text_field and
+    text_field:IsObjectType("EditBox") then
+    text_field:SetFocus()
+  end
+end
+
 -- Put the cursor on the first (top-left) button inside root, starting the
 -- cursor if it is off.
 function ns.cursor_focus_in(root)
@@ -978,7 +988,9 @@ local function take_cursor(frame)
       return
     end
     local child = name and focus_child(name)
-    if child then
+    if child and tContains(ns.config.cursor.autoType or {}, name) then
+      ns.cursor_type(child)
+    elseif child then
       ns.cursor_select(child)
     else
       ns.cursor_focus_in(frame)

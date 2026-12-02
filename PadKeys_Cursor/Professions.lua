@@ -8,9 +8,9 @@
 --   (ProfessionsCraftingPageMixin:Create, with the amount in its box).
 -- * F on the Create / Create All buttons runs them.
 -- * F on a side tab (a profession, or the overview) opens it, and the
---   cursor moves to the recipe search box (F or Space to type). The window
---   opens on a profession's search box, or on the first tab when it shows
---   no profession (autoFocus in Config.lua).
+--   cursor moves to the recipe search box, ready to type. The window opens
+--   on a profession's search box, ready to type, or on the first tab when
+--   it shows no profession (autoFocus and autoType in Config.lua).
 -- * The all key (Cmd+F) on a selected recipe, or on either button,
 --   creates all; on another recipe it selects it first.
 --
@@ -158,9 +158,9 @@ caster:SetScript("PostClick", function()
   ProfessionsFrame.BookPage:Hide()
   ProfessionsFrame.CraftingPage:Show()
   ProfessionsFrame:RightTabSelected(tab)
-  -- Onto the recipe search box once the page has laid itself out.
+  -- Into the recipe search box once the page has laid itself out.
   C_Timer.After(0.2, function()
-    ns.cursor_select(ProfessionsFrame.CraftingPage.RecipeList.SearchBox)
+    ns.cursor_type(ProfessionsFrame.CraftingPage.RecipeList.SearchBox)
   end)
 end)
 
