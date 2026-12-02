@@ -797,8 +797,9 @@ dragging new ranks onto a bar as you level or restock. It shows one set
 in combat and another out of it:
 
 - **In combat**, in the directions of the readouts at the mouse: rage
-  potion east, Limited Invulnerability Potion north-east, Swiftness
-  Potion north, Free Action Potion north-west, bandage west, mana potion
+  potion east, Limited Invulnerability Potion north-east, Hearthstone
+  north (as out of combat, to hearth out of a fight going badly), Free
+  Action Potion north-west, bandage west, mana potion
   south-west, healthstone south, healing potion south-east.
 - **Out of combat**: drink east, food north-east, Hearthstone north,
   Astral Recall north-west (shamans; a spell segment,
@@ -1226,7 +1227,8 @@ is loaded.
     you use it. Flick a short way: an inner
     icon highlights; flick further: an outer one, with a white square.
     Release on the drink: you drink. Pull a mob and hold G: Action Bar 6
-    inside, healing potion, healthstone and the rest outside. If you
+    inside, healing potion, healthstone and the rest outside, the
+    Hearthstone north as out of combat. If you
     often get the outer ring when you meant the inner one, raise
     `outer_from` (e.g. 66). Drink a
     potion in combat: it greys with its cooldown. Buy a better potion: it

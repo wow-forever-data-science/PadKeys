@@ -136,11 +136,12 @@ ns.config.radial = {
     sets = {
       -- In the directions of the readouts at the mouse: buffs upper
       -- right, healing lower right (where your incoming damage shows).
-      -- Bandages west in both sets.
+      -- Bandages west and the Hearthstone north in both sets (in a fight,
+      -- to hearth out of one going badly).
       fight = {
         { "Mighty Rage Potion", "Great Rage Potion", "Rage Potion" },   -- E
         { "Limited Invulnerability Potion" },                           -- NE
-        { "Swiftness Potion" },                                         -- N
+        { "Hearthstone" },                                              -- N
         { "Free Action Potion" },                                       -- NW
         { use = "First Aid" },                                          -- W
         { "Major Mana Potion", "Superior Mana Potion", "Greater Mana Potion",
