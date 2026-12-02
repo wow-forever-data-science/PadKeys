@@ -1,5 +1,6 @@
 -- The auction house: the cursor lands on the search box when the window
--- opens (F or Space to type, Enter to search), and on Create Auction when
+-- opens (F or Space to type), and on Search once you stop typing (Enter
+-- searches, Escape doesn't), so F searches again. On Create Auction when
 -- the sell tab opens or an item is put up for sale
 -- (autoFocus in Config.lua). Blizzard switches tabs with SetDisplayMode,
 -- not by opening the window again, so the cursor follows each switch.
@@ -20,9 +21,27 @@ owner:SetScript("OnEvent", function(_, _, addon)
   if addon ~= "Blizzard_AuctionHouseUI" then
     return
   end
+  -- A search can set the Buy page again; only a switch to it takes the
+  -- cursor, so it stays on Search.
+  local last
   hooksecurefunc(AuctionHouseFrame, "SetDisplayMode", function(self)
-    if ns.cursor_current() and followed(self:GetDisplayMode()) then
+    local mode = self:GetDisplayMode()
+    local again = mode == last and mode == AuctionHouseFrameDisplayMode.Buy
+    last = mode
+    if ns.cursor_current() and followed(mode) and not again then
       ns.cursor_take(self)
+    end
+  end)
+  AuctionHouseFrame:HookScript("OnHide", function()
+    last = nil
+  end)
+
+  -- Leaving the search box puts the cursor on Search. Without this it
+  -- stayed on the box, and moving right landed on the box's clear button.
+  local bar = AuctionHouseFrame.SearchBar
+  bar.SearchBox:HookScript("OnEditFocusLost", function()
+    if ns.cursor_current() then
+      ns.cursor_select(bar.SearchButton)
     end
   end)
 end)

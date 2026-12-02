@@ -69,7 +69,8 @@ ns.config.cursor = {
   -- with W/S and F; the cursor then moves into its recipes. Space or F on a text field lets you type in it;
   -- Escape or Enter goes back to moving. Popups land on their text field
   -- (e.g. "type DELETE") or else on the accept button. The auction house
-  -- lands on its search box (F or Space to type, Enter to search), and its
+  -- lands on its search box (F or Space to type), then on Search once you
+  -- stop typing (Enter searches, F searches again), and its
   -- sell tab on Create Auction, or on the item slot while there is nothing
   -- to post (Auctions.lua). A greyed-out button is skipped.
   -- Popups the game raises on its own never take the cursor, as it would
