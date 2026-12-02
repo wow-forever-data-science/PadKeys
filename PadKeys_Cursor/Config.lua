@@ -69,9 +69,9 @@ ns.config.cursor = {
   -- with W/S and F; the cursor then moves into its recipes. Space or F on a text field lets you type in it;
   -- Escape or Enter goes back to moving. Popups land on their text field
   -- (e.g. "type DELETE") or else on the accept button. The auction house
-  -- lands on Search, and its sell tab on Create Auction, or on the item
-  -- slot while there is nothing to post (Auctions.lua). A greyed-out button
-  -- is skipped.
+  -- lands on its search box (F or Space to type, Enter to search), and its
+  -- sell tab on Create Auction, or on the item slot while there is nothing
+  -- to post (Auctions.lua). A greyed-out button is skipped.
   -- Popups the game raises on its own never take the cursor, as it would
   -- land on Accept (or Release Spirit) and Space or F, pressed to jump or
   -- interact, would click it. Names are Blizzard's StaticPopup keys.
@@ -86,7 +86,7 @@ ns.config.cursor = {
                           "CommoditiesSellFrame.PostButton",
                           "ItemSellFrame.ItemDisplay",
                           "CommoditiesSellFrame.ItemDisplay",
-                          "SearchBar.SearchButton" },
+                          "SearchBar.SearchBox" },
     ProfessionsFrame = { "rightProfessionTabs.1",
                          "CraftingPage.RecipeList.SearchBox" },
     StaticPopup1 = { "EditBox", "ButtonContainer.Button1" },
