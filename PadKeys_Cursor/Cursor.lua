@@ -410,7 +410,7 @@ end
 local field
 local focus = CreateFrame("Button", "PadKeysCursorFocus", UIParent)
 focus:SetScript("OnClick", function()
-  if field and field:IsVisible() then
+  if search_box and search_box:IsVisible() then
     field:SetFocus()
   end
 end)
@@ -915,9 +915,9 @@ local search = CreateFrame("Button", "PadKeysBagSearch", UIParent)
 search:RegisterForClicks("AnyDown")
 search:SetScript("OnClick", function()
   C_Timer.After(0, function()
-    local field = BagItemSearchBox
-    if field and field:IsVisible() then
-      ns.cursor_type(field)
+    local search_box = BagItemSearchBox
+    if search_box and search_box:IsVisible() then
+      ns.cursor_type(search_box)
     end
   end)
 end)
