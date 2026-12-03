@@ -833,8 +833,9 @@ turn with the right mouse button, and while a wheel is open.
 `show = "combat"` brings back the whole faint copy in combat.
 
 A segment **lights up** when its moment comes: on the faint copy it shows
-at full strength with a white frame, and on the open wheel its slice
-glows. By default:
+at full strength with a white frame in a dark edge (so it stands out over
+the map and the bags; `edge` and `edge_alpha` under `ghost`), and on the
+open wheel its slice glows. By default:
 
 - the **healing potion** (south-east) under 60% health, and the
   **healthstone** (south) under 50% or for 3 seconds after heavy
@@ -942,8 +943,10 @@ the first press selects it), on a vendor
 item it buys a full stack (or as many as you can afford), at a mailbox it
 opens all mail or sends the letter (with the cursor off too, after
 dragging items in with the mouse), in the talents it applies your picks. **B** opens your bags with the
-cursor on the bag search box: F or Space to type, Escape or Enter to
-move again (in combat it only opens them; press B again to close). It clicks Blizzard's backpack button through a secure button, so
+cursor on sort bags (in combat it only opens them; press B again to
+close). **/** with the bags open puts the cursor in their search box,
+ready to type; Escape or Enter moves again (`/` opens chat as usual with
+the bags closed; `bagSearch` in PadKeys_Cursor `Config.lua`). It clicks Blizzard's backpack button through a secure button, so
 the bags aren't tainted.
 
 | Key | Does |
@@ -954,6 +957,7 @@ the bags aren't tainted.
 | Ctrl+F | Pick up a spell or item; move to an action bar slot or bag slot and click to place it (takes over Last target while the cursor is on) |
 | Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab |
 | Tab / Shift+Tab | Jump to the next / previous open window (the gamepad's "Next Frame") |
+| / | With the bags open: type in their search box; Escape or Enter moves again |
 | Esc / Backspace | Close the window the cursor is in (the gamepad's B). Where there's nothing to close (unit frames, auras, popups), leave the cursor. |
 
 While the cursor is on, these keys drive it instead of moving you, like the
@@ -1095,8 +1099,9 @@ is loaded.
 6. **Cursor**: open the spellbook and bags, press Shift+\`, move with WASD,
    Tab between the windows, Space on a spell, Shift+F on a bag item,
    Esc to close the window.
-   **Bag search**: press B (cursor on), the cursor is on the bags' search
-   box; F, type `pot`, Enter, then move to a potion and F uses it.
+   **Bag search**: press B, the cursor is on sort bags; press /, type
+   `pot` (no "/" in the box), Enter, then move to a potion and F uses it.
+   Close the bags and / opens chat.
 7. **NPC dialogs**: talk to a quest giver with F and keep pressing F; pick a
    reward with S and F. Talk to an innkeeper or banker, move to an option
    with S and press F. Esc closes.

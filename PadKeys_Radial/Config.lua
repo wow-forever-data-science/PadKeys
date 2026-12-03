@@ -217,7 +217,7 @@ ns.config.radial = {
   -- page in `rings` as a ring of small icons around the cursor, the first
   -- inside ("main" is whatever G opens now). The G ring sits where the G
   -- wheel's icons will. Lit segments (below) show at full strength with a
-  -- white frame.
+  -- white frame in a dark edge, so they stand out over the map and bags.
   ghost = {
     enabled = true,
     rings = { "main", "items" },
@@ -233,6 +233,8 @@ ns.config.radial = {
                         -- outer rings are spaced by outer_spacing above,
                         -- as on the wheel
     fade = 0.2,         -- seconds to fade in or out
+    edge = 2,           -- pixels of dark edge around a lit icon's frame
+    edge_alpha = 0.85,  -- 0 for no edge
     countdown_size = 13, -- seconds left on an icon on cooldown
     pulse = 0.7,        -- seconds per pulse of a pulsing frame
   },

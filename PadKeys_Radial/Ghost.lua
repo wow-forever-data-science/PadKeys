@@ -3,7 +3,7 @@
 -- default the G wheel inside, its consumables outside). The G ring sits
 -- exactly where the G wheel's icons will when you press G there, so a
 -- glance tells you which way to flick. A lit segment (Lights.lua) shows
--- at full strength with a white frame; the rest stay faint, or with
+-- at full strength with a white frame in a dark edge; the rest stay faint, or with
 -- show = "lit" (the default) don't show at all.
 --
 -- A rule may give its frame a colour and a pulse (Lights.lua,
@@ -46,10 +46,20 @@ local function make_icon(radius_scale, index)
   -- The frame of a lit icon, behind it, on a frame of its own: the
   -- texture's alpha is the light (maybe secret), the frame's the pulse.
   -- A texture's colour is set before its alpha: setting the colour sets
-  -- the alpha too.
+  -- the alpha too. A dark edge around the frame keeps it apart from a
+  -- light background (the map) and from other icons (the bags).
   local glow_frame = CreateFrame("Frame", nil, frame)
   glow_frame:SetAllPoints(holder)
   glow_frame:SetFrameLevel(frame:GetFrameLevel() + 1)
+  local edge = glow_frame:CreateTexture(nil, "BACKGROUND", nil, -1)
+  local e = c.edge or 2
+  edge:SetPoint("TOPLEFT", -2 - e, 2 + e)
+  edge:SetPoint("BOTTOMRIGHT", 2 + e, -2 - e)
+  edge:SetColorTexture(0, 0, 0, 1)
+  edge:SetAlpha(0)
+  if c.rounded ~= false then
+    ns.round(glow_frame, edge, -2 - e)
+  end
   local glow = glow_frame:CreateTexture(nil, "BACKGROUND")
   glow:SetPoint("TOPLEFT", -2, 2)
   glow:SetPoint("BOTTOMRIGHT", 2, -2)
@@ -76,8 +86,8 @@ local function make_icon(radius_scale, index)
   if countdown then
     ns.style(countdown, c.countdown_size or 11)
   end
-  return { holder = holder, icon = icon, glow = glow, glow_frame = glow_frame,
-           cooldown = cooldown }
+  return { holder = holder, icon = icon, glow = glow, edge = edge,
+           glow_frame = glow_frame, cooldown = cooldown }
 end
 
 -- A duration object, { start, duration } or nil, as Wheel.lua takes it.
@@ -153,6 +163,7 @@ local function update_icons()
         color = color or WHITE
         item.glow:SetVertexColor(color[1], color[2], color[3])
         item.glow:SetAlpha(ns.light_alpha(ring.page, i, 0, 0.9))
+        item.edge:SetAlpha(ns.light_alpha(ring.page, i, 0, c.edge_alpha or 0.85))
         item.pulse = pulse and true or false
         if not item.pulse then
           item.glow_frame:SetAlpha(1)
