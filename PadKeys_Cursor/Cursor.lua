@@ -863,10 +863,9 @@ end
 
 -- The bags key: opens the bags by clicking Blizzard's backpack button
 -- through a secure button (opened from addon code they would be tainted),
--- then puts the cursor on the search box (BagItemSearchBox; F or Space to
--- type, Escape or Enter goes back to moving), else the sort bags button,
--- else the first slot. In combat the cursor is off, so
--- it only opens the bags; a second press closes them.
+-- then puts the cursor on the sort bags button (BagItemAutoSortButton),
+-- else the search box, else the first slot. In combat the cursor is off,
+-- so it only opens the bags; a second press closes them.
 local function open_bag()
   if ContainerFrameCombinedBags and ContainerFrameCombinedBags:IsVisible() then
     return ContainerFrameCombinedBags
@@ -891,7 +890,7 @@ bags:HookScript("OnClick", function()
     if not root then
       return
     end
-    for _, name in ipairs({ "BagItemSearchBox", "BagItemAutoSortButton" }) do
+    for _, name in ipairs({ "BagItemAutoSortButton", "BagItemSearchBox" }) do
       local frame = _G[name]
       if frame and frame:IsVisible() then
         ns.cursor_select(frame)
@@ -900,6 +899,62 @@ bags:HookScript("OnClick", function()
     end
     ns.cursor_focus_in(root)
   end)
+end)
+
+-- The bag search key (bagSearch, "/"): while the bags are open, out of
+-- combat, it puts the cursor on Blizzard's search box with the caret in
+-- it, so you type straight away; Escape or Enter goes back to moving. An
+-- override binding only while bags are open, so "/" opens chat otherwise.
+-- The caret goes in a frame later, so the "/" itself isn't typed.
+local BAG_FRAMES = { "ContainerFrameCombinedBags" }
+for i = 1, 13 do
+  BAG_FRAMES[#BAG_FRAMES + 1] = "ContainerFrame" .. i
+end
+
+local search = CreateFrame("Button", "PadKeysBagSearch", UIParent)
+search:RegisterForClicks("AnyDown")
+search:SetScript("OnClick", function()
+  C_Timer.After(0, function()
+    local field = BagItemSearchBox
+    if field and field:IsVisible() then
+      ns.cursor_type(field)
+    end
+  end)
+end)
+
+local function bind_search()
+  if InCombatLockdown() then
+    return
+  end
+  ClearOverrideBindings(search)
+  if not open_bag() then
+    return
+  end
+  for _, key in ipairs(ns.config.cursor.bagSearch or {}) do
+    SetOverrideBindingClick(search, true, key, "PadKeysBagSearch")
+  end
+end
+
+local function bags_changed()
+  C_Timer.After(0, bind_search)
+end
+for _, name in ipairs(BAG_FRAMES) do
+  local frame = _G[name]
+  if frame and frame.HookScript then
+    frame:HookScript("OnShow", bags_changed)
+    frame:HookScript("OnHide", bags_changed)
+  end
+end
+
+search:RegisterEvent("PLAYER_REGEN_DISABLED")
+search:RegisterEvent("PLAYER_REGEN_ENABLED")
+search:SetScript("OnEvent", function(_, event)
+  if event == "PLAYER_REGEN_DISABLED" then
+    -- Fires just before combat lockdown, so bindings can still be cleared.
+    ClearOverrideBindings(search)
+  else
+    bind_search()
+  end
 end)
 
 -- A bag item under the cursor: the click key uses it, as right-clicking

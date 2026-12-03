@@ -5,7 +5,7 @@ local ns = PadKeys
 
 -- Toggle the cursor by hand.
 ns.config.bindings["SHIFT-`"] = "PADKEYS_CURSOR"
--- Open / close the bags; out of combat the cursor lands on the search box.
+-- Open / close the bags; out of combat the cursor lands on sort bags.
 ns.config.bindings.B = "CLICK PadKeysBags:LeftButton"
 
 ns.config.cursor = {
@@ -101,6 +101,10 @@ ns.config.cursor = {
   -- type straight away without F first; Escape or Enter goes back to
   -- moving. Add "AuctionHouseFrame" for its search box.
   autoType = { "ProfessionsFrame" },
+  -- With the bags open (out of combat), these keys put the cursor in the
+  -- bags' search box, ready to type; Escape or Enter goes back to moving.
+  -- Only taken while the bags are open, so / still opens chat otherwise.
+  bagSearch = { "/" },
 }
 
 ns.config.vendor = {
