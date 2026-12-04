@@ -101,10 +101,18 @@ ns.config.cursor = {
   -- type straight away without F first; Escape or Enter goes back to
   -- moving. Add "AuctionHouseFrame" for its search box.
   autoType = { "ProfessionsFrame" },
-  -- With the bags open (out of combat), these keys put the cursor in the
-  -- bags' search box, ready to type; Escape or Enter goes back to moving.
-  -- Only taken while the bags are open, so / still opens chat otherwise.
-  bagSearch = { "/" },
+  -- With a window from searchBoxes open (out of combat), these keys put
+  -- the cursor in its search box, ready to type; Escape or Enter goes back
+  -- to moving. Only taken while such a box is shown, so / still opens chat
+  -- otherwise.
+  searchKeys = { "/" },
+  -- Search boxes the search keys type in: a global name and child keys.
+  -- The first one shown wins, so Settings comes before the bags.
+  searchBoxes = {
+    "SettingsPanel.SearchBox",              -- Esc > Options
+    "AuctionHouseFrame.SearchBar.SearchBox", -- auction house
+    "BagItemSearchBox",                     -- bags
+  },
 }
 
 ns.config.vendor = {

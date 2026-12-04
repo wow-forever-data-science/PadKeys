@@ -410,7 +410,7 @@ end
 local field
 local focus = CreateFrame("Button", "PadKeysCursorFocus", UIParent)
 focus:SetScript("OnClick", function()
-  if search_box and search_box:IsVisible() then
+  if field and field:IsVisible() then
     field:SetFocus()
   end
 end)
@@ -901,23 +901,37 @@ bags:HookScript("OnClick", function()
   end)
 end)
 
--- The bag search key (bagSearch, "/"): while the bags are open, out of
--- combat, it puts the cursor on Blizzard's search box with the caret in
--- it, so you type straight away; Escape or Enter goes back to moving. An
--- override binding only while bags are open, so "/" opens chat otherwise.
--- The caret goes in a frame later, so the "/" itself isn't typed.
-local BAG_FRAMES = { "ContainerFrameCombinedBags" }
-for i = 1, 13 do
-  BAG_FRAMES[#BAG_FRAMES + 1] = "ContainerFrame" .. i
+-- The search key (searchKeys, "/"): while a window with a search box in
+-- searchBoxes is open, out of combat, it puts the cursor on that box with
+-- the caret in it, so you type straight away; Escape or Enter goes back to
+-- moving. An override binding only while such a box is shown, so "/" opens
+-- chat otherwise. The first box shown wins. The caret goes in a frame
+-- later, so the "/" itself isn't typed. Settings and the auction house
+-- load later, so their boxes are hooked again on every ADDON_LOADED.
+local function search_box(path)
+  local frame = _G
+  for key in path:gmatch("[^.]+") do
+    frame = frame and frame[key]
+  end
+  return type(frame) == "table" and frame.IsVisible and frame or nil
 end
 
-local search = CreateFrame("Button", "PadKeysBagSearch", UIParent)
+local function shown_search_box()
+  for _, path in ipairs(ns.config.cursor.searchBoxes or {}) do
+    local found = search_box(path)
+    if found and found:IsVisible() then
+      return found
+    end
+  end
+end
+
+local search = CreateFrame("Button", "PadKeysSearch", UIParent)
 search:RegisterForClicks("AnyDown")
 search:SetScript("OnClick", function()
   C_Timer.After(0, function()
-    local search_box = BagItemSearchBox
-    if search_box and search_box:IsVisible() then
-      ns.cursor_type(search_box)
+    local found = shown_search_box()
+    if found then
+      ns.cursor_type(found)
     end
   end)
 end)
@@ -927,29 +941,39 @@ local function bind_search()
     return
   end
   ClearOverrideBindings(search)
-  if not open_bag() then
+  if not shown_search_box() then
     return
   end
-  for _, key in ipairs(ns.config.cursor.bagSearch or {}) do
-    SetOverrideBindingClick(search, true, key, "PadKeysBagSearch")
+  for _, key in ipairs(ns.config.cursor.searchKeys or {}) do
+    SetOverrideBindingClick(search, true, key, "PadKeysSearch")
   end
 end
 
-local function bags_changed()
+local function boxes_changed()
   C_Timer.After(0, bind_search)
 end
-for _, name in ipairs(BAG_FRAMES) do
-  local frame = _G[name]
-  if frame and frame.HookScript then
-    frame:HookScript("OnShow", bags_changed)
-    frame:HookScript("OnHide", bags_changed)
+
+local hooked_boxes = {}
+local function hook_search_boxes()
+  for _, path in ipairs(ns.config.cursor.searchBoxes or {}) do
+    local found = search_box(path)
+    if found and not hooked_boxes[found] then
+      hooked_boxes[found] = true
+      found:HookScript("OnShow", boxes_changed)
+      found:HookScript("OnHide", boxes_changed)
+    end
   end
 end
+hook_search_boxes()
 
+search:RegisterEvent("ADDON_LOADED")
 search:RegisterEvent("PLAYER_REGEN_DISABLED")
 search:RegisterEvent("PLAYER_REGEN_ENABLED")
 search:SetScript("OnEvent", function(_, event)
-  if event == "PLAYER_REGEN_DISABLED" then
+  if event == "ADDON_LOADED" then
+    hook_search_boxes()
+    boxes_changed()
+  elseif event == "PLAYER_REGEN_DISABLED" then
     -- Fires just before combat lockdown, so bindings can still be cleared.
     ClearOverrideBindings(search)
   else
