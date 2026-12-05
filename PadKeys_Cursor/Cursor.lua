@@ -832,6 +832,19 @@ function ns.cursor_type(text_field)
   end
 end
 
+-- The key chord for a key with the modifiers held now, in WoW's binding
+-- order ("CTRL-SHIFT-F"). A text box with the caret takes every key before
+-- the bindings, so its OnKeyDown checks a binding key with this.
+function ns.cursor_held_chord(key)
+  local mods = {}
+  if IsAltKeyDown() then mods[#mods + 1] = "ALT" end
+  if IsControlKeyDown() then mods[#mods + 1] = "CTRL" end
+  if IsShiftKeyDown() then mods[#mods + 1] = "SHIFT" end
+  if IsMetaKeyDown and IsMetaKeyDown() then mods[#mods + 1] = "META" end
+  mods[#mods + 1] = key
+  return table.concat(mods, "-")
+end
+
 -- Put the cursor on the first (top-left) button inside root, starting the
 -- cursor if it is off.
 function ns.cursor_focus_in(root)

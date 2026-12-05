@@ -179,21 +179,10 @@ end
 mail_key:RegisterEvent("PLAYER_REGEN_ENABLED")
 mail_key:SetScript("OnEvent", bind_mail_key)
 
--- A text box with the keyboard focus takes every key before the bindings,
--- and Blizzard focuses the Send Mail ones (the recipient after each send),
--- so they take the all key themselves.
-local function held_chord(key)
-  local mods = {}
-  if IsAltKeyDown() then mods[#mods + 1] = "ALT" end
-  if IsControlKeyDown() then mods[#mods + 1] = "CTRL" end
-  if IsShiftKeyDown() then mods[#mods + 1] = "SHIFT" end
-  if IsMetaKeyDown and IsMetaKeyDown() then mods[#mods + 1] = "META" end
-  mods[#mods + 1] = key
-  return table.concat(mods, "-")
-end
-
 -- Blizzard_MailFrame loads before PadKeys, but in case it doesn't, hook it
--- as it loads.
+-- as it loads. Blizzard focuses the Send Mail text boxes (the recipient
+-- after each send), and a box with the caret takes every key before the
+-- bindings, so they take the all key themselves.
 local hooked_mail
 local function hook_mail()
   if hooked_mail or not MailFrame then
@@ -205,7 +194,7 @@ local function hook_mail()
   for _, box in ipairs({ SendMailNameEditBox, SendMailSubjectEditBox,
                          SendMailBodyEditBox }) do
     box:HookScript("OnKeyDown", function(_, key)
-      if tContains(ns.config.cursor.keys.all, held_chord(key)) then
+      if tContains(ns.config.cursor.keys.all, ns.cursor_held_chord(key)) then
         mail_all()
       end
     end)
