@@ -4,7 +4,8 @@
 -- the sell tab opens or an item is put up for sale
 -- (autoFocus in Config.lua). Blizzard switches tabs with SetDisplayMode,
 -- not by opening the window again, so the cursor follows each switch.
--- On the sell tab the all key (Cmd+F) creates the auction.
+-- On the sell tab the all key (Cmd+F) creates the auction; while typing in
+-- the search box it searches.
 
 local ns = PadKeys
 
@@ -42,6 +43,15 @@ owner:SetScript("OnEvent", function(_, _, addon)
   bar.SearchBox:HookScript("OnEditFocusLost", function()
     if ns.cursor_current() then
       ns.cursor_select(bar.SearchButton)
+    end
+  end)
+
+  -- The all key (Cmd+F) while typing in the search box: search, as Enter
+  -- does. The box takes every key before the bindings, so it checks itself.
+  bar.SearchBox:HookScript("OnKeyDown", function(self, key)
+    if tContains(ns.config.cursor.keys.all, ns.cursor_held_chord(key)) then
+      self:ClearFocus()
+      bar.SearchButton:Click()
     end
   end)
 end)

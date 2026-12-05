@@ -91,7 +91,7 @@ keyboard with each layer's keys. It's also published at
 
 | Context | Keys |
 |---|---|
-| UI cursor | WASD / arrows move · F / Space click (uses a bag item) · Shift+F right-click · Ctrl+F pick up · Cmd+F buy a stack / create all / open all mail / apply talents or Legacy tree / create auction · Tab / Shift+Tab next / previous window · Esc leave |
+| UI cursor | WASD / arrows move · F / Space click (uses a bag item) · Shift+F right-click · Ctrl+F pick up · Cmd+F buy a stack / create all / open all mail / apply talents or Legacy tree / create auction / search the auction house · Tab / Shift+Tab next / previous window · Esc leave |
 | Radials | point with the mouse (further out for G's consumables) · release G: run · Ctrl+G only: mouse wheel pages |
 | NPC dialog | W / S move to an option or reward · F choose, accept, continue, complete · Esc close |
 | Auras | Cmd+wheel: target's auras · Ctrl+wheel: your debuffs · down: next, up: previous |
@@ -956,7 +956,7 @@ the bags aren't tainted.
 | F / Space | Click: cast from the spellbook, pick a gossip line, use a bag item (eat, drink, equip, sell to an open vendor); on a text field (search box), type in it, and Escape or Enter goes back to moving; in the auction house the cursor then lands on Search, so F searches |
 | Shift+F | Right-click: use or sell an item, cancel a buff (takes over Assist while the cursor is on) |
 | Ctrl+F | Pick up a spell or item; move to an action bar slot or bag slot and click to place it (takes over Last target while the cursor is on) |
-| Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab |
+| Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab; in the auction house create the auction, or search while typing in its search box |
 | Tab / Shift+Tab | Jump to the next / previous open window (the gamepad's "Next Frame") |
 | / | With the bags, auction house or Options open: type in its search box; Escape or Enter moves again |
 | Esc / Backspace | Close the window the cursor is in (the gamepad's B). Where there's nothing to close (unit frames, auras, popups), leave the cursor. |
@@ -1104,7 +1104,8 @@ is loaded.
    `pot` (no "/" in the box), Enter, then move to a potion and F uses it.
    Close the bags and / opens chat.
    **Search elsewhere**: at the auction house press /, type `linen`,
-   Enter searches. Esc > Options, press /, type `sound`.
+   Enter searches. Press / again, type `wool`, Cmd+F searches too.
+   Esc > Options, press /, type `sound`.
 7. **NPC dialogs**: talk to a quest giver with F and keep pressing F; pick a
    reward with S and F. Talk to an innkeeper or banker, move to an option
    with S and press F. Esc closes.

@@ -33,7 +33,8 @@ ns.config.cursor = {
     -- afford), a recipe or the Create button creates all, the mailbox
     -- opens all mail (or the Send Mail tab when empty) or sends the letter
     -- (cursor on or off), the talents or Legacy tree apply, the auction
-    -- house creates the auction. Cmd+F on a Mac (the base MOD); takes over
+    -- house creates the auction, or searches while you type in its search
+    -- box. Cmd+F on a Mac (the base MOD); takes over
     -- last hostile target while the cursor is on or the mailbox is open.
     all = { ns.config.mod .. "F" },
     -- gamepad B: close the window the cursor is in, or leave the cursor
