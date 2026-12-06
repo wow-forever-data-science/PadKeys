@@ -10,7 +10,7 @@
 -- physical, else a periodic tick or proc (no icon).
 --
 -- Colours: crits red, your casts and non-physical hits yellow, swings and
--- auto shots white.
+-- auto shots white. With target.hits = "crits" only crits and misses show.
 
 local ns = PadKeys
 local c = ns.config.combattext
@@ -174,6 +174,8 @@ local function on_hit(event, flags, amount, school)
   end
   if flags == "CRITICAL" or flags == "CRUSHING" then
     kind = "crit"
+  elseif not word and t.hits == "crits" then
+    return
   end
   scroll:add(word or M.amount_text(amount), word and "normal" or kind, texture)
 end
