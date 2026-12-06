@@ -247,7 +247,7 @@ stance) and a white border while its key is down. Cooldown and range
 show on the icon itself, and the key label stays white:
 
 - **On cooldown** the icon turns see-through with the seconds left in
-  the middle. There's no swipe, and the global cooldown alone shows
+  the middle, drawn over the key label. There's no swipe, and the global cooldown alone shows
   nothing. A spell recharging with charges left shows its recharge time
   but stays solid; pet cooldowns show the time but don't fade.
 - **Out of range** the icon turns grey and a little see-through.
@@ -1541,6 +1541,9 @@ is loaded.
     Put up a single item: Max is greyed out, so the cursor lands on
     Create Auction.
 
+78. **Countdown over the key label**: use a spell with a long cooldown
+    on the PadKeys bar: its seconds show whole in the middle, over the
+    key label's box where they meet.
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
   empty with a buff missing, `/dump C_UnitAuras.GetAuraDataByIndex("player", 1)`

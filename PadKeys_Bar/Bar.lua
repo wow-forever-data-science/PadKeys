@@ -210,10 +210,12 @@ for i, key in ipairs(FACE_KEYS) do
     ns.style(countdown, c.countdown_size or 20)
   end
 
-  -- Text above the countdown.
+  -- Text above the icon; the countdown goes over it all, so the key
+  -- label doesn't cover it.
   local top = CreateFrame("Frame", nil, b)
   top:SetAllPoints()
   top:SetFrameLevel(b.cooldown:GetFrameLevel() + 1)
+  b.cooldown:SetFrameLevel(top:GetFrameLevel() + 1)
 
   b.hotkey = text(top, c.hotkey_size or 13, "NumberFontNormalSmall")
   b.hotkey:SetPoint("TOPRIGHT", -3, -3)
