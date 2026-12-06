@@ -136,9 +136,9 @@ ns.config.readout = {
   -- Otherwise nothing. Out of combat the buff bar tells you it's missing.
   pet = {
     enabled = true,
-    -- false: no portrait; the hits are still read, and the G wheel's pet
-    -- heal slice at the mouse pulses red instead (PadKeys_Radial lights).
-    portrait = false,
+    -- The G wheel's pet heal slice at the mouse also pulses red
+    -- (PadKeys_Radial lights). false: that pulse only, no portrait.
+    portrait = true,
     size = 40,
     x = 20,              -- its top right, from the centre
     y = -40,
