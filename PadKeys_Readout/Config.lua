@@ -128,8 +128,8 @@ ns.config.readout = {
     },
   },
 
-  -- Your pet in trouble (Pet.lua), below the pointer (the bottom of the
-  -- wheel is health: yours lower right, your pet's below): its
+  -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
+  -- of the wheel is health: yours lower right, your pet's lower left): its
   -- portrait with a pulsing red ring, only for `hold` seconds after it
   -- takes a lot of damage (a crit or crushing blow, or burst_hits hits
   -- within burst_window seconds), and while its health is under `low`.
@@ -139,9 +139,9 @@ ns.config.readout = {
     -- The G wheel's pet heal slice at the mouse also pulses red
     -- (PadKeys_Radial lights). false: that pulse only, no portrait.
     portrait = true,
-    size = 40,
-    x = 20,              -- its top right, from the centre
-    y = -40,
+    size = 30,
+    x = -27,             -- its top right, from the centre
+    y = -27,
     low = 0.35,
     burst_hits = 3,
     burst_window = 2,
