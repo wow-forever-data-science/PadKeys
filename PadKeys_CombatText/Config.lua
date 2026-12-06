@@ -22,20 +22,23 @@ ns.config.combattext = {
   rise = 24,
 }
 
--- Your hits on your target, beside the right end of its nameplate's health
--- bar. The newest line sits level with the bar, older ones move up.
+-- Your hits on your target, above the right end of its nameplate's health
+-- bar, clear of the crowd control icons Blizzard shows right of the bar
+-- (a stun). The newest line is lowest, older ones move up.
 ns.config.combattext.target = {
   enabled = true,
   -- "crits": only crits (and misses, below), so the nameplate's crowd
   -- control icons (a stun) stay in view. "all": every hit.
   hits = "crits",
-  size = 11,
+  size = 14,
   -- Lines at most; a new one past this drops the oldest.
   lines = 4,
   -- "up": older lines move up; "down": they move down.
   direction = "up",
   -- Pixels between the health bar and the icons.
   gap = 40,
+  -- Pixels up from the bar's middle to the newest line.
+  y = 22,
   -- Without a nameplate (off screen, nameplates off): beside the target
   -- frame instead. false: nothing then.
   fallback = true,

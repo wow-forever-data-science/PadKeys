@@ -1,5 +1,6 @@
--- Your hits on your target, as a small scroll beside the right end of its
--- nameplate's health bar (Config.lua, combattext.target).
+-- Your hits on your target, as a small scroll above the right end of its
+-- nameplate's health bar, clear of its crowd control icons (Config.lua,
+-- combattext.target).
 --
 -- UNIT_COMBAT gives each hit on the target: the kind (WOUND, MISS, ...),
 -- a flag (CRITICAL, GLANCING, ...), the school and the amount, which is
@@ -72,7 +73,7 @@ local function anchor()
   frame:ClearAllPoints()
   local bar = plate_bar()
   if bar then
-    frame:SetPoint("LEFT", bar, "RIGHT", t.gap or 4, 0)
+    frame:SetPoint("LEFT", bar, "RIGHT", t.gap or 4, t.y or 0)
     frame:Show()
   elseif t.fallback and TargetFrame and TargetFrame:IsShown() then
     frame:SetPoint("LEFT", TargetFrame, "RIGHT", t.gap or 4, 0)

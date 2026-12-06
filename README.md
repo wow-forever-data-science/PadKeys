@@ -508,11 +508,12 @@ red and special abilities yellow; nothing is coloured by school or source.
 Each line drifts smoothly upward (24 px) and fades out over 1 s;
 a new line glides the older ones further up to make room.
 
-- **Your crits and misses** sit beside the right end of the target's
+- **Your crits and misses** sit above the right end of the target's
   nameplate health bar (beside the target frame without a nameplate), up
-  to 4 lines, each with an icon. Other hits are left out, so the
-  nameplate's crowd control icons (a stun such as Intimidation) stay in
-  view; `hits = "all"` shows every hit. The game doesn't say which spell made a hit, so the icon
+  to 4 lines, each with an icon. Other hits are left out, and the lines
+  sit above the nameplate's crowd control icons (a stun such as
+  Intimidation), so those stay in view; `hits = "all"` shows every hit,
+  `y` moves the lines. The game doesn't say which spell made a hit, so the icon
   is your last cast if it ended within 1.5 s before the hit; a melee swing
   shows your weapon. In a group the target's hits from others look the
   same, so there only hits that follow one of your casts show
@@ -1529,9 +1530,11 @@ is loaded.
     ring's centre: each one is picked. Pick up an item: the arrow shows
     while you hold it.
 76. **Crits and misses only**: attack a mob: plain white and yellow hits
-    no longer show beside its nameplate; crits (red) and misses do. As a
-    hunter, use Intimidation: the stun icon on the nameplate stays
-    visible.
+    no longer show beside its nameplate; crits (red) and misses do,
+    above the right end of its health bar. As a hunter, use
+    Intimidation: the stun icon right of the health bar stays visible
+    while crits and misses show. If they still cover it, raise `y` in
+    `combattext.target`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
