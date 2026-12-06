@@ -1,8 +1,9 @@
 -- The auction house: the cursor lands on the search box when the window
 -- opens (F or Space to type), and on Search once you stop typing (Enter
--- searches, Escape doesn't), so F searches again. On Create Auction when
--- the sell tab opens or an item is put up for sale
--- (autoFocus in Config.lua). Blizzard switches tabs with SetDisplayMode,
+-- searches, Escape doesn't), so F searches again. On Max when the sell
+-- tab opens or an item is put up for sale, so F sells the whole stack and
+-- the cursor moves on to Create Auction; on Create Auction when Max is
+-- greyed out (autoFocus in Config.lua). Blizzard switches tabs with SetDisplayMode,
 -- not by opening the window again, so the cursor follows each switch.
 -- On the sell tab the all key (Cmd+F) creates the auction; while typing in
 -- the search box it searches.
@@ -45,6 +46,19 @@ owner:SetScript("OnEvent", function(_, _, addon)
       ns.cursor_select(bar.SearchButton)
     end
   end)
+
+  -- Max pressed: on to Create Auction, as Max is now greyed out.
+  for _, sell in ipairs({ AuctionHouseFrame.ItemSellFrame,
+                          AuctionHouseFrame.CommoditiesSellFrame }) do
+    local max = sell and sell.QuantityInput and sell.QuantityInput.MaxButton
+    if max then
+      max:HookScript("OnClick", function()
+        if ns.cursor_current() and sell.PostButton:IsEnabled() then
+          ns.cursor_select(sell.PostButton)
+        end
+      end)
+    end
+  end
 
   -- The all key (Cmd+F) while typing in the search box: search, as Enter
   -- does. The box takes every key before the bindings, so it checks itself.

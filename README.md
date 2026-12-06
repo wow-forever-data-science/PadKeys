@@ -957,7 +957,7 @@ the bags aren't tainted.
 | Key | Does |
 |---|---|
 | W A S D / arrows | Move between buttons |
-| F / Space | Click: cast from the spellbook, pick a gossip line, use a bag item (eat, drink, equip, sell to an open vendor); on a text field (search box), type in it, and Escape or Enter goes back to moving; in the auction house the cursor then lands on Search, so F searches |
+| F / Space | Click: cast from the spellbook, pick a gossip line, use a bag item (eat, drink, equip, sell to an open vendor); on a text field (search box), type in it, and Escape or Enter goes back to moving; in the auction house the cursor then lands on Search, so F searches; on its sell tab an item put up lands the cursor on Max, so F sells the whole stack and the cursor moves to Create Auction |
 | Shift+F | Right-click: use or sell an item, cancel a buff (takes over Assist while the cursor is on) |
 | Ctrl+F | Pick up a spell or item; move to an action bar slot or bag slot and click to place it (takes over Last target while the cursor is on) |
 | Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab; in the auction house create the auction, or search while typing in its search box |
@@ -1535,6 +1535,11 @@ is loaded.
     Intimidation: the stun icon right of the health bar stays visible
     while crits and misses show. If they still cover it, raise `y` in
     `combattext.target`.
+77. **Auction Max**: on the auction house's sell tab, click a stack of
+    20 from your bags into the slot: the cursor lands on Max. Press F:
+    the quantity is 20 and the cursor is on Create Auction; Cmd+F posts.
+    Put up a single item: Max is greyed out, so the cursor lands on
+    Create Auction.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
