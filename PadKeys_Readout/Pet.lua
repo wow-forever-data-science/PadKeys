@@ -1,19 +1,18 @@
 -- Your pet in trouble, lower left of the pointer (Config.lua, readout.pet):
--- its portrait with a red ring that pulses, shown only
--- - for a few seconds after it takes a lot of damage: a crit or crushing
---   blow on it, or a burst of hits (pet.burst_hits within
---   pet.burst_window seconds);
--- - for as long as its health is low (under pet.low).
--- Otherwise nothing shows. Out of combat the buff bar (PadKeys_Combat)
--- tells you a pet is missing or dead. The hits also light the G wheel's
--- pet heal slice at the mouse (ns.pet_hit_until), pulsing red there.
--- pet.portrait = false hides the portrait but keeps reading the hits.
+-- its portrait with a red ring that pulses, shown while its health is
+-- under pet.low (60%, as the healing potion lights for yours). Otherwise
+-- nothing shows. Out of combat the buff bar (PadKeys_Combat) tells you a
+-- pet is missing or dead. pet.portrait = false hides the portrait.
 --
--- The hits come from UNIT_COMBAT on the pet: their amounts are secret and
--- never read; crits, crushing blows and how many hits came are plain.
+-- Heavy damage on the pet (a crit or crushing blow, or pet.burst_hits
+-- hits within pet.burst_window seconds) lights the G wheel's pet heal
+-- slice at the mouse for pet.hold seconds (ns.pet_hit_until), pulsing red
+-- there. The hits come from UNIT_COMBAT on the pet: their amounts are
+-- secret and never read; crits, crushing blows and how many hits came are
+-- plain.
 -- Health is secret in combat: UnitHealthPercent hands it through a step
--- curve (C_CurveUtil) to the client, and the result goes only to the low
--- layer's SetAlpha, which takes secret values. Whether the client reports
+-- curve (C_CurveUtil) to the client, and the result goes only to the
+-- portrait's SetAlpha, which takes secret values. Whether the client reports
 -- the percent as 0-1 or 0-100 isn't known, so the curve covers both, as
 -- in PadKeys_Radial's Lights.lua.
 
@@ -34,15 +33,14 @@ frame:SetPoint("TOPRIGHT", readout, "CENTER", p.x or 15, p.y or -88)
 frame:EnableMouse(false)
 frame:Hide()
 
--- A layer: the portrait, a red ring and a red glow that pulse. The low
--- layer's own alpha may be secret; the pulse's is plain; they multiply.
-local layers = {}
-local function make_layer()
-  local layer = CreateFrame("Frame", nil, frame)
-  layer:SetAllPoints()
-  local portrait = layer:CreateTexture(nil, "ARTWORK")
-  portrait:SetAllPoints()
-  local pulse_frame = CreateFrame("Frame", nil, layer)
+-- The portrait, a red ring and a red glow that pulse. The layer's own
+-- alpha may be secret; the pulse's is plain; they multiply.
+local low = CreateFrame("Frame", nil, frame)
+low:SetAllPoints()
+local portrait = low:CreateTexture(nil, "ARTWORK")
+portrait:SetAllPoints()
+do
+  local pulse_frame = CreateFrame("Frame", nil, low)
   pulse_frame:SetAllPoints()
   local glow = pulse_frame:CreateTexture(nil, "BACKGROUND")
   glow:SetPoint("CENTER")
@@ -63,26 +61,13 @@ local function make_layer()
   a:SetDuration(p.pulse or 0.35)
   a:SetSmoothing("IN_OUT")
   anim:Play()
-  layer.portrait = portrait
-  layer:Hide()
-  layers[#layers + 1] = layer
-  return layer
-end
-
-local hit = make_layer()  -- after a lot of damage, for a few seconds
-local low = make_layer()  -- while health is low (secret alpha)
-
-local function set_portraits()
-  for _, layer in ipairs(layers) do
-    SetPortraitTexture(layer.portrait, "pet")
-  end
 end
 
 -- --- Low health ---------------------------------------------------------------
 
 local low_curve
 if C_CurveUtil and C_CurveUtil.CreateCurve and UnitHealthPercent then
-  local t, e = p.low or 0.35, 0.0001
+  local t, e = p.low or 0.6, 0.0001
   local ok, cv = pcall(function()
     local cv = C_CurveUtil.CreateCurve()
     cv:AddPoint(0, 1)
@@ -114,8 +99,6 @@ local function in_combat()
   return InCombatLockdown() or UnitAffectingCombat("player")
 end
 
-local hit_until = 0
-
 local function update()
   if p.portrait == false then
     frame:Hide()
@@ -127,20 +110,8 @@ local function update()
   if not on then
     return
   end
-  low:Show()
   update_low()
-  hit:SetShown(GetTime() < hit_until)
 end
-
--- Hides the hit layer once its time is up.
-local timer = CreateFrame("Frame")
-timer:Hide()
-timer:SetScript("OnUpdate", function(self)
-  if GetTime() >= hit_until then
-    self:Hide()
-    hit:Hide()
-  end
-end)
 
 local hits = {}
 local function on_hit(action, flags, amount)
@@ -160,10 +131,7 @@ local function on_hit(action, flags, amount)
   end
   hits = kept
   if flags == "CRITICAL" or flags == "CRUSHING" or #hits >= (p.burst_hits or 3) then
-    hit_until = now + (p.hold or 3)
-    ns.pet_hit_until = hit_until -- for the radial's lit slices
-    timer:Show()
-    update()
+    ns.pet_hit_until = now + (p.hold or 3) -- for the radial's lit slices
   end
 end
 
@@ -182,7 +150,7 @@ events:SetScript("OnEvent", function(_, event, _, a, b, c4)
     return
   end
   if event == "UNIT_PET" or event == "PLAYER_ENTERING_WORLD" then
-    set_portraits()
+    SetPortraitTexture(portrait, "pet")
   end
   update()
 end)
