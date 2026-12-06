@@ -130,19 +130,19 @@ ns.config.readout = {
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
   -- of the wheel is health: yours lower right, your pet's lower left): its
-  -- portrait with a pulsing red ring, only for `hold` seconds after it
-  -- takes a lot of damage (a crit or crushing blow, or burst_hits hits
-  -- within burst_window seconds), and while its health is under `low`.
+  -- portrait with a pulsing red ring while its health is under `low`.
   -- Otherwise nothing. Out of combat the buff bar tells you it's missing.
   pet = {
     enabled = true,
-    -- The G wheel's pet heal slice at the mouse also pulses red
-    -- (PadKeys_Radial lights). false: that pulse only, no portrait.
+    -- false: no portrait. The G wheel's pet heal slice at the mouse
+    -- pulses red on its own (PadKeys_Radial lights).
     portrait = true,
     size = 30,
     x = -27,             -- its top right, from the centre
     y = -27,
-    low = 0.35,
+    low = 0.6,           -- as the healing potion lights for your health
+    -- Heavy damage lights the G wheel's pet heal slice for `hold` seconds:
+    -- a crit or crushing blow, or burst_hits hits within burst_window.
     burst_hits = 3,
     burst_window = 2,
     hold = 3,

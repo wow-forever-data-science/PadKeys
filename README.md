@@ -637,12 +637,12 @@ of the size it had; holding G covers it while the wheel is open:
   its place and nameplates show casts. `target_cast = true` brings it
   back, lower right;
 - your **pet in trouble**, lower left, in combat: its portrait with a
-  pulsing red ring, and the G wheel's pet heal (Mend Pet on Action Bar 6
-  slot 7) with a pulsing red frame, for 3 seconds after it takes a lot
-  of damage (a crit, a crushing blow, or 3 hits within 2 seconds) and
-  for as long as its health is under 35%; otherwise nothing.
-  `pet.portrait = false` leaves only the Mend Pet frame. Health is
-  secret in combat; it goes
+  pulsing red ring while its health is under 60%, as the healing potion
+  lights for yours; otherwise nothing. Below, the G wheel's pet heal
+  (Mend Pet on Action Bar 6 slot 7) pulses red under 35% and for 3
+  seconds after a lot of damage (a crit, a crushing blow, or 3 hits
+  within 2 seconds). `pet.portrait = false` leaves only the Mend Pet
+  frame. Health is secret in combat; it goes
   from the client straight into the frame's visibility;
 - your **debuffs**, left: Blizzard's own debuff frame, docked like the
   tracked buffs, with its icons, times and dispel-type borders. Blizzard
@@ -1281,10 +1281,10 @@ is loaded.
     goes, and pops back in when its cooldown ends. Out of mana, its icon
     is dimmed. With no enemy targeted out of combat, nothing shows.
 31. **Pet**: as a hunter or warlock, fight with your pet: nothing shows
-    while it is fine. When it takes several hits quickly or a crit, its
-    portrait shows lower left of the pointer with a pulsing red ring for
-    3 seconds. Under 35% health it stays until healed. If it never shows
-    at low health, send `/run print(UnitHealthPercent("pet"))`.
+    while it is above 60% health. Under 60%, its portrait shows lower
+    left of the pointer with a pulsing red ring until healed above 60%.
+    A crit alone doesn't show it. If it never shows at low health, send
+    `/run print(UnitHealthPercent("pet"))`.
 32. **Debuffs and totems**: get a debuff (a mob's poison, or a curse):
     its icon shows left of the pointer with its time. As a shaman, drop
     totems: their icons show above right of the pointer, over the
@@ -1453,9 +1453,9 @@ is loaded.
     `quest.newest_first = false` in `PadKeys_Cursor/Config.lua` turns it
     off.
 63. **Mend Pet pulses red**: as a hunter in combat, let your pet drop
-    under 35% (or take a crit): its portrait shows lower left of the mouse with
-    a pulsing red ring, and the Mend Pet icon with a pulsing red frame.
-    Heal it above 35%: both go.
+    under 35% (or take a crit): the Mend Pet icon shows with a pulsing
+    red frame. The pet's portrait shows lower left of the mouse from 60%
+    down (test 31). Heal it above 35%: the Mend Pet frame goes.
 64. **Progressed quest on top**: loot a quest item for a quest lower in
     the tracker (or untracked): the tracker flashes with that quest
     first. If the tracker flickers on every update or errors, say what
