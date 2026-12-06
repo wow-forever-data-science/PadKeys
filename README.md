@@ -1540,10 +1540,10 @@ is loaded.
     the quantity is 20 and the cursor is on Create Auction; Cmd+F posts.
     Put up a single item: Max is greyed out, so the cursor lands on
     Create Auction.
-
 78. **Countdown over the key label**: use a spell with a long cooldown
     on the PadKeys bar: its seconds show whole in the middle, over the
     key label's box where they meet.
+
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
   empty with a buff missing, `/dump C_UnitAuras.GetAuraDataByIndex("player", 1)`
