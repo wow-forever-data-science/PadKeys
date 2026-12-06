@@ -26,6 +26,9 @@ ns.config.combattext = {
 -- bar. The newest line sits level with the bar, older ones move up.
 ns.config.combattext.target = {
   enabled = true,
+  -- "crits": only crits (and misses, below), so the nameplate's crowd
+  -- control icons (a stun) stay in view. "all": every hit.
+  hits = "crits",
   size = 11,
   -- Lines at most; a new one past this drops the oldest.
   lines = 4,

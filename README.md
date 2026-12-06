@@ -44,7 +44,7 @@ error points at one part:
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
 | **PadKeys_Look** | Every font in the game in the theme font (Roboto Condensed), and chat windows on a black background | PadKeys |
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
-| **PadKeys_CombatText** | Small combat text: your hits scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
+| **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
 | **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
@@ -508,9 +508,11 @@ red and special abilities yellow; nothing is coloured by school or source.
 Each line drifts smoothly upward (24 px) and fades out over 1 s;
 a new line glides the older ones further up to make room.
 
-- **Your hits** sit beside the right end of the target's nameplate health
-  bar (beside the target frame without a nameplate), up to 4 lines, each
-  with an icon. The game doesn't say which spell made a hit, so the icon
+- **Your crits and misses** sit beside the right end of the target's
+  nameplate health bar (beside the target frame without a nameplate), up
+  to 4 lines, each with an icon. Other hits are left out, so the
+  nameplate's crowd control icons (a stun such as Intimidation) stay in
+  view; `hits = "all"` shows every hit. The game doesn't say which spell made a hit, so the icon
   is your last cast if it ended within 1.5 s before the hit; a melee swing
   shows your weapon. In a group the target's hits from others look the
   same, so there only hits that follow one of your casts show
@@ -1526,6 +1528,10 @@ is loaded.
     no arrow, only the ring; click a recipe and a bag item with the
     ring's centre: each one is picked. Pick up an item: the arrow shows
     while you hold it.
+76. **Crits and misses only**: attack a mob: plain white and yellow hits
+    no longer show beside its nameplate; crits (red) and misses do. As a
+    hunter, use Intimidation: the stun icon on the nameplate stays
+    visible.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
