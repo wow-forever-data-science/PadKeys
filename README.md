@@ -636,7 +636,7 @@ of the size it had; holding G covers it while the wheel is open:
 - your **target's cast** (to interrupt) is off: the big cooldowns took
   its place and nameplates show casts. `target_cast = true` brings it
   back, lower right;
-- your **pet in trouble**, below, in combat: its portrait with a
+- your **pet in trouble**, lower left, in combat: its portrait with a
   pulsing red ring, and the G wheel's pet heal (Mend Pet on Action Bar 6
   slot 7) with a pulsing red frame, for 3 seconds after it takes a lot
   of damage (a crit, a crushing blow, or 3 hits within 2 seconds) and
@@ -1282,7 +1282,7 @@ is loaded.
     is dimmed. With no enemy targeted out of combat, nothing shows.
 31. **Pet**: as a hunter or warlock, fight with your pet: nothing shows
     while it is fine. When it takes several hits quickly or a crit, its
-    portrait shows below the pointer with a pulsing red ring for
+    portrait shows lower left of the pointer with a pulsing red ring for
     3 seconds. Under 35% health it stays until healed. If it never shows
     at low health, send `/run print(UnitHealthPercent("pet"))`.
 32. **Debuffs and totems**: get a debuff (a mob's poison, or a curse):
@@ -1453,7 +1453,7 @@ is loaded.
     `quest.newest_first = false` in `PadKeys_Cursor/Config.lua` turns it
     off.
 63. **Mend Pet pulses red**: as a hunter in combat, let your pet drop
-    under 35% (or take a crit): its portrait shows below the mouse with
+    under 35% (or take a crit): its portrait shows lower left of the mouse with
     a pulsing red ring, and the Mend Pet icon with a pulsing red frame.
     Heal it above 35%: both go.
 64. **Progressed quest on top**: loot a quest item for a quest lower in

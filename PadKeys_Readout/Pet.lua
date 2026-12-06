@@ -1,4 +1,4 @@
--- Your pet in trouble, below the pointer (Config.lua, readout.pet):
+-- Your pet in trouble, lower left of the pointer (Config.lua, readout.pet):
 -- its portrait with a red ring that pulses, shown only
 -- - for a few seconds after it takes a lot of damage: a crit or crushing
 --   blow on it, or a burst of hits (pet.burst_hits within
