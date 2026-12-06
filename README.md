@@ -636,12 +636,13 @@ of the size it had; holding G covers it while the wheel is open:
 - your **target's cast** (to interrupt) is off: the big cooldowns took
   its place and nameplates show casts. `target_cast = true` brings it
   back, lower right;
-- your **pet in trouble**, below, in combat: the G wheel's pet heal
-  (Mend Pet on Action Bar 6 slot 7) with a pulsing red frame, for 3
-  seconds after it takes a lot of damage (a crit, a crushing blow, or 3
-  hits within 2 seconds) and for as long as its health is under 35%;
-  otherwise nothing. `pet.portrait = true` shows its portrait with a
-  pulsing red ring there instead. Health is secret in combat; it goes
+- your **pet in trouble**, below, in combat: its portrait with a
+  pulsing red ring, and the G wheel's pet heal (Mend Pet on Action Bar 6
+  slot 7) with a pulsing red frame, for 3 seconds after it takes a lot
+  of damage (a crit, a crushing blow, or 3 hits within 2 seconds) and
+  for as long as its health is under 35%; otherwise nothing.
+  `pet.portrait = false` leaves only the Mend Pet frame. Health is
+  secret in combat; it goes
   from the client straight into the frame's visibility;
 - your **debuffs**, left: Blizzard's own debuff frame, docked like the
   tracked buffs, with its icons, times and dispel-type borders. Blizzard
@@ -1452,9 +1453,9 @@ is loaded.
     `quest.newest_first = false` in `PadKeys_Cursor/Config.lua` turns it
     off.
 63. **Mend Pet pulses red**: as a hunter in combat, let your pet drop
-    under 35% (or take a crit): no portrait below the mouse; the Mend Pet
-    icon there shows with a pulsing red frame instead. Heal it above 35%:
-    it goes.
+    under 35% (or take a crit): its portrait shows below the mouse with
+    a pulsing red ring, and the Mend Pet icon with a pulsing red frame.
+    Heal it above 35%: both go.
 64. **Progressed quest on top**: loot a quest item for a quest lower in
     the tracker (or untracked): the tracker flashes with that quest
     first. If the tracker flickers on every update or errors, say what
