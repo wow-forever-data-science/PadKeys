@@ -16,7 +16,7 @@
 --   poisons or an imbue on your weapons;
 -- - consumables in your bags whose buff you don't have: elixirs, flasks,
 --   scrolls, food that makes you Well Fed, and sharpening stones or oils
---   while your weapon has no enchant.
+--   while your main or off hand weapon has no enchant (main hand first).
 --
 -- LongBuffs.lua hides the long buffs in Blizzard's buff frame in combat.
 -- The target frame's and nameplates' auras are Blizzard's protected frames,
@@ -388,6 +388,17 @@ local function enchant_left(slot)
   return left
 end
 
+-- The first weapon slot (main hand, then off hand) with a weapon and no
+-- enchant, or nil. For stones and oils.
+local function bare_weapon_slot()
+  for _, slot in ipairs(SLOTS) do
+    if is_weapon(GetInventoryItemID("player", slot.inv)) and
+       enchant_left(slot) == nil then
+      return slot
+    end
+  end
+end
+
 local function weapon_rows(buff, my_class, rows)
   if buff.class ~= my_class or not knows_any(buff) then
     return
@@ -696,7 +707,7 @@ local function consumable_rows(rows)
         if not seen[id] then
           seen[id] = true
           local icon, class_id, subclass_id = item_icon_class(id)
-          local wanted
+          local wanted, weapon_slot
           if class_id == 0 then
             local kind, buff, spell = consumable_kind(id, subclass_id)
             if kind == "buff" then
@@ -704,14 +715,13 @@ local function consumable_rows(rows)
             elseif kind == "food" then
               wanted = not has_buff(spell_name(WELL_FED) or "Well Fed", WELL_FED)
             elseif kind == "weapon" then
-              wanted = is_weapon(GetInventoryItemID("player", SLOTS[1].inv)) and
-                enchant_left(SLOTS[1]) == nil
+              weapon_slot = bare_weapon_slot()
+              wanted = weapon_slot ~= nil
             end
             wanted = wanted and for_you(id, spell, ids, skip)
           end
           if wanted then
-            found[#found + 1] = { id = id, icon = icon,
-                                  weapon = consumable_kind(id, subclass_id) == "weapon" }
+            found[#found + 1] = { id = id, icon = icon, slot = weapon_slot }
           end
         end
       end
@@ -722,12 +732,15 @@ local function consumable_rows(rows)
     if name then
       rows[#rows + 1] = {
         icon = item.icon,
-        label = format("%s (%d)", name, counts[item.id]),
+        label = format("%s (%d)%s", name, counts[item.id],
+                       item.slot and ", " .. item.slot.name:lower() or ""),
         missing = { "you" },
         count = counts[item.id] > 1 and tostring(counts[item.id]) or nil,
-        -- Stones and oils go on the main hand.
-        click = item.weapon and
-          { type = "macro", macrotext = format("/use %s\n/use 16", name) } or
+        -- Stones and oils go on the first bare weapon: main hand, then
+        -- off hand.
+        click = item.slot and
+          { type = "macro",
+            macrotext = format("/use %s\n/use %d", name, item.slot.inv) } or
           { type = "item", item = name },
       }
     end

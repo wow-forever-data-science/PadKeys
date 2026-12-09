@@ -439,7 +439,8 @@ combat (`fade_in`).
 - **Grey** with a number: a supply running low (see below).
 - **Click** an icon to fix it: a group buff you cast goes on whoever needs
   it first (click again for the next), your own buff on you, a consumable
-  is used, a sharpening stone or oil goes on your main hand, a rogue's
+  is used, a sharpening stone or oil goes on your first weapon without
+  one (main hand, then off hand, named in the label), a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
 - **Consumables that are for you** only, as Consumabuddy lists them:
