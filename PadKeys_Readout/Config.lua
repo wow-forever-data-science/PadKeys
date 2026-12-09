@@ -130,27 +130,21 @@ ns.config.readout = {
     },
   },
 
-  -- Your health and mana (Vitals.lua): two arcs just outside the cast and
-  -- swing ring, as thick as it. Health red lower right (towards the
-  -- healing potion), mana blue lower left (towards the mana potion); each
-  -- fills from its bottom end, the rest a faint track. No mana: no mana
-  -- arc. Angles in degrees counter-clockwise from east (270 is straight
-  -- down); an arc fills from `from` towards `to`, in 2.5 degree steps.
-  -- An arc shows in combat under `low`, pulsing as the pet's warning;
-  -- out of combat whenever it isn't full.
+  -- Your health and mana out of combat (Vitals.lua): small bars with the
+  -- percent beside them, right of the G wheel's food (north-east, health
+  -- red) and drink (east, mana blue) in its out-of-combat set. Each shows
+  -- while it isn't full; combat hides both. No mana: no mana bar. x, y is
+  -- a bar's left end from the centre: just right of that icon on the
+  -- faint wheel copy (PadKeys_Radial ghost).
   vitals = {
     enabled = true,
-    -- Pixels across the arcs' circle; the line is its outer fifth
-    -- (Media/Vital.tga). 68 against the ring's 48: a 3 px gap.
-    size = 68,
-    health = { from = 290, to = 340 },
-    mana = { from = 250, to = 200 },
+    health = { x = 70, y = 52 },
+    mana = { x = 91, y = 0 },
+    width = 40,
+    height = 5,
+    text_size = 10,
     health_color = { 0.9, 0.2, 0.2 },
     mana_color = { 0.25, 0.5, 1 },
-    alpha = 0.85,        -- the filled part, as the swing ring
-    track_alpha = 0.15,  -- the empty part
-    low = 0.6,           -- as the healing potion lights
-    pulse = 0.35,        -- seconds per pulse, as the pet's
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom

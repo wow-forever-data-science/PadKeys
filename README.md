@@ -46,7 +46,7 @@ error points at one part:
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
 | **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
-| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your health and mana as two arcs, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
+| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your health and mana out of combat, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
@@ -660,12 +660,9 @@ of the size it had; holding G covers it while the wheel is open:
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
   shows until combat ends;
-- your **health and mana**: two arcs just outside the cast and swing
-  ring, drawn like it: health red lower right (towards the healing
-  potion), mana blue lower left (towards the mana potion). Each fills
-  from its bottom end, the rest a faint track; no mana arc without mana
-  (`vitals`). In combat an arc shows only under 60%, pulsing like the
-  pet warning (`low`); out of combat whenever it isn't full;
+- your **health and mana**, out of combat: small bars with the percent
+  beside them, right of the G wheel's food (health, red) and drink
+  (mana, blue); each while it isn't full (`vitals`);
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1559,15 +1556,11 @@ is loaded.
     attack a mob: the hawk's crits no longer show at the nameplate, your
     Auto Shot and spell crits do. Misses, dodges and parries show there
     as a word; nothing shows above the rings at the mouse.
-80. **Health and mana arcs**: just outside the cast and swing ring, as
-    thick as it, a red arc lower right and a blue one lower left (if
-    they show upper right and upper left, the turn runs the other way:
-    say so). Take damage:
-    the red one shortens towards the bottom, the rest stays faint. Cast
-    until your mana drops: the blue one shortens. On a warrior or rogue
-    no blue arc. At full health and mana nothing shows. In combat an
-    arc shows only under 60%, pulsing; out of combat, steady, whenever it
-    isn't full.
+80. **Health and mana bars**: after a fight, a red bar with its percent
+    right of the food icon (north-east on the G wheel's copy) and a blue
+    one right of the drink (east), while you aren't full. Eat and drink:
+    they fill, the percent counts up, and each goes at 100%. In combat
+    none shows. On a warrior or rogue no blue bar.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
