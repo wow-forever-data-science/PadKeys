@@ -49,19 +49,24 @@ ns.config.combattext.target = {
   -- doesn't tell apart from yours. true: in a group, only hits that follow
   -- one of your casts show.
   group_only_linked = true,
-  -- Misses, dodges, parries, blocks, resists, absorbs and immunes, as a
-  -- short word.
+  -- With a pet out its hits look the same too (a hunter's hawk). true:
+  -- then only hits that follow one of your casts show (Auto Shot counts;
+  -- a melee swing without a pet out still shows).
+  pet_only_linked = true,
+  -- Misses as a short word: these kinds only. Others the game has:
+  -- "BLOCK", "RESIST", "ABSORB", "IMMUNE", "EVADE", "DEFLECT", "REFLECT".
   show_misses = true,
+  miss_kinds = { "MISS", "DODGE", "PARRY" },
 }
 
 -- Your misses at the mouse: a miss, dodge, parry, block, resist, absorb
 -- or immune on your target shows as a short word above the rings at the
 -- mouse, x, y from their centre (PadKeys/Config.lua cursor_offset;
 -- positive y is up), under PadKeys_Ready's flash. It follows
--- the target scroll's rules (group_only_linked), with or without its
--- show_misses.
+-- the target scroll's rules (group_only_linked, miss_kinds), with or
+-- without its show_misses. Off: misses show at the nameplate only.
 ns.config.combattext.misses = {
-  enabled = true,
+  enabled = false,
   size = 14,
   lines = 2,
   direction = "up",
