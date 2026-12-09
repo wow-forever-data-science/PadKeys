@@ -16,7 +16,9 @@ ns.config.readout = {
     -- The grey track: "always" shows it all the time, the pointer while
     -- the game's arrow is hidden (hide_pointer); "fill" only under a fill.
     track = "always",
-    track_alpha = 0.25,
+    -- Light grey, half opaque: easy to find against the world.
+    track_color = { 0.85, 0.85, 0.85 },
+    track_alpha = 0.6,
     -- true: the colour grows round the ring as time passes (fills up);
     -- false: it shrinks (drains).
     fill = true,
