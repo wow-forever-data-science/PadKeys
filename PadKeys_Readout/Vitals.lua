@@ -1,12 +1,12 @@
--- Your health and mana as two thin arcs around the pointer (Config.lua,
--- readout.vitals), just outside the G wheel's consumables, where the
--- potions sit: health red lower right (the healing potion), mana blue
--- lower left (the mana potion). Each arc fills from its bottom end; the
--- empty part stays as a faint track. No mana (a warrior, a rogue): no
--- mana arc.
+-- Your health and mana as two arcs just outside the cast and swing ring
+-- (Config.lua, readout.vitals), drawn as that ring is: health red lower
+-- right (towards the healing potion), mana blue lower left (towards the
+-- mana potion). Each arc fills from its bottom end; the empty part stays
+-- as a faint track. No mana (a warrior, a rogue): no mana arc.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
--- compare them. So each arc is a row of small pieces, and each piece's
+-- compare them. So each arc is a row of 2.5 degree pieces of ring
+-- (Media/Vital.tga, tools/make_ring.py, turned into place), and each piece's
 -- alpha is a step curve (lit at or above its share of the arc, else the
 -- track) that UnitHealthPercent / UnitPowerPercent evaluate; the secret
 -- result goes straight to SetAlpha, as PadKeys_Radial's lights do.
@@ -20,7 +20,8 @@ if not (v and v.enabled and readout and C_CurveUtil and UnitHealthPercent) then
 end
 
 local MANA = Enum and Enum.PowerType and Enum.PowerType.Mana or 0
-local PIECES = v.pieces or 24
+local PIECE = "Interface\\AddOns\\PadKeys_Readout\\Media\\Vital"
+local PIECE_DEGREES = 2.5
 
 local function is_secret(value)
   return issecretvalue and issecretvalue(value)
@@ -47,26 +48,28 @@ local function step_curve(threshold, track, lit)
 end
 
 -- One arc: pieces from `from` to `to` degrees (counter-clockwise from
--- east), filling in that order.
+-- east), filling in that order. Each piece is the whole ring's square,
+-- turned so its piece sits at its angle.
 local function make_arc(arc, color)
   local frame = CreateFrame("Frame", nil, readout)
-  frame:SetAllPoints()
-  local size = v.thickness or 3
+  frame:SetSize(v.size or 68, v.size or 68)
+  frame:SetPoint("CENTER", readout, "CENTER")
+  local count = math.max(1, math.floor(
+    math.abs(arc.to - arc.from) / PIECE_DEGREES + 0.5))
+  local step = (arc.to - arc.from) / count
   local pieces = {}
-  for i = 1, PIECES do
-    local degrees = arc.from + (arc.to - arc.from) * (i - 0.5) / PIECES
-    local radians = math.rad(degrees)
+  for i = 1, count do
     local piece = frame:CreateTexture(nil, "ARTWORK")
-    piece:SetSize(size, size)
-    piece:SetPoint("CENTER", readout, "CENTER",
-                   v.radius * math.cos(radians), v.radius * math.sin(radians))
+    piece:SetAllPoints()
+    piece:SetTexture(PIECE)
+    piece:SetRotation(math.rad(arc.from + step * (i - 0.5)))
     -- The colour before the alpha: setting the colour sets the alpha too.
-    piece:SetColorTexture(color[1], color[2], color[3], 1)
+    piece:SetVertexColor(color[1], color[2], color[3])
     piece:SetAlpha(v.track_alpha or 0.15)
     pieces[i] = {
       texture = piece,
-      curve = step_curve((i - 0.5) / PIECES, v.track_alpha or 0.15,
-                         v.alpha or 0.9),
+      curve = step_curve((i - 0.5) / count, v.track_alpha or 0.15,
+                         v.alpha or 0.85),
     }
   end
   return { frame = frame, pieces = pieces }
