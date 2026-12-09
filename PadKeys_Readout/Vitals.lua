@@ -3,7 +3,7 @@
 -- the G wheel's food and drink out of combat: health red north-east (the
 -- food), mana blue east (the drink). Each fills counter-clockwise, the
 -- empty part a faint track, with its percent just outside. Each shows
--- while it isn't full; combat hides both. No mana (a warrior, a rogue):
+-- at vitals.low (60%) or less; combat hides both. No mana (a warrior, a rogue):
 -- no mana arc.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
@@ -52,12 +52,13 @@ local function step_curve(threshold, track, lit)
   return ok and curve or nil
 end
 
--- 1 under full, else 0.
-local not_full = (function()
+-- 1 at `low` or less, else 0.
+local low = (function()
   local ok, curve = pcall(function()
     local curve = C_CurveUtil.CreateCurve()
     curve:AddPoint(0, 1)
-    curve:AddPoint(1 - 0.0001, 1)
+    curve:AddPoint(v.low or 0.6, 1)
+    curve:AddPoint((v.low or 0.6) + 0.0001, 0)
     curve:AddPoint(1, 0)
     return curve
   end)
@@ -113,8 +114,8 @@ local mana = make_arc(v.mana, v.mana_color or { 0.25, 0.5, 1 })
 
 -- read(curve): the percent through the curve, maybe secret.
 local function fill(arc, read)
-  local read_ok, shown = pcall(read, not_full)
-  if in_combat() or not (not_full and read_ok and shown ~= nil and
+  local read_ok, shown = pcall(read, low)
+  if in_combat() or not (low and read_ok and shown ~= nil and
                          pcall(arc.show.SetAlpha, arc.show, shown)) then
     arc.show:SetAlpha(0)
     return

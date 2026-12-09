@@ -663,7 +663,7 @@ of the size it had; holding G covers it while the wheel is open:
 - your **health and mana**, out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
   north-east) and drink (mana, blue, east), each with its percent just
-  outside; each while it isn't full (`vitals`);
+  outside; each at 60% or less (`vitals.low`);
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1559,9 +1559,9 @@ is loaded.
     as a word; nothing shows above the rings at the mouse.
 80. **Health and mana arcs**: after a fight, a red arc north-east of the
     pointer (towards the food) and a blue one east (towards the drink),
-    each with its percent outside, while you aren't full. Eat and drink:
-    they fill counter-clockwise, the percent counts up, and each goes at
-    100%. In combat none shows. On a warrior or rogue no blue arc.
+    each with its percent outside, at 60% or less. Eat and drink: they
+    fill counter-clockwise, the percent counts up, and each goes above
+    60%. In combat none shows. On a warrior or rogue no blue arc.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
