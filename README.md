@@ -1122,7 +1122,9 @@ is loaded.
    its tooltip; each notch steps on, Cmd+scroll up steps back. On a mob
    that debuffs you, Ctrl+scroll should frame your debuff's icon. Open
    Ctrl+G and scroll: the menu should still page. Check that the label follows the nameplate and that the name
-   shows in combat.
+   shows in combat. With a target and the label up,
+   press Esc: the label and tooltip should go, the target stay; a second
+   Esc clears the target.
 
 **Stage 4: + PadKeys_Targeting**
 

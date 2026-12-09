@@ -13,6 +13,8 @@
 --   tooltip a moment after that key is let go; then both fade. A step
 --   after the highlight has faded starts at the first aura (wheel down)
 --   or the last (wheel up) again.
+-- * Esc closes it at once, before Esc's usual work: the next Esc clears
+--   the target or opens the menu as always, and the wheel starts over.
 --
 -- In combat auras are secret to addons, so nothing here reads them. A
 -- hidden tooltip of our own is filled with each aura instead: it has lines
@@ -209,6 +211,25 @@ fader:SetScript("OnUpdate", function(self, elapsed)
     set_alpha(self.left / c.fade_time)
   end
 end)
+
+-- Esc closes the view first (Blizzard's Esc handlers on this client;
+-- else as a special frame, as Blizzard's windows are), and only the view.
+if RegisterGameMenuEscHandler and GameMenuEscPriority then
+  RegisterGameMenuEscHandler(GameMenuEscPriority.AddOn, function()
+    if not view:IsShown() then
+      return false
+    end
+    close()
+    return true
+  end)
+else
+  tinsert(UISpecialFrames, "PadKeysAuraView")
+  view:SetScript("OnHide", function()
+    if list then
+      close()
+    end
+  end)
+end
 
 local function fade_after(wait)
   set_alpha(1)
