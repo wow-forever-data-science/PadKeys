@@ -660,10 +660,10 @@ of the size it had; holding G covers it while the wheel is open:
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
   shows until combat ends;
-- your **health and mana**: two thin arcs just outside the G wheel's
-  consumables, where the potions sit: health red lower right (healing
-  potion), mana blue lower left (mana potion). Each fills from its
-  bottom end, the rest a faint track; no mana arc without mana
+- your **health and mana**: two arcs just outside the cast and swing
+  ring, drawn like it: health red lower right (towards the healing
+  potion), mana blue lower left (towards the mana potion). Each fills
+  from its bottom end, the rest a faint track; no mana arc without mana
   (`vitals`);
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
@@ -1558,8 +1558,10 @@ is loaded.
     attack a mob: the hawk's crits no longer show at the nameplate, your
     Auto Shot and spell crits do. Misses, dodges and parries show there
     as a word; nothing shows above the rings at the mouse.
-80. **Health and mana arcs**: lower right of the pointer, just outside
-    the consumables, a thin red arc; lower left a blue one. Take damage:
+80. **Health and mana arcs**: just outside the cast and swing ring, as
+    thick as it, a red arc lower right and a blue one lower left (if
+    they show upper right and upper left, the turn runs the other way:
+    say so). Take damage:
     the red one shortens towards the bottom, the rest stays faint. Cast
     until your mana drops: the blue one shortens. On a warrior or rogue
     no blue arc. In combat they keep following.

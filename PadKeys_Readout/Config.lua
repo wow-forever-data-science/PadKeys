@@ -130,24 +130,23 @@ ns.config.readout = {
     },
   },
 
-  -- Your health and mana (Vitals.lua): two thin arcs just outside the G
-  -- wheel's consumables, where the potions sit. Health red lower right
-  -- (the healing potion), mana blue lower left (the mana potion); each
+  -- Your health and mana (Vitals.lua): two arcs just outside the cast and
+  -- swing ring, as thick as it. Health red lower right (towards the
+  -- healing potion), mana blue lower left (towards the mana potion); each
   -- fills from its bottom end, the rest a faint track. No mana: no mana
   -- arc. Angles in degrees counter-clockwise from east (270 is straight
-  -- down); an arc fills from `from` towards `to`.
+  -- down); an arc fills from `from` towards `to`, in 2.5 degree steps.
   vitals = {
     enabled = true,
-    radius = 92,         -- pixels from the centre (the consumables' icons
-                         -- end at about 85)
-    health = { from = 293, to = 337 },
-    mana = { from = 247, to = 203 },
+    -- Pixels across the arcs' circle; the line is its outer fifth
+    -- (Media/Vital.tga). 68 against the ring's 48: a 3 px gap.
+    size = 68,
+    health = { from = 290, to = 340 },
+    mana = { from = 250, to = 200 },
     health_color = { 0.9, 0.2, 0.2 },
     mana_color = { 0.25, 0.5, 1 },
-    alpha = 0.9,         -- the filled part
+    alpha = 0.85,        -- the filled part, as the swing ring
     track_alpha = 0.15,  -- the empty part
-    thickness = 3,       -- pixels
-    pieces = 24,         -- per arc: the steps it fills in
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
