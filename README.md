@@ -664,7 +664,8 @@ of the size it had; holding G covers it while the wheel is open:
   ring, drawn like it: health red lower right (towards the healing
   potion), mana blue lower left (towards the mana potion). Each fills
   from its bottom end, the rest a faint track; no mana arc without mana
-  (`vitals`);
+  (`vitals`). In combat an arc shows only under 60%, pulsing like the
+  pet warning (`low`); out of combat whenever it isn't full;
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1564,7 +1565,9 @@ is loaded.
     say so). Take damage:
     the red one shortens towards the bottom, the rest stays faint. Cast
     until your mana drops: the blue one shortens. On a warrior or rogue
-    no blue arc. In combat they keep following.
+    no blue arc. At full health and mana nothing shows. In combat an
+    arc shows only under 60%, pulsing; out of combat, steady, whenever it
+    isn't full.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

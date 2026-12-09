@@ -136,6 +136,8 @@ ns.config.readout = {
   -- fills from its bottom end, the rest a faint track. No mana: no mana
   -- arc. Angles in degrees counter-clockwise from east (270 is straight
   -- down); an arc fills from `from` towards `to`, in 2.5 degree steps.
+  -- An arc shows in combat under `low`, pulsing as the pet's warning;
+  -- out of combat whenever it isn't full.
   vitals = {
     enabled = true,
     -- Pixels across the arcs' circle; the line is its outer fifth
@@ -147,6 +149,8 @@ ns.config.readout = {
     mana_color = { 0.25, 0.5, 1 },
     alpha = 0.85,        -- the filled part, as the swing ring
     track_alpha = 0.15,  -- the empty part
+    low = 0.6,           -- as the healing potion lights
+    pulse = 0.35,        -- seconds per pulse, as the pet's
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
