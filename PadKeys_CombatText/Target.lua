@@ -11,7 +11,10 @@
 -- physical, else a periodic tick or proc (no icon).
 --
 -- Colours: crits red, your casts and non-physical hits yellow, swings and
--- auto shots white. With target.hits = "crits" only crits and misses show.
+-- auto shots white. With target.hits = "crits" only crits and misses show;
+-- misses only of the kinds in miss_kinds. With a pet out, hits that follow
+-- none of your casts are the pet's as likely as yours, and are left out
+-- (pet_only_linked).
 
 local ns = PadKeys
 local c = ns.config.combattext
@@ -39,6 +42,11 @@ if m and m.enabled then
     self:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
                   x + (m.x or 0), y + (m.y or 0))
   end)
+end
+
+local miss_kinds = {}
+for _, kind in ipairs(t.miss_kinds or {}) do
+  miss_kinds[kind] = true
 end
 
 local PHYSICAL = 1
@@ -136,24 +144,28 @@ local function zero(amount)
 end
 
 local function on_hit(event, flags, amount, school)
-  local word
+  local word, miss
   if event == "WOUND" then
     -- A hit fully absorbed, blocked or resisted shows the word; in combat
     -- the amount is secret, so it shows as 0.
     if M.MISS_WORDS[flags] and zero(amount) then
-      word = M.MISS_WORDS[flags]
+      word, miss = M.MISS_WORDS[flags], flags
     end
   elseif M.MISS_WORDS[event] then
-    word = M.MISS_WORDS[event]
+    word, miss = M.MISS_WORDS[event], event
   else
     return -- heals, energize and the rest
+  end
+  if word and t.miss_kinds and not miss_kinds[miss] then
+    return
   end
   if word and not (t.show_misses or at_mouse) then
     return
   end
 
   local cast = take_cast()
-  if not cast and IsInGroup() and t.group_only_linked then
+  if not cast and (IsInGroup() and t.group_only_linked or
+                   UnitExists("pet") and t.pet_only_linked) then
     return
   end
   if word and at_mouse then

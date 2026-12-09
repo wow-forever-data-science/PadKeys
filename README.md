@@ -46,7 +46,7 @@ error points at one part:
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
 | **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
-| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
+| **PadKeys_Readout** | Beside the mouse: a ring that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, and your swing timer in the same ring, your health and mana as two arcs, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
@@ -518,10 +518,12 @@ a new line glides the older ones further up to make room.
   is your last cast if it ended within 1.5 s before the hit; a melee swing
   shows your weapon. In a group the target's hits from others look the
   same, so there only hits that follow one of your casts show
-  (`group_only_linked = false` shows all of them).
-- **Your misses** (miss, dodge, parry, block, resist, absorb, immune)
-  also show as a word above the rings at the mouse, under the ready flash
-  (`combattext.misses`).
+  (`group_only_linked = false` shows all of them). So do a pet's (a
+  hunter's hawk): with a pet out, the same rule applies
+  (`pet_only_linked`).
+- **Misses** show as a word in the same place: miss, dodge and parry
+  only (`miss_kinds` adds block, resist, absorb, immune). Off by default:
+  the same words above the rings at the mouse (`combattext.misses`).
 - **Hits you take** show lower right of the mouse pointer, outside the G
   radial, with no icon (the game doesn't name the spell). The whole
   scroll fades in as your health drops: hidden above 75%, fully shown at
@@ -658,6 +660,11 @@ of the size it had; holding G covers it while the wheel is open:
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
   shows until combat ends;
+- your **health and mana**: two thin arcs just outside the G wheel's
+  consumables, where the potions sit: health red lower right (healing
+  potion), mana blue lower left (mana potion). Each fills from its
+  bottom end, the rest a faint track; no mana arc without mana
+  (`vitals`);
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1547,6 +1554,15 @@ is loaded.
 78. **Countdown over the key label**: use a spell with a long cooldown
     on the PadKeys bar: its seconds show whole in the middle, over the
     key label's box where they meet.
+79. **Combat text, hawk and misses**: as a hunter with your hawk out,
+    attack a mob: the hawk's crits no longer show at the nameplate, your
+    Auto Shot and spell crits do. Misses, dodges and parries show there
+    as a word; nothing shows above the rings at the mouse.
+80. **Health and mana arcs**: lower right of the pointer, just outside
+    the consumables, a thin red arc; lower left a blue one. Take damage:
+    the red one shortens towards the bottom, the rest stays faint. Cast
+    until your mana drops: the blue one shortens. On a warrior or rogue
+    no blue arc. In combat they keep following.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
