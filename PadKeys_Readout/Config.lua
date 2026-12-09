@@ -130,21 +130,26 @@ ns.config.readout = {
     },
   },
 
-  -- Your health and mana out of combat (Vitals.lua): small bars with the
-  -- percent beside them, right of the G wheel's food (north-east, health
-  -- red) and drink (east, mana blue) in its out-of-combat set. Each shows
-  -- while it isn't full; combat hides both. No mana: no mana bar. x, y is
-  -- a bar's left end from the centre: just right of that icon on the
-  -- faint wheel copy (PadKeys_Radial ghost).
+  -- Your health and mana out of combat (Vitals.lua): two arcs around the
+  -- cast and swing ring, drawn like it, towards the G wheel's food and
+  -- drink: health red north-east (food), mana blue east (drink). Each
+  -- fills counter-clockwise, the rest a faint track, with its percent just
+  -- outside; each shows while it isn't full, combat hides both. No mana:
+  -- no mana arc. Angles in degrees counter-clockwise from east; an arc
+  -- fills from `from` towards `to`, in 2.5 degree steps.
   vitals = {
     enabled = true,
-    health = { x = 70, y = 52 },
-    mana = { x = 91, y = 0 },
-    width = 40,
-    height = 5,
-    text_size = 10,
+    -- Pixels across the arcs' circle; the line is its outer fifth
+    -- (Media/Vital.tga).
+    size = 85,
+    health = { from = 25, to = 65 },
+    mana = { from = -20, to = 20 },
     health_color = { 0.9, 0.2, 0.2 },
     mana_color = { 0.25, 0.5, 1 },
+    alpha = 0.85,        -- the filled part, as the swing ring
+    track_alpha = 0.15,  -- the empty part
+    text_size = 12,
+    text_gap = 12,       -- pixels from the arc's outer edge to the percent
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
