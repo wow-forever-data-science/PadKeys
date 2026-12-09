@@ -660,9 +660,10 @@ of the size it had; holding G covers it while the wheel is open:
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
   shows until combat ends;
-- your **health and mana**, out of combat: small bars with the percent
-  beside them, right of the G wheel's food (health, red) and drink
-  (mana, blue); each while it isn't full (`vitals`);
+- your **health and mana**, out of combat: two arcs around the cast
+  ring, drawn like it, towards the G wheel's food (health, red,
+  north-east) and drink (mana, blue, east), each with its percent just
+  outside; each while it isn't full (`vitals`);
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1556,11 +1557,11 @@ is loaded.
     attack a mob: the hawk's crits no longer show at the nameplate, your
     Auto Shot and spell crits do. Misses, dodges and parries show there
     as a word; nothing shows above the rings at the mouse.
-80. **Health and mana bars**: after a fight, a red bar with its percent
-    right of the food icon (north-east on the G wheel's copy) and a blue
-    one right of the drink (east), while you aren't full. Eat and drink:
-    they fill, the percent counts up, and each goes at 100%. In combat
-    none shows. On a warrior or rogue no blue bar.
+80. **Health and mana arcs**: after a fight, a red arc north-east of the
+    pointer (towards the food) and a blue one east (towards the drink),
+    each with its percent outside, while you aren't full. Eat and drink:
+    they fill counter-clockwise, the percent counts up, and each goes at
+    100%. In combat none shows. On a warrior or rogue no blue arc.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

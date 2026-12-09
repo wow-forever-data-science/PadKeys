@@ -7,13 +7,21 @@
 #   python3 make_ring.py Thin.tga 0.82 0.97        the swing ring
 #   python3 make_ring.py RingGlow.tga 0.62 1.0 soft the same, fading out
 #                                                   towards both edges
+#   python3 make_ring.py Vital.tga 0.78 0.97 wedge 2.5
+#                                                   a 2.5 degree piece of
+#                                                   ring, centred east, for
+#                                                   the health and mana arcs
+#                                                   (rotated in the game)
 import math, struct, sys
 N, SS = 128, 4
 inner, outer = float(sys.argv[2]), float(sys.argv[3])
 soft = len(sys.argv) > 4 and sys.argv[4] == "soft"
+wedge = len(sys.argv) > 5 and sys.argv[4] == "wedge" and float(sys.argv[5])
 mid, half = (inner + outer) / 2, (outer - inner) / 2
 def alpha(x, y):
     r = math.hypot(x - N / 2, y - N / 2) / (N / 2)
+    if wedge and abs(math.degrees(math.atan2(y - N / 2, x - N / 2))) > wedge / 2:
+        return 0.0
     if soft:
         t = abs(r - mid) / half
         return max(0.0, 1 - t) ** 2

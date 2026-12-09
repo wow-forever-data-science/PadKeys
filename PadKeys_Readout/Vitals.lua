@@ -1,16 +1,20 @@
--- Your health and mana out of combat (Config.lua, readout.vitals): two
--- small bars with the percent beside them, next to the G wheel's food and
--- drink out of combat (its rest set: food north-east, drink east), right
--- of those icons. Health red beside the food, mana blue beside the drink.
--- Each shows while it isn't full; combat hides both. No mana (a warrior,
--- a rogue): no mana bar.
+-- Your health and mana out of combat as two arcs around the cast and
+-- swing ring (Config.lua, readout.vitals), drawn as that ring is, towards
+-- the G wheel's food and drink out of combat: health red north-east (the
+-- food), mana blue east (the drink). Each fills counter-clockwise, the
+-- empty part a faint track, with its percent just outside. Each shows
+-- while it isn't full; combat hides both. No mana (a warrior, a rogue):
+-- no mana arc.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
--- compare them or do arithmetic on them. The widgets take them as they
--- are: the bar's SetValue the percent (0-1), the text's SetFormattedText
--- the percent scaled to 0-100 by Blizzard's curve (CurveConstants.
--- ScaleTo100). Whether a bar shows is a curve too (1 while not full, else
--- 0), into the bar's alpha.
+-- compare them. So each arc is a row of 2.5 degree pieces of ring
+-- (Media/Vital.tga, tools/make_ring.py, turned into place), and each piece's
+-- alpha is a step curve (lit at or above its share of the arc, else the
+-- track) that UnitHealthPercent / UnitPowerPercent evaluate; the secret
+-- result goes straight to SetAlpha, as PadKeys_Radial's lights do.
+-- Whether an arc shows is one more curve, into the alpha of a frame
+-- around the pieces. The percent is Blizzard's curve to 0-100
+-- (CurveConstants.ScaleTo100) into SetFormattedText, which takes secrets.
 
 local ns = PadKeys
 local c = ns.config.readout
@@ -21,14 +25,31 @@ if not (v and v.enabled and readout and C_CurveUtil and UnitHealthPercent) then
 end
 
 local MANA = Enum and Enum.PowerType and Enum.PowerType.Mana or 0
-local BAR = "Interface\\Buttons\\WHITE8X8"
+local PIECE = "Interface\\AddOns\\PadKeys_Readout\\Media\\Vital"
+local PIECE_DEGREES = 2.5
 
 local function is_secret(value)
   return issecretvalue and issecretvalue(value)
 end
 
-local function in_combat()
-  return InCombatLockdown() or UnitAffectingCombat("player")
+-- `track` under the threshold, `lit` from it on. The percent comes as
+-- 0-1 (CurveConstants); the 0-100 half is kept as PadKeys_Radial
+-- Lights.lua has it.
+local function step_curve(threshold, track, lit)
+  local ok, curve = pcall(function()
+    local curve = C_CurveUtil.CreateCurve()
+    local e = 0.0001
+    curve:AddPoint(0, track)
+    curve:AddPoint(threshold - e, track)
+    curve:AddPoint(threshold, lit)
+    curve:AddPoint(1, lit)
+    curve:AddPoint(1 + e, track)
+    curve:AddPoint(threshold * 100 - e, track)
+    curve:AddPoint(threshold * 100, lit)
+    curve:AddPoint(100, lit)
+    return curve
+  end)
+  return ok and curve or nil
 end
 
 -- 1 under full, else 0.
@@ -45,46 +66,71 @@ end)()
 
 local to_100 = CurveConstants and CurveConstants.ScaleTo100
 
-local function make_bar(place, color)
-  local holder = CreateFrame("Frame", nil, readout)
-  holder:SetSize(v.width or 40, v.height or 5)
-  holder:SetPoint("LEFT", readout, "CENTER", place.x, place.y)
-  holder:SetAlpha(0)
-  ns.box(holder, 0.6)
-  local bar = CreateFrame("StatusBar", nil, holder)
-  bar:SetPoint("TOPLEFT", 1, -1)
-  bar:SetPoint("BOTTOMRIGHT", -1, 1)
-  bar:SetStatusBarTexture(BAR)
-  bar:SetStatusBarColor(color[1], color[2], color[3])
-  bar:SetMinMaxValues(0, 1)
-  local text = ns.text(holder, v.text_size or 10, "white")
-  text:SetPoint("LEFT", holder, "RIGHT", 4, 0)
-  return { holder = holder, bar = bar, text = text }
+local function in_combat()
+  return InCombatLockdown() or UnitAffectingCombat("player")
 end
 
-local health = make_bar(v.health, v.health_color or { 0.9, 0.2, 0.2 })
-local mana = make_bar(v.mana, v.mana_color or { 0.25, 0.5, 1 })
+-- One arc: pieces from `from` to `to` degrees (counter-clockwise from
+-- east), filling in that order. Each piece is the whole ring's square,
+-- turned so its piece sits at its angle.
+local function make_arc(arc, color)
+  local frame = CreateFrame("Frame", nil, readout)
+  frame:SetSize(v.size or 85, v.size or 85)
+  frame:SetPoint("CENTER", readout, "CENTER")
+  -- Shown or not: a curve's alpha, maybe secret.
+  local show = CreateFrame("Frame", nil, frame)
+  show:SetAllPoints()
+  show:SetAlpha(0)
+  local count = math.max(1, math.floor(
+    math.abs(arc.to - arc.from) / PIECE_DEGREES + 0.5))
+  local step = (arc.to - arc.from) / count
+  local pieces = {}
+  for i = 1, count do
+    local piece = show:CreateTexture(nil, "ARTWORK")
+    piece:SetAllPoints()
+    piece:SetTexture(PIECE)
+    piece:SetRotation(math.rad(arc.from + step * (i - 0.5)))
+    -- The colour before the alpha: setting the colour sets the alpha too.
+    piece:SetVertexColor(color[1], color[2], color[3])
+    piece:SetAlpha(v.track_alpha or 0.15)
+    pieces[i] = {
+      texture = piece,
+      curve = step_curve((i - 0.5) / count, v.track_alpha or 0.15,
+                         v.alpha or 0.85),
+    }
+  end
+  -- The percent, just outside the arc's middle.
+  local middle = math.rad((arc.from + arc.to) / 2)
+  local distance = (v.size or 85) / 2 + (v.text_gap or 12)
+  local text = ns.text(show, v.text_size or 12, "white")
+  text:SetPoint("CENTER", frame, "CENTER",
+                distance * math.cos(middle), distance * math.sin(middle))
+  return { frame = frame, show = show, text = text, pieces = pieces }
+end
 
--- read(curve): the percent (0-1), or through the curve; maybe secret.
-local function fill(b, read)
-  if in_combat() then
-    b.holder:SetAlpha(0)
+local health = make_arc(v.health, v.health_color or { 0.9, 0.2, 0.2 })
+local mana = make_arc(v.mana, v.mana_color or { 0.25, 0.5, 1 })
+
+-- read(curve): the percent through the curve, maybe secret.
+local function fill(arc, read)
+  local read_ok, shown = pcall(read, not_full)
+  if in_combat() or not (not_full and read_ok and shown ~= nil and
+                         pcall(arc.show.SetAlpha, arc.show, shown)) then
+    arc.show:SetAlpha(0)
     return
-  end
-  local ok, shown = pcall(read, not_full)
-  if not (not_full and ok and shown ~= nil and
-          pcall(b.holder.SetAlpha, b.holder, shown)) then
-    b.holder:SetAlpha(0)
-    return
-  end
-  local okv, value = pcall(read)
-  if okv and value ~= nil then
-    pcall(b.bar.SetValue, b.bar, value)
   end
   local okt, percent = pcall(read, to_100)
   if not (to_100 and okt and percent ~= nil and
-          pcall(b.text.SetFormattedText, b.text, "%.0f%%", percent)) then
-    b.text:SetText("")
+          pcall(arc.text.SetFormattedText, arc.text, "%.0f%%", percent)) then
+    arc.text:SetText("")
+  end
+  for _, piece in ipairs(arc.pieces) do
+    if piece.curve then
+      local ok, alpha = pcall(read, piece.curve)
+      if ok and alpha ~= nil then
+        piece.texture:SetAlpha(alpha)
+      end
+    end
   end
 end
 
@@ -109,7 +155,7 @@ end
 
 local function update_mana()
   local shown = has_mana()
-  mana.holder:SetShown(shown)
+  mana.frame:SetShown(shown)
   if shown then
     fill(mana, read_mana)
   end
