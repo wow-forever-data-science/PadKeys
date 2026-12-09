@@ -134,7 +134,7 @@ ns.config.readout = {
   -- cast and swing ring, drawn like it, towards the G wheel's food and
   -- drink: health red north-east (food), mana blue east (drink). Each
   -- fills counter-clockwise, the rest a faint track, with its percent just
-  -- outside; each shows while it isn't full, combat hides both. No mana:
+  -- outside; each shows at `low` or less, combat hides both. No mana:
   -- no mana arc. Angles in degrees counter-clockwise from east; an arc
   -- fills from `from` towards `to`, in 2.5 degree steps.
   vitals = {
@@ -150,6 +150,7 @@ ns.config.readout = {
     track_alpha = 0.15,  -- the empty part
     text_size = 12,
     text_gap = 12,       -- pixels from the arc's outer edge to the percent
+    low = 0.6,           -- shown at this or less (0.6 = 60%)
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
