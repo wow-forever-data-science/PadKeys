@@ -76,7 +76,9 @@ frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 local track = frame:CreateTexture(nil, "BACKGROUND")
 track:SetAllPoints()
 track:SetTexture(RING)
-track:SetVertexColor(0.5, 0.5, 0.5, r.track_alpha or 0.25)
+local track_color = r.track_color or { 0.85, 0.85, 0.85 }
+track:SetVertexColor(track_color[1], track_color[2], track_color[3],
+                     r.track_alpha or 0.6)
 track:Hide()
 
 -- A layer: a frame (its alpha may be secret) holding a ring-swipe

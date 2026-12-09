@@ -604,7 +604,8 @@ What changes fast, beside the mouse pointer, only while it matters:
   - hits you take no longer flash it red: they show lower right of the
     mouse (PadKeys_CombatText). `ring.hits = true` brings the flash back;
 - its **grey track** always shows (`ring.track`), so with the arrow
-  hidden the ring is your pointer;
+  hidden the ring is your pointer; light grey at 0.6 alpha to stand out
+  against the world (`ring.track_color`, `ring.track_alpha`);
 - your **swing timer** fills the same ring from one auto attack to the
   next, white for melee, orange for Auto Shot (the client's own swing
   timer, `PLAYER_SWING`). A cast or the global cooldown draws over it.
