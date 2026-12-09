@@ -212,24 +212,16 @@ fader:SetScript("OnUpdate", function(self, elapsed)
   end
 end)
 
--- Esc closes the view first (Blizzard's Esc handlers on this client;
--- else as a special frame, as Blizzard's windows are), and only the view.
-if RegisterGameMenuEscHandler and GameMenuEscPriority then
-  RegisterGameMenuEscHandler(GameMenuEscPriority.AddOn, function()
-    if not view:IsShown() then
-      return false
-    end
+-- Esc closes the view as a special frame, as Blizzard's windows are.
+-- Not RegisterGameMenuEscHandler: registering sorts Blizzard's handler
+-- list from addon code, which taints every Esc handler (Esc then could
+-- not stop a cast or spell targeting).
+tinsert(UISpecialFrames, "PadKeysAuraView")
+view:SetScript("OnHide", function()
+  if list then
     close()
-    return true
-  end)
-else
-  tinsert(UISpecialFrames, "PadKeysAuraView")
-  view:SetScript("OnHide", function()
-    if list then
-      close()
-    end
-  end)
-end
+  end
+end)
 
 local function fade_after(wait)
   set_alpha(1)
