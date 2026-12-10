@@ -12,17 +12,17 @@ ns.config.readout = {
   ring = {
     enabled = true,
     -- The pointer: a solid strong white dot, on top of everything (bags,
-    -- windows, the G wheel), on a thin dark rim so it shows on light
-    -- ground too. Never filled: casts fill the ring around it. false: no dot.
+    -- windows, the G wheel), no outline. Never filled: casts fill the
+    -- ring around it. false: no dot.
     pointer = true,
     pointer_size = 6,    -- pixels across
     pointer_color = { 1, 1, 1 },
     pointer_alpha = 1,
-    pointer_rim = 2,     -- the dark rim's width in pixels; 0 for none
+    pointer_rim = 0,     -- a dark rim's width in pixels (2 for one); 0 for none
     pointer_rim_alpha = 0.6,
     -- While you cast or channel, the spell's icon takes the dot's place
-    -- in the middle, round, on the same rim; the dot is back as the cast
-    -- ends. false: the dot stays.
+    -- in the middle, round; the dot is back as the cast ends. false: the
+    -- dot stays.
     cast_icon = true,
     cast_icon_size = 24, -- pixels across; the cast ring's inside is ~38
 

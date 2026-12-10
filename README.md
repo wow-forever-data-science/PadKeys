@@ -594,7 +594,8 @@ hidden ones too) count; macros don't.
 What changes fast, beside the mouse pointer, only while it matters:
 
 - a solid white **pointer dot** exactly where the mouse points
-  (`ring.pointer`, 6 px on a thin dark rim): with the arrow hidden it is
+  (`ring.pointer`, 6 px, no outline; `ring.pointer_rim = 2` gives it a
+  dark rim): with the arrow hidden it is
   your pointer. It sits on top of everything, bags and windows included,
   and never fills. While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
