@@ -167,7 +167,8 @@ ns.config.readout = {
     track_alpha = 0.15,  -- the empty part
     text_size = 12,
     text_gap = 12,       -- pixels from the arc's outer edge to the percent
-    low = 0.6,           -- shown at this or less (0.6 = 60%)
+    low = 0.6,           -- shown at this or less (0.6 = 60%); never
+                         -- while dead or a ghost
   },
 
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
@@ -208,6 +209,7 @@ ns.config.readout = {
   -- pointer instead (PadKeys_NotReady).
   debuffs_hide = {
     11196,           -- Recently Bandaged
+    8326,            -- Ghost, after you die
     "Boosted Rest",  -- no more rested experience from a Camp Tent
   },
 
