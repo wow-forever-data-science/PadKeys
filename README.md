@@ -458,7 +458,7 @@ combat (`fade_in`).
   on Mend Pet's (Health Funnel's) icon, click to heal it (`pet_heal`).
 - **Always**, at the end of the bar (also in inns and cities): your most
   worn item, with its own icon and its durability %, and your free bag
-  slots; yellow under 30% and under 3 slots (`supplies.always = false`
+  slots (not counting quivers, ammo pouches or soul bags); yellow under 30% and under 3 slots (`supplies.always = false`
   shows them only then). Limits and lists are under `supplies`.
 - **Watched buffs**, also always (and in inns and cities): the sleeping
   bag's buff while you carry the bag or have the buff, below the level
@@ -1467,6 +1467,7 @@ is loaded.
     durability and bag space, grey over 200, yellow under. If it never
     shows, send
     `/run local id=GetInventoryItemID("player",0) print(id, id and select(4,C_Item.GetItemInfoInstant(id)))`.
+    With a quiver on, the bag space count leaves its empty slots out.
 61. **No accidental res**: die, get a resurrect offer: the cursor
     doesn't start, and Space (jump) or F does nothing to the popup; click
     Accept yourself. Delete an item: the popup still takes the cursor on
