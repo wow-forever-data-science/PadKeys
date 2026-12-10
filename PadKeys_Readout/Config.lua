@@ -7,18 +7,19 @@ ns.config.readout = {
   -- (PadKeys/Config.lua, cursor_offset, moves it); every x, y below is
   -- from there.
 
-  -- Rings at the centre (Ring.lua): a small thin pointer circle, and
-  -- outside it a ring that is empty most of the time.
+  -- At the centre (Ring.lua): a solid white dot where the mouse points,
+  -- and around it a ring that is empty most of the time.
   ring = {
     enabled = true,
-    -- The pointer: a thin circle at the tip, always there while the
-    -- game's arrow is hidden (hide_pointer), and never filled, so casts
-    -- fill around it, not on it. Light grey, a little transparent: easy
-    -- to find against the world. false: no pointer circle.
+    -- The pointer: a solid strong white dot, on top of everything (bags,
+    -- windows, the G wheel), on a thin dark rim so it shows on light
+    -- ground too. Never filled: casts fill the ring around it. false: no dot.
     pointer = true,
-    pointer_size = 22,   -- pixels across; the line is about 2 px
-    pointer_color = { 0.85, 0.85, 0.85 },
-    pointer_alpha = 0.6,
+    pointer_size = 6,    -- pixels across
+    pointer_color = { 1, 1, 1 },
+    pointer_alpha = 1,
+    pointer_rim = 2,     -- the dark rim's width in pixels; 0 for none
+    pointer_rim_alpha = 0.6,
 
     size = 48,           -- the cast ring, pixels across, just inside the
                          -- G wheel's inner icons; the line is about 4 px
