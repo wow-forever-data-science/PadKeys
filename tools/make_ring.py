@@ -1,10 +1,11 @@
 # Ring textures for PadKeys_Readout's ring at the mouse: 128x128, white,
 # alpha = coverage of a ring, antialiased by 4x4 supersampling.
-#   python3 make_ring.py Ring.tga 0.80 0.97        sharp ring, inner and
+#   python3 make_ring.py Ring.tga 0.80 0.97        the pointer and cast ring, inner and
 #                                                   outer radius (1 = edge)
 #   python3 make_ring.py CastRing.tga 0.69 0.97    the cast ring, thicker,
 #                                                   same outer edge
-#   python3 make_ring.py Thin.tga 0.82 0.97        the swing ring
+#   python3 make_ring.py Thin.tga 0.82 0.97        a thinner ring
+#   python3 make_ring.py Hair.tga 0.90 0.97        the swing hairline
 #   python3 make_ring.py RingGlow.tga 0.62 1.0 soft the same, fading out
 #                                                   towards both edges
 #   python3 make_ring.py Vital.tga 0.78 0.97 wedge 2.5

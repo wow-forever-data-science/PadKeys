@@ -1,6 +1,8 @@
--- A ring around the mouse pointer, just inside the G wheel's inner icons
--- (Config.lua, readout.ring; PadKeys/Config.lua cursor_offset moves it),
--- empty most of the time:
+-- Two rings around the mouse pointer (Config.lua, readout.ring;
+-- PadKeys/Config.lua cursor_offset moves them): a small thin circle at
+-- the tip that is the pointer and never fills (ring.pointer), and outside
+-- it, just inside the G wheel's inner icons, a ring that is empty most of
+-- the time:
 -- - your cast or channel fills it: blue for a damaging spell, green for
 --   a healing one (C_Spell.IsSpellHelpful, asked as the cast starts);
 -- - yellow and glowing instead when the cast lands while one of your
@@ -12,7 +14,7 @@
 --   health is low (nothing at full health).
 --
 -- The fill is a Cooldown frame whose swipe texture is a ring
--- (Media/CastRing.tga, made by tools/make_ring.py), so the client draws it
+-- (Media/Ring.tga, made by tools/make_ring.py), so the client draws it
 -- from Blizzard's duration objects (UnitCastingDuration,
 -- C_Spell.GetSpellCooldownDuration): times are secret in combat and
 -- nothing here reads them.
@@ -40,7 +42,7 @@ if not (r and r.enabled and readout) then
 end
 
 local MEDIA = "Interface\\AddOns\\PadKeys_Readout\\Media\\"
-local RING, GLOW = MEDIA .. "CastRing", MEDIA .. "RingGlow"
+local RING, GLOW = MEDIA .. (r.texture or "Ring"), MEDIA .. "RingGlow"
 local GCD_SPELL = 61304
 local size = r.size or 56
 
@@ -68,17 +70,29 @@ frame:SetSize(size, size)
 frame:SetPoint("CENTER")
 frame:EnableMouse(false)
 
--- Over the swing timer, which shares the ring (Swing.lua).
+-- Over the swing hairline (Swing.lua), should a size make them meet.
 frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 
--- The grey track the fill runs along: always (r.track = "always"), the
--- pointer while the arrow is hidden, or only while anything fills.
+-- The pointer: a small thin circle at the tip, always there, never
+-- filled, so what fills around it never moves what you aim with.
+if r.pointer ~= false then
+  local pointer = frame:CreateTexture(nil, "BACKGROUND")
+  local pointer_size = r.pointer_size or 22
+  pointer:SetSize(pointer_size, pointer_size)
+  pointer:SetPoint("CENTER")
+  pointer:SetTexture(MEDIA .. (r.pointer_texture or "Ring"))
+  local pc = r.pointer_color or { 0.85, 0.85, 0.85 }
+  pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 0.6)
+end
+
+-- The faint track the fill runs along: "fill" only while anything fills,
+-- "always" all the time, "none" never.
 local track = frame:CreateTexture(nil, "BACKGROUND")
 track:SetAllPoints()
 track:SetTexture(RING)
 local track_color = r.track_color or { 0.85, 0.85, 0.85 }
 track:SetVertexColor(track_color[1], track_color[2], track_color[3],
-                     r.track_alpha or 0.6)
+                     r.track_alpha or 0.25)
 track:Hide()
 
 -- A layer: a frame (its alpha may be secret) holding a ring-swipe
@@ -214,6 +228,10 @@ end
 local casting = false
 
 local function refresh_track()
+  if r.track == "none" then
+    track:Hide()
+    return
+  end
   track:SetShown(r.track == "always" or gcd:IsShown() or blue:IsShown()
                  or yellow:IsShown())
 end
