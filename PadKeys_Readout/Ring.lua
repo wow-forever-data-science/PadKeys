@@ -156,7 +156,12 @@ local function show_icon(on)
   if not icon then
     return
   end
-  local tex = on and cast_texture()
+  -- Not `on and cast_texture()`: false ~= nil, which showed the empty
+  -- icon's dark rim in place of the dot after every cast.
+  local tex
+  if on then
+    tex = cast_texture()
+  end
   if tex ~= nil and pcall(icon.tex.SetTexture, icon.tex, tex) then
     icon:Show()
     if dot then

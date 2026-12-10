@@ -612,8 +612,8 @@ What changes fast, beside the mouse pointer, only while it matters:
   - out of a cast, the **global cooldown** fills it faintly, in combat;
   - hits you take no longer flash it red: they show lower right of the
     mouse (PadKeys_CombatText). `ring.hits = true` brings the flash back;
-- a faint **track** shows under the cast ring only while it fills
-  (`ring.track`);
+- a faint **track** shows the cast ring all the time (`ring.track`;
+  `"fill"` shows it only while it fills);
 - your **swing timer** as a hairline just outside the cast ring
   (`swing.size`, 58 px), filling from one auto attack to the next, white
   for melee, orange for Auto Shot (the client's own swing timer,
@@ -1284,8 +1284,8 @@ is loaded.
 
 29. **Ring**: in combat, cast an instant: a faint white ring fills upper
     left of the pointer, clear of the arrow, with the global cooldown. Cast something with a cast time:
-    a blue ring fills over the cast, on a grey track; a heal fills it
-    green. Blizzard's cast bar doesn't show, also after opening and
+    a blue ring fills over the cast, on a grey track that is always there; a heal fills it
+    green. As the cast ends, the spell's icon goes and the small white dot is back. Blizzard's cast bar doesn't show, also after opening and
     closing Edit Mode. If it drains instead
     of filling, set `ring.fill = false` and say so. Get a listed buff
     (e.g. Clearcasting) and cast while it's up: the ring is yellow and

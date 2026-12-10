@@ -32,7 +32,7 @@ ns.config.readout = {
                          -- "CastRing" for the old 7 px line
     -- Its faint track: "fill" only under a fill, "always" all the time,
     -- "none" never.
-    track = "fill",
+    track = "always",
     track_color = { 0.85, 0.85, 0.85 },
     track_alpha = 0.25,
     -- true: the colour grows round the ring as time passes (fills up);
