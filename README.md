@@ -596,8 +596,9 @@ What changes fast, beside the mouse pointer, only while it matters:
 - a solid white **pointer dot** exactly where the mouse points
   (`ring.pointer`, 6 px on a thin dark rim): with the arrow hidden it is
   your pointer. It sits on top of everything, bags and windows included,
-  and never fills, so what you aim with stays the same while casts fill
-  around it;
+  and never fills. While you cast or channel, the spell's **icon**
+  takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
+  dot is back as the cast ends;
 - a **cast ring** around it, just inside the G wheel's inner icons,
   empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
@@ -1571,7 +1572,9 @@ is loaded.
     client first. Over open ground a small solid white dot is the
     pointer. Open your bags and move over them: the dot stays on top,
     and a click lands on the item under it. Cast a spell: the ring
-    around it fills blue, with a faint track, and the dot stays as it was. Melee a mob: a thin
+    around it fills blue, with a faint track, and the spell's round icon
+    replaces the dot until the cast ends (also when it's interrupted).
+    Channel one: the same. Melee a mob: a thin
     white line just outside the cast ring fills from swing to swing;
     cast between swings and both fill at once. As a hunter, Auto Shot
     fills it orange. If the dot or hairline never shows, check that
