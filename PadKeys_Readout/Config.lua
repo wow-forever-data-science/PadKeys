@@ -235,10 +235,10 @@ ns.config.readout = {
     "Boosted Rest",  -- no more rested experience from a Camp Tent
   },
 
-  -- Your totems above right of the pointer, over the tracked buffs
-  -- (Totems.lua): timers running on you, like them. One icon per totem
-  -- that is down, draining with its time left, the seconds on it. point
-  -- is the row's point placed at x, y from the centre: "BOTTOMLEFT"
+  -- Your totems and own buffs (casts) above right of the pointer, over
+  -- the tracked buffs (Totems.lua): timers running on you, like them. One
+  -- icon per totem that is down or buff in `casts` running, draining
+  -- with its time left, the seconds on it. point is the row's point placed at x, y from the centre: "BOTTOMLEFT"
   -- grows right from there, "TOP" centres the row under it.
   -- beside_buffs: on the tracked buffs' line, right after the last one
   -- showing; x, y (the buffs' corner) while none does. For one line, set
@@ -253,6 +253,11 @@ ns.config.readout = {
     beside_buffs = true,
     countdown = true,
     countdown_size = 12,
+    -- Your own buffs on the same row, after the totems: name (your
+    -- client's language) = seconds, timed from your cast.
+    casts = {
+      ["Elune's Light"] = 15,  -- Night Elf racial, 10% crit
+    },
   },
 
   -- A buff you need that is missing, in combat, just above the pointer
