@@ -749,11 +749,16 @@ end
 
 -- --- Supplies ---------------------------------------------------------------
 
--- Every item in your bags: counts by name, and free slots.
+-- Every item in your bags: counts by name, and free slots. Only plain
+-- bags count free slots: a quiver, ammo pouch or soul bag (family not 0)
+-- takes only its own kind.
 local function bag_counts()
   local counts, free = {}, 0
   for bag = 0, NUM_BAG_SLOTS or 4 do
-    free = free + (C_Container.GetContainerNumFreeSlots(bag) or 0)
+    local n, family = C_Container.GetContainerNumFreeSlots(bag)
+    if family == 0 then
+      free = free + (n or 0)
+    end
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
       local id = C_Container.GetContainerItemID(bag, slot)
       local name = id and item_name(id)

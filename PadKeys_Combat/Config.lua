@@ -137,7 +137,8 @@ ns.config.combat.buffs = {
     -- under the two limits below. false shows them only under the limits.
     always = true,
     durability_low = 0.3,  -- your most worn item under 30%
-    bag_free_low = 3,      -- free bag slots under this
+    bag_free_low = 3,      -- free bag slots under this (quivers, ammo
+                           -- pouches and soul bags not counted)
     pet = true,            -- hunter and warlock: no pet, or a dead one
     -- Your pet under full health: its percent on this spell's icon, click
     -- to cast it on the pet (Mend Pet, Health Funnel).
