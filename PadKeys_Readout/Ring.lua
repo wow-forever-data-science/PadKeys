@@ -1,6 +1,6 @@
--- Two rings around the mouse pointer (Config.lua, readout.ring;
--- PadKeys/Config.lua cursor_offset moves them): a small thin circle at
--- the tip that is the pointer and never fills (ring.pointer), and outside
+-- At the mouse pointer (Config.lua, readout.ring; PadKeys/Config.lua
+-- cursor_offset moves it): a solid white dot exactly where it points
+-- (ring.pointer), over everything, bags and windows included, and around
 -- it, just inside the G wheel's inner icons, a ring that is empty most of
 -- the time:
 -- - your cast or channel fills it: blue for a damaging spell, green for
@@ -73,16 +73,31 @@ frame:EnableMouse(false)
 -- Over the swing hairline (Swing.lua), should a size make them meet.
 frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 
--- The pointer: a small thin circle at the tip, always there, never
--- filled, so what fills around it never moves what you aim with.
+-- The pointer: a solid white dot where the mouse points, on a dark rim
+-- so it shows on light ground too. A frame of its own in the TOOLTIP
+-- strata, so it stays on top of bags, windows and the G wheel.
 if r.pointer ~= false then
-  local pointer = frame:CreateTexture(nil, "BACKGROUND")
-  local pointer_size = r.pointer_size or 22
+  local dot = CreateFrame("Frame", "PadKeysReadoutPointerDot", frame)
+  dot:SetAllPoints()
+  dot:SetFrameStrata("TOOLTIP")
+  dot:SetFrameLevel(10000)
+  dot:EnableMouse(false)
+  local DOT = MEDIA .. "Dot"
+  local pointer_size = r.pointer_size or 6
+  local rim = r.pointer_rim or 2
+  if rim > 0 then
+    local back = dot:CreateTexture(nil, "BACKGROUND")
+    back:SetSize(pointer_size + 2 * rim, pointer_size + 2 * rim)
+    back:SetPoint("CENTER")
+    back:SetTexture(DOT)
+    back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
+  end
+  local pointer = dot:CreateTexture(nil, "ARTWORK")
   pointer:SetSize(pointer_size, pointer_size)
   pointer:SetPoint("CENTER")
-  pointer:SetTexture(MEDIA .. (r.pointer_texture or "Ring"))
-  local pc = r.pointer_color or { 0.85, 0.85, 0.85 }
-  pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 0.6)
+  pointer:SetTexture(DOT)
+  local pc = r.pointer_color or { 1, 1, 1 }
+  pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 1)
 end
 
 -- The faint track the fill runs along: "fill" only while anything fills,

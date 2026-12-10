@@ -46,7 +46,7 @@ error points at one part:
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
 | **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
-| **PadKeys_Readout** | Beside the mouse: a thin pointer circle, a ring around it that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, your swing timer as a hairline outside that, your health and mana out of combat, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
+| **PadKeys_Readout** | Beside the mouse: a white pointer dot, a ring around it that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, your swing timer as a hairline outside that, your health and mana out of combat, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
@@ -593,9 +593,11 @@ hidden ones too) count; macros don't.
 
 What changes fast, beside the mouse pointer, only while it matters:
 
-- a small thin **pointer circle** at the tip (`ring.pointer`, 22 px,
-  light grey at 0.6 alpha): with the arrow hidden it is your pointer. It
-  never fills, so what you aim with stays the same while casts fill around it;
+- a solid white **pointer dot** exactly where the mouse points
+  (`ring.pointer`, 6 px on a thin dark rim): with the arrow hidden it is
+  your pointer. It sits on top of everything, bags and windows included,
+  and never fills, so what you aim with stays the same while casts fill
+  around it;
 - a **cast ring** around it, just inside the G wheel's inner icons,
   empty most of the time:
   - your **cast or channel** fills it: **blue** for a damaging spell,
@@ -1565,14 +1567,15 @@ is loaded.
     each with its percent outside, at 60% or less. Eat and drink: they
     fill counter-clockwise, the percent counts up, and each goes above
     60%. In combat none shows. On a warrior or rogue no blue arc.
-81. **Pointer circle and swing hairline**: new texture, so restart the
-    client first. Over open ground a small thin grey circle is the
-    pointer. Cast a spell: the ring outside it fills blue, with a faint
-    track, and the small circle stays as it was. Melee a mob: a thin
+81. **Pointer dot and swing hairline**: new textures, so restart the
+    client first. Over open ground a small solid white dot is the
+    pointer. Open your bags and move over them: the dot stays on top,
+    and a click lands on the item under it. Cast a spell: the ring
+    around it fills blue, with a faint track, and the dot stays as it was. Melee a mob: a thin
     white line just outside the cast ring fills from swing to swing;
     cast between swings and both fill at once. As a hunter, Auto Shot
-    fills it orange. If the hairline never shows, check that
-    `PadKeys_Readout/Media/Hair.tga` is there.
+    fills it orange. If the dot or hairline never shows, check that
+    `PadKeys_Readout/Media/Dot.tga` and `Hair.tga` are there.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
