@@ -34,6 +34,9 @@ ns.config.radial = {
   at_cursor = true,
   x = 0,
   y = 0,
+  -- The page's name above the wheel (e.g. "Actions · Action Bar 6");
+  -- false: none, only the page dots.
+  title = false,
   -- Action pages: the cooldown countdown over an icon, in this font size,
   -- and the icon's opacity while it can't be cast (0 is invisible). The
   -- global cooldown alone shows nothing; a charge recharging shows the

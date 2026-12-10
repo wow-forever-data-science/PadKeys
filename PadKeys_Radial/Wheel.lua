@@ -1,6 +1,6 @@
 -- The wheel both radials draw: Blizzard's gamepad radial art (the atlases
 -- of GamepadRadial, in Forever's Blizzard_Gamepad addon) at our scale, eight
--- segments, a title, page dots, the picked segment's name below and an X
+-- segments, a title (radial.title), page dots, the picked segment's name below and an X
 -- in the middle for exit.
 -- It only draws and picks; Menu.lua and Ring.lua decide what the segments
 -- are and what they do.
@@ -432,6 +432,7 @@ function Wheel:open(title)
   end
   self.art:SetScale(config.scale)
   self.title:SetText(title)
+  self.title:SetShown(config.title ~= false)
   self.current = nil
   self.two_rings = false
   self.outer_falls_back = false
