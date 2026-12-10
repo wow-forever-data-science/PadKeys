@@ -107,6 +107,28 @@ ns.config.readout = {
     ranged_color = { 1, 0.6, 0.15 },
     off_hand = false,    -- true: a second hairline just outside for the off hand
     off_color = { 0.7, 0.7, 0.7 },
+    -- Range: with a hostile target, the track shows white while it is in
+    -- melee reach, orange while your ranged attack reaches it, and not
+    -- at all in between (a hunter's dead zone) or out of range. The
+    -- first spell you know of each list decides (names, your client's
+    -- language). A class without a melee spell gets only orange.
+    range = {
+      enabled = true,
+      alpha = 0.35,
+      interval = 0.1,    -- seconds between checks
+      melee = {
+        HUNTER = { "Raptor Strike", "Wing Clip" },
+        WARRIOR = { "Heroic Strike", "Hamstring" },
+        ROGUE = { "Sinister Strike" },
+        PALADIN = { "Crusader Strike" },
+        SHAMAN = { "Stormstrike" },
+        DRUID = { "Claw", "Maul" },  -- in cat or bear form
+      },
+      ranged = {
+        "Auto Shot", "Shoot", "Shoot Bow", "Shoot Gun", "Shoot Crossbow",
+        "Throw",
+      },
+    },
   },
 
   -- Everything below sits outside the ring with some room (about 40 px

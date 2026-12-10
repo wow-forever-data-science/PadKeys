@@ -6,6 +6,13 @@
 -- it fills the cast ring itself instead, under a cast or the global
 -- cooldown. swing.track gives it a faint track of its own.
 --
+-- Range (swing.range): with a hostile target, the track shows in the
+-- swing's colours: white while the target is in melee reach, orange while
+-- your ranged attack reaches it, none in between (a hunter's dead zone)
+-- or out of range. C_Spell.IsSpellInRange on one of your class's melee
+-- spells and on the ranged attacks, asked ten times a second; it gives
+-- plain answers in combat too.
+--
 -- The client tells us each swing as it happens (PLAYER_SWING, from
 -- C_SwingTimer) with the time to the next one, so nothing is guessed from
 -- the combat log or attack speed. The time goes to a Cooldown frame whose
@@ -48,7 +55,49 @@ local function in_combat()
   return InCombatLockdown() or UnitAffectingCombat("player")
 end
 
+local function is_secret(v)
+  return issecretvalue and issecretvalue(v)
+end
+
+local range = s.range and s.range.enabled and C_Spell and
+              C_Spell.IsSpellInRange and s.range
+local _, class = UnitClass("player")
+local melee_spells = range and range.melee and range.melee[class] or {}
+local ranged_spells = range and range.ranged or {}
+
+-- The first spell of `spells` that answers for the target: true or false;
+-- nil when none does (not known, no target).
+local function reaches(spells)
+  for _, spell in ipairs(spells) do
+    local ok, yes = pcall(C_Spell.IsSpellInRange, spell, "target")
+    if ok and yes ~= nil and not is_secret(yes) then
+      return yes
+    end
+  end
+end
+
+-- The colour the track shows in for range, or nil.
+local reach
+local function find_reach()
+  if not (UnitExists("target") and UnitCanAttack("player", "target") and
+          not UnitIsDeadOrGhost("target")) then
+    return nil
+  end
+  if reaches(melee_spells) then
+    return s.main_color or { 1, 1, 1 }
+  end
+  if reaches(ranged_spells) then
+    return s.ranged_color or { 1, 0.6, 0.15 }
+  end
+end
+
 local function refresh_track()
+  if reach then
+    track:SetVertexColor(reach[1], reach[2], reach[3], range.alpha or 0.35)
+    track:Show()
+    return
+  end
+  track:SetVertexColor(0.5, 0.5, 0.5, s.track_alpha or 0.2)
   if s.track ~= "combat" and s.track ~= "swing" then
     track:Hide()
     return
@@ -132,11 +181,25 @@ events:SetScript("OnEvent", function(_, event, duration, kind)
   if event == "PLAYER_SWING" then
     on_swing(duration, kind)
   elseif event == "PLAYER_REGEN_DISABLED" then
-    if s.track == "combat" then
-      track:Show()
-    end
+    refresh_track()
   else
     clear()
   end
 end)
 refresh_track()
+
+if range then
+  local since = 0
+  events:SetScript("OnUpdate", function(_, elapsed)
+    since = since + elapsed
+    if since < (range.interval or 0.1) then
+      return
+    end
+    since = 0
+    local now = find_reach()
+    if now ~= reach then
+      reach = now
+      refresh_track()
+    end
+  end)
+end
