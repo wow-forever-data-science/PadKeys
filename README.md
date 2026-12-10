@@ -661,8 +661,8 @@ of the size it had; holding G covers it while the wheel is open:
 - your **debuffs**, left: Blizzard's own debuff frame, docked like the
   tracked buffs, with its icons, times and dispel-type borders. Blizzard
   reads the debuffs, so this works in combat; Edit Mode still shows it
-  where Blizzard keeps it. Recently Bandaged and Boosted Rest (Camp
-  Tent) are left out (`debuffs_hide`, spell IDs or names):
+  where Blizzard keeps it. Recently Bandaged, Ghost and Boosted Rest
+  (Camp Tent) are left out (`debuffs_hide`, spell IDs or names):
   its icon is invisible, its slot stays (a gap beside other debuffs). One
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
@@ -670,7 +670,8 @@ of the size it had; holding G covers it while the wheel is open:
 - your **health and mana**, out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
   north-east) and drink (mana, blue, east), each with its percent just
-  outside; each at 60% or less (`vitals.low`);
+  outside; each at 60% or less (`vitals.low`), never while dead or a
+  ghost;
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1583,6 +1584,9 @@ is loaded.
     cast between swings and both fill at once. As a hunter, Auto Shot
     fills it orange. If the dot or hairline never shows, check that
     `PadKeys_Readout/Media/Dot.tga` and `Hair.tga` are there.
+82. **Dead**: die: no health or mana arc at the mouse. Release: as a
+    ghost no Ghost debuff icon and no arcs. Resurrect: the arcs are back
+    below 60%.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
