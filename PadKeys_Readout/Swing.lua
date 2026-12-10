@@ -1,9 +1,10 @@
 -- Your swing timer around the mouse pointer (Config.lua, readout.swing):
--- it fills the cast ring itself from one auto attack to the next: white
--- for your main hand, orange for Auto Shot, and the off hand if you ask
--- for it. The cast ring's frame sits above, so a cast or the global
--- cooldown draws over it. With swing.size set it is a thin ring of its
--- own instead, with its own faint track (swing.track).
+-- a hairline just outside the cast ring fills from one auto attack to the
+-- next: white for your main hand, orange for Auto Shot, and the off hand
+-- (a second hairline outside it) if you ask for it. Apart from the cast
+-- ring, so you see a cast fit between two swings. With swing.size = nil
+-- it fills the cast ring itself instead, under a cast or the global
+-- cooldown. swing.track gives it a faint track of its own.
 --
 -- The client tells us each swing as it happens (PLAYER_SWING, from
 -- C_SwingTimer) with the time to the next one, so nothing is guessed from
@@ -23,7 +24,8 @@ end
 local MEDIA = "Interface\\AddOns\\PadKeys_Readout\\Media\\"
 local ring = c.ring and c.ring.enabled and c.ring
 local size = s.size or (ring and ring.size) or 48
-local texture = MEDIA .. (s.size and "Thin" or "CastRing")
+local texture = MEDIA .. (s.size and (s.texture or "Hair")
+                          or (ring and ring.texture or "Ring"))
 
 local types = Enum and Enum.PlayerSwingType or {}
 local MAIN, OFF, RANGED = types.MainHand or 0, types.OffHand or 1, types.Ranged or 2
@@ -89,8 +91,10 @@ if s.ranged ~= false then
   layers[RANGED] = make_layer(s.ranged_color or { 1, 0.6, 0.15 }, size)
 end
 if s.off_hand then
-  -- A little inside the main hand's, so both can show.
-  layers[OFF] = make_layer(s.off_color or { 0.7, 0.7, 0.7 }, size - 8)
+  -- A little outside the main hand's, so both can show. Sharing the
+  -- cast ring (no size), inside it instead.
+  layers[OFF] = make_layer(s.off_color or { 0.7, 0.7, 0.7 },
+                           s.size and size + 6 or size - 8)
 end
 
 local function on_swing(duration, kind)

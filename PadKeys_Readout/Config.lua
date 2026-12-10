@@ -7,18 +7,28 @@ ns.config.readout = {
   -- (PadKeys/Config.lua, cursor_offset, moves it); every x, y below is
   -- from there.
 
-  -- A ring at the centre (Ring.lua), empty most of the time.
+  -- Rings at the centre (Ring.lua): a small thin pointer circle, and
+  -- outside it a ring that is empty most of the time.
   ring = {
     enabled = true,
-    size = 48,           -- pixels across, just inside the G wheel's inner
-                         -- icons; the line is about 7 px thick
-                         -- (Media/CastRing.tga, tools/make_ring.py)
-    -- The grey track: "always" shows it all the time, the pointer while
-    -- the game's arrow is hidden (hide_pointer); "fill" only under a fill.
-    track = "always",
-    -- Light grey, half opaque: easy to find against the world.
+    -- The pointer: a thin circle at the tip, always there while the
+    -- game's arrow is hidden (hide_pointer), and never filled, so casts
+    -- fill around it, not on it. Light grey, a little transparent: easy
+    -- to find against the world. false: no pointer circle.
+    pointer = true,
+    pointer_size = 22,   -- pixels across; the line is about 2 px
+    pointer_color = { 0.85, 0.85, 0.85 },
+    pointer_alpha = 0.6,
+
+    size = 48,           -- the cast ring, pixels across, just inside the
+                         -- G wheel's inner icons; the line is about 4 px
+    texture = "Ring",    -- Media/Ring.tga (tools/make_ring.py);
+                         -- "CastRing" for the old 7 px line
+    -- Its faint track: "fill" only under a fill, "always" all the time,
+    -- "none" never.
+    track = "fill",
     track_color = { 0.85, 0.85, 0.85 },
-    track_alpha = 0.6,
+    track_alpha = 0.25,
     -- true: the colour grows round the ring as time passes (fills up);
     -- false: it shrinks (drains).
     fill = true,
@@ -70,16 +80,17 @@ ns.config.readout = {
     hit_by_health = { { 0, 1 }, { 0.5, 1 }, { 0.8, 0 }, { 1, 0 } },
   },
 
-  -- Your swing timer (Swing.lua): it fills the cast ring itself (same
-  -- size, line and grey track) from one auto attack to the next, white
-  -- for melee, orange for Auto Shot. A cast or the global cooldown draws
-  -- over it while it fills. size = nil takes the cast ring's size; a
-  -- number makes it a thin ring of its own (Media/Thin.tga) again, with
-  -- its own track: track = "combat" all through combat, "swing" only
-  -- while it fills, "none" never.
+  -- Your swing timer (Swing.lua): a hairline just outside the cast ring
+  -- (Media/Hair.tga, about 2 px) fills from one auto attack to the next,
+  -- white for melee, orange for Auto Shot. Apart from the cast ring, so a
+  -- cast between two swings shows on both. size = nil fills the cast ring
+  -- itself instead, under a cast or the global cooldown. Its own track:
+  -- track = "combat" all through combat, "swing" only while it fills,
+  -- "none" never.
   swing = {
     enabled = true,
-    size = nil,
+    size = 58,           -- pixels across; the cast ring is 48
+    texture = "Hair",    -- "Thin" for a 4 px line
     alpha = 0.85,
     track = "none",
     track_alpha = 0.2,
@@ -88,7 +99,7 @@ ns.config.readout = {
     main_color = { 1, 1, 1 },
     ranged = true,       -- Auto Shot, Shoot (wands)
     ranged_color = { 1, 0.6, 0.15 },
-    off_hand = false,    -- true: a second ring just inside for the off hand
+    off_hand = false,    -- true: a second hairline just outside for the off hand
     off_color = { 0.7, 0.7, 0.7 },
   },
 
