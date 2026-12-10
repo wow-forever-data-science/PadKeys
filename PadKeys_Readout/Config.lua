@@ -20,6 +20,11 @@ ns.config.readout = {
     pointer_alpha = 1,
     pointer_rim = 2,     -- the dark rim's width in pixels; 0 for none
     pointer_rim_alpha = 0.6,
+    -- While you cast or channel, the spell's icon takes the dot's place
+    -- in the middle, round, on the same rim; the dot is back as the cast
+    -- ends. false: the dot stays.
+    cast_icon = true,
+    cast_icon_size = 24, -- pixels across; the cast ring's inside is ~38
 
     size = 48,           -- the cast ring, pixels across, just inside the
                          -- G wheel's inner icons; the line is about 4 px

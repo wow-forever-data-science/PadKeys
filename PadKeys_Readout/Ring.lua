@@ -1,6 +1,7 @@
 -- At the mouse pointer (Config.lua, readout.ring; PadKeys/Config.lua
 -- cursor_offset moves it): a solid white dot exactly where it points
--- (ring.pointer), over everything, bags and windows included, and around
+-- (ring.pointer), over everything, bags and windows included, the spell's
+-- icon in its place while you cast (ring.cast_icon), and around
 -- it, just inside the G wheel's inner icons, a ring that is empty most of
 -- the time:
 -- - your cast or channel fills it: blue for a damaging spell, green for
@@ -76,8 +77,9 @@ frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 -- The pointer: a solid white dot where the mouse points, on a dark rim
 -- so it shows on light ground too. A frame of its own in the TOOLTIP
 -- strata, so it stays on top of bags, windows and the G wheel.
+local dot
 if r.pointer ~= false then
-  local dot = CreateFrame("Frame", "PadKeysReadoutPointerDot", frame)
+  dot = CreateFrame("Frame", "PadKeysReadoutPointerDot", frame)
   dot:SetAllPoints()
   dot:SetFrameStrata("TOOLTIP")
   dot:SetFrameLevel(10000)
@@ -98,6 +100,74 @@ if r.pointer ~= false then
   pointer:SetTexture(DOT)
   local pc = r.pointer_color or { 1, 1, 1 }
   pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 1)
+end
+
+-- While you cast or channel, the spell's icon takes the dot's place in
+-- the middle, round, on the same dark rim; the dot comes back as the cast
+-- ends (ring.cast_icon).
+local icon
+if r.cast_icon ~= false then
+  icon = CreateFrame("Frame", "PadKeysReadoutCastIcon", frame)
+  icon:SetAllPoints()
+  icon:SetFrameStrata("TOOLTIP")
+  icon:SetFrameLevel(10000)
+  icon:EnableMouse(false)
+  local icon_size = r.cast_icon_size or 24
+  local rim = r.pointer_rim or 2
+  if rim > 0 then
+    local back = icon:CreateTexture(nil, "BACKGROUND")
+    back:SetSize(icon_size + 2 * rim, icon_size + 2 * rim)
+    back:SetPoint("CENTER")
+    back:SetTexture(MEDIA .. "Dot")
+    back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
+  end
+  local tex = icon:CreateTexture(nil, "ARTWORK")
+  tex:SetSize(icon_size, icon_size)
+  tex:SetPoint("CENTER")
+  tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  local mask = icon:CreateMaskTexture()
+  mask:SetAllPoints(tex)
+  mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask",
+                  "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+  tex:AddMaskTexture(mask)
+  icon.tex = tex
+  icon:Hide()
+end
+
+-- Your cast's or channel's icon, plain or secret (a texture setter takes
+-- it either way); nil without a cast.
+local function cast_texture()
+  local ok, tex = pcall(function()
+    local name, _, tex = UnitCastingInfo("player")
+    if not present(name) then
+      name, _, tex = UnitChannelInfo("player")
+    end
+    if not present(name) then
+      return nil
+    end
+    return tex
+  end)
+  if ok then
+    return tex
+  end
+end
+
+local function show_icon(on)
+  if not icon then
+    return
+  end
+  local tex = on and cast_texture()
+  if tex ~= nil and pcall(icon.tex.SetTexture, icon.tex, tex) then
+    icon:Show()
+    if dot then
+      dot:Hide()
+    end
+  else
+    icon:Hide()
+    if dot then
+      dot:Show()
+    end
+  end
 end
 
 -- The faint track the fill runs along: "fill" only while anything fills,
@@ -314,11 +384,13 @@ local function start_cast()
   end
   blue:SetShown(ok)
   yellow:SetShown(ok)
+  show_icon(true)
   update_gcd()
 end
 
 local function stop_cast()
   casting = false
+  show_icon(false)
   for _, layer in ipairs({ blue, yellow }) do
     layer.cd:Clear()
     layer:Hide()
