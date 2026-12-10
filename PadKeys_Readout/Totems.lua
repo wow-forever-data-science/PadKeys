@@ -14,6 +14,11 @@
 -- slot shows while the duration object is accepted. A slot held with no
 -- icon or no duration (a summon that never runs out) is left out. Nothing here is
 -- secure, and nothing takes the mouse.
+--
+-- Your own buffs in totems.casts (Elune's Light) join the row after the
+-- totems. Auras can't be read in combat, so each is timed from your own
+-- cast (UNIT_SPELLCAST_SUCCEEDED, matched by name) for its listed
+-- seconds; death clears them.
 
 local ns = PadKeys
 local c = ns.config.readout
@@ -37,8 +42,7 @@ row:SetSize(1, size)
 row:SetPoint(point, readout, "CENTER", t.x or 62, t.y or 96)
 row:EnableMouse(false)
 
-local icons = {}
-for i = 1, slots do
+local function make_icon()
   local f = CreateFrame("Frame", nil, row)
   f:SetSize(size, size)
   ns.box(f, 0, c.rounded)
@@ -62,7 +66,18 @@ for i = 1, slots do
     ns.style(countdown, t.countdown_size or 11)
   end
   f:Hide()
-  icons[i] = f
+  return f
+end
+
+local icons = {}
+for i = 1, slots do
+  icons[i] = make_icon()
+end
+
+-- Own buffs: name -> { seconds, icon frame }; shown while running.
+local casts = {}
+for name, seconds in pairs(t.casts or {}) do
+  casts[name] = { seconds = seconds, frame = make_icon() }
 end
 
 local function update()
@@ -88,6 +103,11 @@ local function update()
       shown[#shown + 1] = f
     else
       f.cooldown:Clear()
+    end
+  end
+  for _, cast in pairs(casts) do
+    if cast.frame:IsShown() then
+      shown[#shown + 1] = cast.frame
     end
   end
   -- In slot order (earth, fire, water, air), growing right from a LEFT
@@ -148,13 +168,58 @@ row:SetScript("OnUpdate", function(_, elapsed)
   end
 end)
 
+local function spell_name(id)
+  local ok, name = pcall(C_Spell.GetSpellName, id)
+  return ok and not is_secret(name) and name or nil
+end
+
+local function start_cast(id)
+  local cast = casts[spell_name(id) or ""]
+  if not cast then
+    return
+  end
+  local f = cast.frame
+  pcall(f.icon.SetTexture, f.icon, C_Spell.GetSpellTexture(id))
+  f.cooldown:SetCooldown(GetTime(), cast.seconds)
+  f:Show()
+  update()
+end
+
+local function clear_casts()
+  for _, cast in pairs(casts) do
+    cast.frame.cooldown:Clear()
+    cast.frame:Hide()
+  end
+  update()
+end
+
 local events = CreateFrame("Frame")
 for _, event in ipairs({ "PLAYER_TOTEM_UPDATE", "PLAYER_ENTERING_WORLD" }) do
   pcall(events.RegisterEvent, events, event)
 end
-events:SetScript("OnEvent", update)
+if next(casts) then
+  pcall(events.RegisterUnitEvent, events, "UNIT_SPELLCAST_SUCCEEDED", "player")
+  events:RegisterEvent("PLAYER_DEAD")
+end
+events:SetScript("OnEvent", function(_, event, _, _, id)
+  if event == "UNIT_SPELLCAST_SUCCEEDED" then
+    if not is_secret(id) then
+      start_cast(id)
+    end
+  elseif event == "PLAYER_DEAD" then
+    clear_casts()
+  else
+    update()
+  end
+end)
 
 -- A totem that runs out may not send an event; its cooldown ending does.
 for _, f in ipairs(icons) do
   f.cooldown:HookScript("OnCooldownDone", update)
+end
+for _, cast in pairs(casts) do
+  cast.frame.cooldown:HookScript("OnCooldownDone", function()
+    cast.frame:Hide()
+    update()
+  end)
 end
