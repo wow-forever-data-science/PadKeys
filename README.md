@@ -620,6 +620,10 @@ What changes fast, beside the mouse pointer, only while it matters:
   for melee, orange for Auto Shot (the client's own swing timer,
   `PLAYER_SWING`). Apart from the cast, so you see whether a cast fits
   between two swings. `swing.size = nil` puts it back into the cast ring.
+  With a hostile target its track shows your **range**: white while the
+  target is in melee reach, orange while your ranged attack reaches it,
+  nothing in between (a hunter's dead zone) or out of range
+  (`swing.range`, a melee spell per class and the ranged shots).
 
 Everything else sits outside the ring with some room (about 40 px
 from the pointer, or the centre `cursor_offset` in `PadKeys/Config.lua`
@@ -1588,6 +1592,12 @@ is loaded.
 82. **Dead**: die: no health or mana arc at the mouse. Release: as a
     ghost no Ghost debuff icon and no arcs. Resurrect: the arcs are back
     below 60%.
+83. **Range on the swing hairline**: as a hunter, target a mob 30 yd
+    away: the hairline's track is orange. Walk in: it goes at about 8 yd
+    (dead zone) and turns white in melee reach. Walk out past 35 yd: it
+    goes. Same in combat. On a warrior with a bow: white in melee, orange
+    at range. If it never shows, send
+    `/run print(C_Spell.IsSpellInRange("Auto Shot","target"), C_Spell.IsSpellInRange("Raptor Strike","target"))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
