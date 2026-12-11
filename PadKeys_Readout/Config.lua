@@ -171,7 +171,7 @@ ns.config.readout = {
 
   -- Your health and mana out of combat (Vitals.lua): two arcs around the
   -- cast and swing ring, drawn like it, towards the G wheel's food and
-  -- drink: health red north-east (food), mana blue east (drink). Each
+  -- drink: health red south-east (food), mana blue south-west (drink). Each
   -- fills counter-clockwise, the rest a faint track, with its percent just
   -- outside; each shows at `low` or less, combat hides both. No mana:
   -- no mana arc. Angles in degrees counter-clockwise from east; an arc
@@ -181,8 +181,8 @@ ns.config.readout = {
     -- Pixels across the arcs' circle; the line is its outer fifth
     -- (Media/Vital.tga).
     size = 85,
-    health = { from = 25, to = 65 },
-    mana = { from = -20, to = 20 },
+    health = { from = -65, to = -25 },
+    mana = { from = 205, to = 245 },
     health_color = { 0.9, 0.2, 0.2 },
     mana_color = { 0.25, 0.5, 1 },
     alpha = 0.85,        -- the filled part, as the swing ring

@@ -673,7 +673,7 @@ of the size it had; holding G covers it while the wheel is open:
   shows until combat ends;
 - your **health and mana**, out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
-  north-east) and drink (mana, blue, east), each with its percent just
+  south-east) and drink (mana, blue, south-west), each with its percent just
   outside; each at 60% or less (`vitals.low`), never while dead or a
   ghost;
 - your **totems**, above right over the tracked buffs (timers running on
@@ -828,10 +828,11 @@ in combat and another out of it:
   north (as out of combat, to hearth out of a fight going badly), Free
   Action Potion north-west, bandage west, mana potion
   south-west, healthstone south, healing potion south-east.
-- **Out of combat**: drink east, food north-east, Hearthstone north,
-  Astral Recall north-west (shamans; a spell segment,
-  `{ spell = { ... } }`), bandage west (as in combat), and south-west,
-  while you carry quest items with a Use:, **quest items**: it opens the
+- **Out of combat**: drink south-west (as the mana potion), food
+  south-east (as the healing potion), Hearthstone north, Astral Recall
+  north-west (shamans; a spell segment, `{ spell = { ... } }`), bandage
+  west (as in combat), and east, while you carry quest items with a
+  Use:, **quest items**: it opens the
   bags holding them (all of them with Combined Bags on). In any open bag
   those items pulse with a gold border, however you opened it.
 
@@ -1264,6 +1265,8 @@ is loaded.
     north-west, beside the Hearthstone, greyed with its cooldown after
     you use it. Flick a short way: an inner
     icon highlights; flick further: an outer one, with a white square.
+    The drink sits south-west, where the mana potion sits in combat, and
+    the food south-east, where the healing potion sits.
     Release on the drink: you drink. Pull a mob and hold G: Action Bar 6
     inside, healing potion, healthstone and the rest outside, the
     Hearthstone north as out of combat. If you
@@ -1349,7 +1352,7 @@ is loaded.
     damage role: `Damage`. If nothing happens, send
     `/run local l=C_EditMode.GetLayouts() print(l.activeLayout, #l.layouts, l.layouts[1] and l.layouts[1].layoutName)`.
 37. **Quest items**: carry a quest item you can use (right-click to use).
-    Out of combat away from a city, hold G and flick far south-west: the
+    Out of combat away from a city, hold G and flick far east: the
     bag with it opens and the item pulses gold. Open your bags with B: it
     pulses too. Without such an item the segment is empty.
 
@@ -1575,8 +1578,8 @@ is loaded.
     attack a mob: the hawk's crits no longer show at the nameplate, your
     Auto Shot and spell crits do. Misses, dodges and parries show there
     as a word; nothing shows above the rings at the mouse.
-80. **Health and mana arcs**: after a fight, a red arc north-east of the
-    pointer (towards the food) and a blue one east (towards the drink),
+80. **Health and mana arcs**: after a fight, a red arc south-east of the
+    pointer (towards the food) and a blue one south-west (towards the drink),
     each with its percent outside, at 60% or less. Eat and drink: they
     fill counter-clockwise, the percent counts up, and each goes above
     60%. In combat none shows. On a warrior or rogue no blue arc.

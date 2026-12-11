@@ -1,7 +1,7 @@
 -- Your health and mana out of combat as two arcs around the cast and
 -- swing ring (Config.lua, readout.vitals), drawn as that ring is, towards
--- the G wheel's food and drink out of combat: health red north-east (the
--- food), mana blue east (the drink). Each fills counter-clockwise, the
+-- the G wheel's food and drink out of combat: health red south-east (the
+-- food), mana blue south-west (the drink). Each fills counter-clockwise, the
 -- empty part a faint track, with its percent just outside. Each shows
 -- at vitals.low (60%) or less; combat hides both, and so does being dead
 -- or a ghost. No mana (a warrior, a rogue):
