@@ -60,7 +60,7 @@ ns.config.combat.buffs = {
   -- Hide the list while resting (in an inn or a city).
   hide_resting = true,
   -- Buffs to leave out: fortitude, mark, intellect, spirit, blessing,
-  -- mage_armor, demon_armor, inner_fire, omen, trueshot, poisons,
+  -- mage_armor, demon_armor, inner_fire, omen, thorns, trueshot, poisons,
   -- lightning_shield, imbue.
   -- e.g. ignore = { spirit = true },
   ignore = {},
