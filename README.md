@@ -484,7 +484,7 @@ What it lists depends on your class and who is in your party or raid:
   left. Members who are offline, dead or out of sight are skipped. For
   blessings it counts only yours.
 - **Your own buffs**: mage armor, warlock armor, Inner Fire, Omen of
-  Clarity, Trueshot Aura, Aspect of the Hawk, and poisons on a rogue's weapons, once you know
+  Clarity, Thorns, Trueshot Aura, Aspect of the Hawk, and poisons on a rogue's weapons, once you know
   the spell.
 
 In combat, the reminder turns on Blizzard's buff consolidation
@@ -1606,6 +1606,10 @@ is loaded.
     seconds on it. Die with it up: it goes. If it never shows, send
     `/run print(C_Spell.GetSpellName(SPELLID))` with the spell ID from its
     tooltip (or the name your client shows).
+85. **Thorns on the buff bar**: as a druid who knows Thorns, out of
+    combat and not resting, without Thorns: a red Thorns icon on the buff
+    bar. Click it: your highest rank goes on you and the icon goes. Under
+    5 minutes left: yellow with the time.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
