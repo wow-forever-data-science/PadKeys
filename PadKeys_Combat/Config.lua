@@ -72,7 +72,10 @@ ns.config.combat.buffs = {
   -- your stat-value profile and level, with a score above 0. Flagged as
   -- a healer (PadKeys/Config.lua role, or your group role): your class's
   -- healing profile; otherwise the profile of your talent tree with the
-  -- most points. Needs Consumabuddy (its LibForeverData-1.0); false, or
+  -- most points. Food is the exception: without a food that is for you,
+  -- the best other Well Fed food you carry shows (Stamina food is worth 0
+  -- to a cat or a caster, but Well Fed still gives more experience).
+  -- Needs Consumabuddy (its LibForeverData-1.0); false, or
   -- without it, uses consumables_skip below for everything.
   stat_values = true,
   -- Items Consumabuddy doesn't list: left out when their effect (the
