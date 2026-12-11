@@ -450,7 +450,10 @@ combat (`fade_in`).
   with the most points. Needs Consumabuddy loaded (`stat_values`); items
   it doesn't list, or without it, go by the words in `consumables_skip`
   (healer: no Strength, Agility or Attack Power; otherwise no
-  healing-only ones).
+  healing-only ones). Food is the exception: with no food for you in
+  your bags, the best other Well Fed food you carry shows (Stamina food
+  scores 0 for a cat or a caster, but Well Fed still gives more
+  experience); never one that lowers a stat.
 - **Supplies**: ammo (always with `supplies.always`, yellow under 200), reagents for spells you know (soul shards,
   poisons and Flash Powder, Sacred Candles, Arcane Powder and Runes of
   Teleportation, Wild Thornroot, Symbols of Kings, an Ankh), and for hunters and
@@ -1613,6 +1616,11 @@ is loaded.
     combat and not resting, without Thorns: a red Thorns icon on the buff
     bar. Click it: your highest rank goes on you and the icon goes. Under
     5 minutes left: yellow with the time.
+86. **Any Well Fed food**: as a druid with only Stamina food (Herb
+    Baked Egg, Kaldorei Spider Kabob) in your bags, out of combat, away
+    from a city, without Well Fed: one of them shows red on the buff
+    bar. Click it: you eat. Carry a food Consumabuddy lists for you
+    too: only that one shows.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

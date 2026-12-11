@@ -687,8 +687,23 @@ local function for_you(id, spell, ids, skip)
   return not for_other_role(spell, skip)
 end
 
+-- How good a food is for you, to pick one when none is for you: its
+-- score for your profile, 0 without one. nil when it lowers your stats
+-- (Raptor Punch) or is for another role (consumables_skip).
+local function food_score(id, spell, profile, skip)
+  local item = by_id and by_id[id]
+  if item and profile then
+    local value = score(item, profile)
+    return value >= 0 and value or nil
+  end
+  return not for_other_role(spell, skip) and 0 or nil
+end
+
 -- Each consumable in your bags (once per item) whose buff you don't have,
--- and that is for you.
+-- and that is for you. Food is the exception: Well Fed of any kind
+-- beats none (and gives more experience), so without a food that is for
+-- you, the best other one you carry shows (Stamina food counts 0 for a
+-- cat or a caster, but still feeds you).
 local function consumable_rows(rows)
   if not cfg.consumables or not buffs_of("player") then
     return
@@ -699,6 +714,7 @@ local function consumable_rows(rows)
   local profile = data and stat_profile(data)
   local ids = profile and listed_ids(data, profile)
   local seen, counts, found = {}, {}, {}
+  local fed_listed, fed_best, fed_best_score = false, nil, nil
   for bag = 0, NUM_BAG_SLOTS or 4 do
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
       local id = C_Container.GetContainerItemID(bag, slot)
@@ -719,7 +735,15 @@ local function consumable_rows(rows)
               weapon_slot = bare_weapon_slot()
               wanted = weapon_slot ~= nil
             end
-            wanted = wanted and for_you(id, spell, ids, skip)
+            local mine = wanted and for_you(id, spell, ids, skip)
+            if kind == "food" and wanted then
+              fed_listed = fed_listed or mine
+              local value = not mine and food_score(id, spell, profile, skip)
+              if value and (not fed_best_score or value > fed_best_score) then
+                fed_best, fed_best_score = id, value
+              end
+            end
+            wanted = mine
           end
           if wanted then
             found[#found + 1] = { id = id, icon = icon, slot = weapon_slot }
@@ -727,6 +751,10 @@ local function consumable_rows(rows)
         end
       end
     end
+  end
+  if fed_best and not fed_listed then
+    local icon = item_icon_class(fed_best)
+    found[#found + 1] = { id = fed_best, icon = icon }
   end
   for _, item in ipairs(found) do
     local name = item_name(item.id)
