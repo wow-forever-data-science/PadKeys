@@ -15,5 +15,5 @@ ns.config.portrait = {
   buffs = true,
   -- A seal's time left: a round swipe and a countdown on the portrait.
   seal_timer = true,
-  seal_countdown_size = 14,
+  seal_countdown_size = 28,
 }
