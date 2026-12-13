@@ -37,9 +37,9 @@ ns.config.tank = {
 --      ally in front of you, so each press moves on
 --   3. outside ally mode, no target and a living enemy soft targeted: make
 --      it your target and start your attack as in 1, in and out of combat
---      (the client's Interact does not attack a soft target). Out of
---      combat an NPC, corpse, herb or chest you would interact with comes
---      first; in combat the enemy does. soft_enemy = false turns this off
+--      (the client's Interact does not attack a soft target; it also wins
+--      over a herb or chest next to the enemy; soft_enemy = false turns
+--      this off)
 --   4. in ally mode (`), a living ally soft targeted: make them your target
 --   5. otherwise: Interact
 -- In ally mode in a raid, F picks a raid member instead (raid below).

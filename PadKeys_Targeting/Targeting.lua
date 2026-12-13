@@ -15,11 +15,7 @@
 -- and an enemy soft targeted, F targets it and attacks, in and out of
 -- combat: the client's Interact does not attack a soft target. The client
 -- has no soft target while you have one (SoftTargetWithLocked 0), so
--- [@softenemy] also means "no target". Out of combat an NPC, corpse, herb
--- or chest the client would interact with comes first: macro conditions
--- can't see it, so addon code reads it on PLAYER_SOFT_INTERACT_CHANGED and
--- sets an attribute on the header. Addon code can't set it in combat, so
--- in combat the enemy always comes first.
+-- [@softenemy] also means "no target".
 -- Ally mode (one key toggles it) makes F target the ally you
 -- face instead, as F picks an enemy by attacking it. It takes F over
 -- attacking, so F never shoots in ally mode. With an ally already
@@ -203,9 +199,7 @@ interact_header:SetAttribute("apply", [[
     self:SetBindingClick(true, key, "PadKeysTargetNextFriend")
     self:SetBindingClick(false, self:GetAttribute("inspect"), "PadKeysInspect")
   elseif state ~= "next" and not self:GetAttribute("ally")
-      and (self:GetAttribute("state-softenemy") == "combat"
-           or self:GetAttribute("state-softenemy") == "on"
-              and not self:GetAttribute("softinteract")) then
+      and self:GetAttribute("state-softenemy") == "on" then
     self:SetBindingClick(true, key, "PadKeysAttackSoftEnemy")
   end
 ]])
@@ -233,31 +227,7 @@ if ns.config.interact.soft_enemy then
     self:RunAttribute("apply")
   ]])
   RegisterStateDriver(interact_header, "softenemy",
-    "[@softenemy,harm,nodead,combat] combat; [@softenemy,harm,nodead] on; off")
-
-  -- Something to interact with other than the enemy itself.
-  local function soft_interact()
-    local ok, found = pcall(function()
-      return UnitExists("softinteract")
-        and not UnitIsUnit("softinteract", "softenemy")
-    end)
-    return ok and found and true or false
-  end
-
-  local watch = CreateFrame("Frame")
-  watch:RegisterEvent("PLAYER_SOFT_INTERACT_CHANGED")
-  watch:RegisterEvent("PLAYER_SOFT_ENEMY_CHANGED")
-  watch:RegisterEvent("PLAYER_REGEN_ENABLED")
-  watch:SetScript("OnEvent", function()
-    if InCombatLockdown() then
-      return
-    end
-    local found = soft_interact()
-    if found ~= (interact_header:GetAttribute("softinteract") or false) then
-      interact_header:SetAttribute("softinteract", found)
-      interact_header:Execute([[ self:RunAttribute("apply") ]])
-    end
-  end)
+                      "[@softenemy,harm,nodead] on; off")
 end
 
 -- Ally mode toggle. Runs in the restricted environment, with owner = the
