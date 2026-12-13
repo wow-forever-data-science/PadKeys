@@ -1,10 +1,12 @@
 -- Your player portrait shows what you are in, so a hidden buff frame still
 -- tells you: the active stance or form (warrior stances, druid forms,
--- rogue stealth), else the active paladin seal, else the active hunter
--- aspect or paladin aura, else your class icon (Config.lua).
+-- rogue stealth), else the active hunter aspect or paladin aura, else your
+-- class icon (Config.lua). A paladin seal shows over all of these.
 --
 -- Stances and forms come from the stance bar's own flags
--- (GetShapeshiftFormInfo), plain in combat too. Aspects and auras are
+-- (GetShapeshiftFormInfo), plain in combat too; the icon is the form's
+-- spell, as the stance bar shows the same "active" glow for every form.
+-- Paladin auras are forms on this client. Aspects and auras are
 -- buffs: auras are secret in combat, so they are read out of combat only.
 -- In combat your own cast of an aspect or aura switches the icon instead
 -- (UNIT_SPELLCAST_SUCCEEDED); one cancelled in combat shows as combat ends.
@@ -119,11 +121,18 @@ local function show_fallback()
   end
 end
 
+local function spell_texture(id)
+  if C_Spell and C_Spell.GetSpellTexture then
+    return C_Spell.GetSpellTexture(id)
+  end
+  return GetSpellTexture and GetSpellTexture(id)
+end
+
 local function stance_icon()
   for i = 1, GetNumShapeshiftForms() do
-    local texture, active = GetShapeshiftFormInfo(i)
+    local texture, active, _, spell_id = GetShapeshiftFormInfo(i)
     if active then
-      return texture
+      return spell_id and spell_texture(spell_id) or texture
     end
   end
 end
@@ -160,13 +169,6 @@ local function read_buffs()
   end)
   buff_icon, seal_icon = found, seal
   seal_start, seal_duration = start, duration
-end
-
-local function spell_texture(id)
-  if C_Spell and C_Spell.GetSpellTexture then
-    return C_Spell.GetSpellTexture(id)
-  end
-  return GetSpellTexture and GetSpellTexture(id)
 end
 
 local update
@@ -207,7 +209,7 @@ end
 
 function update()
   local ok, texture = pcall(stance_icon)
-  texture = ok and texture or seal_icon or buff_icon
+  texture = seal_icon or ok and texture or buff_icon
   if texture then
     show_icon(texture)
   else
