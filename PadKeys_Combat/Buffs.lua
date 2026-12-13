@@ -1509,3 +1509,48 @@ events:SetScript("OnEvent", function(_, event, unit)
     refresh_soon()
   end
 end)
+
+-- /pkstones: each stone or oil in your bags, and why the bar shows it or
+-- not.
+SLASH_PADKEYSSTONES1 = "/pkstones"
+SlashCmdList.PADKEYSSTONES = function()
+  for _, slot in ipairs(SLOTS) do
+    local item = GetInventoryItemID("player", slot.inv)
+    local class_id, subclass_id
+    if item then
+      class_id, subclass_id = select(2, item_icon_class(item))
+    end
+    ns.say(format("%s: item %s, class %s, subclass %s, enchant %s", slot.name,
+                  tostring(item), tostring(class_id), tostring(subclass_id),
+                  tostring(enchant_left(slot))))
+  end
+  local data = cfg.stat_values ~= false and consumable_data()
+  local profile = data and stat_profile(data)
+  local ids = profile and listed_ids(data, profile)
+  ns.say(format("level %d, profile %s, healer %s", UnitLevel("player"),
+                profile and profile.label or "none", tostring(ns.is_healer())))
+  local seen = {}
+  for bag = 0, NUM_BAG_SLOTS or 4 do
+    for bag_slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
+      local id = C_Container.GetContainerItemID(bag, bag_slot)
+      if id and not seen[id] then
+        seen[id] = true
+        local _, class_id, subclass_id = item_icon_class(id)
+        local kind, spell
+        if class_id == 0 then
+          kind, _, spell = consumable_kind(id, subclass_id)
+        end
+        local item = by_id and by_id[id]
+        if kind == "weapon" or (item and item.weapons) then
+          local slot = bare_weapon_slot(item and item.weapons)
+          ns.say(format("%s (%d): kind %s, bare weapon it fits %s, listed %s, for you %s",
+                        item_name(id) or "?", id, tostring(kind),
+                        slot and slot.name or "none",
+                        tostring(ids and ids[id]),
+                        tostring(for_you(id, spell, ids,
+                          (cfg.consumables_skip or {})[ns.is_healer() and "healer" or "other"]))))
+        end
+      end
+    end
+  end
+end
