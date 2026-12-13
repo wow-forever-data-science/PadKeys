@@ -51,7 +51,7 @@ error points at one part:
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
 | **PadKeys_Combo** | Combo points as a row of black and white pips above the bar, in place of Blizzard's (rogues, druids in Cat Form) | PadKeys |
-| **PadKeys_Portrait** | Your stance, form, aspect or aura in place of your portrait (else your class icon) | PadKeys |
+| **PadKeys_Portrait** | Your stance, form, seal, aspect or aura in place of your portrait (else your class icon) | PadKeys |
 | **PadKeys_Tracking** | What you are tracking (Find Herbs, Track Beasts, ...) as a round badge on the minimap | PadKeys |
 | **PadKeys_Debug** | Saves Lua errors and blocked actions to a file, to send or read outside the game (`/pkdebug`) | — |
 
@@ -335,7 +335,7 @@ PadKeys_Fade keeps Blizzard's frames and makes them invisible instead:
     raid warning, or a boss's emote, yell or speech. Raid warnings and boss
     emotes also show mid-screen as always;
   - your **buffs** only on mouseover (PadKeys_Portrait shows your stance,
-    form, aspect or aura).
+    form, seal, aspect or aura).
 - **Group frames by role**: make two Edit Mode layouts, `Healer` (party
   and raid frames bottom centre) and `Damage` (at the left), and pick one
   once. From then on the layout follows your role out of combat: the role
@@ -396,11 +396,12 @@ the frames still work, and Edit Mode still moves them.
   point. It shows in combat and while you have points. If the client keeps
   the count secret, the number shows instead of the pips.
 - **PadKeys_Portrait**: your portrait shows the stance or form you are in
-  (warrior stances, druid forms, stealth), else your hunter aspect or
-  paladin aura, else your class icon (`fallback = "face"` keeps
-  Blizzard's portrait). Aspects and auras are buffs, read out of combat
-  only; in combat your own cast of one switches the icon, and one
-  cancelled in combat shows as combat ends.
+  (warrior stances, druid forms, stealth), else your paladin seal, else
+  your hunter aspect or paladin aura, else your class icon
+  (`fallback = "face"` keeps Blizzard's portrait). Aspects, auras and
+  seals are buffs, read out of combat only; in combat your own cast of
+  one switches the icon, and one cancelled in combat shows as combat
+  ends. A seal cast in combat goes on Judgement or after 30 s.
 - **PadKeys_Tracking**: a round badge on the minimap's rim, at 2 o'clock
   next to the day and night dial, shows what you are tracking, in the ring
   Blizzard puts behind your level; hover it for the name. In combat only your own tracking casts change it.
@@ -1228,7 +1229,9 @@ is loaded.
 **Stage 9: + PadKeys_Portrait, PadKeys_Tracking**
 
 21. **Portrait**: your class icon shows in place of your face. Change
-    stance, form, aspect or aura, in combat too; the icon follows.
+    stance, form, aspect or aura, in combat too; the icon follows. As a
+    paladin, cast a seal: it shows over the aura; cast Judgement in
+    combat: the aura shows again.
 22. **Tracking**: turn on Find Herbs or Track Beasts; a badge shows on the
     minimap's rim, and hovering it shows the name.
 
