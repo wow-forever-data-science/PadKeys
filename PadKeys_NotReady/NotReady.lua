@@ -2,7 +2,9 @@
 -- icon just above the mouse pointer (or mid-screen, anchor in
 -- Config.lua), with the time left, and fades it out
 -- (Config.lua: one second). Another such press, of the same key or
--- another, replaces it at once and starts the fade again.
+-- another, replaces it at once and starts the fade again. A spell pressed
+-- while out of range flashes the same way, its icon grey and without a
+-- countdown (out_of_range in Config.lua).
 --
 -- Which press it was comes from post-hooks on the functions every press
 -- goes through: UseAction (action bars, PadKeys_Bar and the radials all
@@ -25,6 +27,9 @@
 -- isOnGCD) are tested, as on PadKeys_Bar. Item cooldowns have no duration
 -- object: SetCooldown is tried with pcall and the countdown is left out if
 -- it refuses the numbers.
+--
+-- Out of range comes from Blizzard's ACTION_RANGE_CHECK_UPDATE (plain
+-- flags), kept per slot as on PadKeys_Bar; the press reads the kept state.
 --
 -- Bandages have no cooldown, only the Recently Bandaged debuff (60
 -- seconds). Pressing one under it (action slot or bag) flashes the
@@ -127,9 +132,14 @@ anim:SetScript("OnFinished", function()
   cooldown:Clear()
 end)
 
-local function flash(texture)
+local function flash(texture, grey)
   anim:Stop()
   icon:SetTexture(texture)
+  if grey then
+    icon:SetDesaturated(true)
+  else
+    ns.icon(icon)
+  end
   frame:SetAlpha(1)
   anim:Play()
 end
@@ -222,6 +232,15 @@ local function show_action(action)
   end
 end
 
+-- Action slots out of range, from Blizzard's range events.
+local out_of_range = {}
+
+-- An action slot out of range: its icon in grey, no countdown.
+local function show_far(action)
+  flash(ab.GetActionTexture(action), true)
+  cooldown:Clear()
+end
+
 -- An item: start and duration may be secret. Without them the icon still
 -- flashes (the game said it is not ready), just without a countdown.
 local function show_item(texture, start, duration)
@@ -284,6 +303,8 @@ hooksecurefunc("UseAction", function(action)
   end
   if cooling[action] then
     show_action(action)
+  elseif c.out_of_range and out_of_range[action] then
+    show_far(action)
   end
 end)
 if C_Container and C_Container.UseContainerItem then
@@ -307,10 +328,18 @@ events:RegisterEvent("SPELL_UPDATE_COOLDOWN")
 events:RegisterEvent("ACTIONBAR_UPDATE_COOLDOWN")
 events:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
+pcall(events.RegisterEvent, events, "ACTION_RANGE_CHECK_UPDATE")
 events:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_START", "player")
 events:RegisterUnitEvent("UNIT_AURA", "player")
-events:SetScript("OnEvent", function(_, event, error_type, _, spell)
-  if event == "UNIT_SPELLCAST_CHANNEL_START" then
+events:SetScript("OnEvent", function(_, event, error_type, ...)
+  local spell = select(2, ...)
+  if event == "ACTION_RANGE_CHECK_UPDATE" then
+    -- error_type is the slot here, then in range and whether it checks.
+    local in_range, checks = select(2, ...)
+    if not is_secret(error_type) then
+      out_of_range[error_type] = checks and not in_range or nil
+    end
+  elseif event == "UNIT_SPELLCAST_CHANNEL_START" then
     -- error_type is the unit here, spell the channel's spell ID.
     if not is_secret(spell) and C_Spell.GetSpellName(spell) == FIRST_AID then
       bandaged_at, bandaged_for = GetTime(), BANDAGED_FOR
