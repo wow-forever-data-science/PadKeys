@@ -26,7 +26,7 @@ ns.config.not_ready = {
   fade_out = 1,
   -- The countdown on the icon, and its size.
   countdown = true,
-  countdown_size = 14,
+  countdown_size = 28,
   -- A dark clock-hand shadow over the icon for the time left.
   swipe = true,
   -- Slightly rounded corners, as on the PadKeys bar; false for square.
