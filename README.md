@@ -462,7 +462,8 @@ combat (`fade_in`).
   healing-only ones). Food is the exception: with no food for you in
   your bags, the best other Well Fed food you carry shows (Stamina food
   scores 0 for a cat or a caster, but Well Fed still gives more
-  experience); never one that lowers a stat.
+  experience); never one that lowers a stat. Items named in
+  `consumables_ignore` never show (Shiny Silver Coin).
 - **Supplies**: ammo (always with `supplies.always`, yellow under 200), reagents for spells you know (soul shards,
   poisons and Flash Powder, Sacred Candles, Arcane Powder and Runes of
   Teleportation, Wild Thornroot, Symbols of Kings, an Ankh), and for hunters and

@@ -771,6 +771,10 @@ local function consumable_rows(rows)
   local data = cfg.stat_values ~= false and consumable_data()
   local profile = data and stat_profile(data)
   local ids = profile and listed_ids(data, profile)
+  local ignored = {}
+  for _, name in ipairs(cfg.consumables_ignore or {}) do
+    ignored[name] = true
+  end
   local seen, counts, found = {}, {}, {}
   local fed_listed, fed_best, fed_best_score = false, nil, nil
   for bag = 0, NUM_BAG_SLOTS or 4 do
@@ -783,7 +787,7 @@ local function consumable_rows(rows)
           seen[id] = true
           local icon, class_id, subclass_id = item_icon_class(id)
           local wanted, weapon_slot
-          if class_id == 0 then
+          if class_id == 0 and not ignored[item_name(id) or ""] then
             local kind, buff, spell = consumable_kind(id, subclass_id)
             if kind == "buff" then
               wanted = not has_buff(buff, spell)

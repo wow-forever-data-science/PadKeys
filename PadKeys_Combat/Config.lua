@@ -87,6 +87,10 @@ ns.config.combat.buffs = {
     healer = { "Strength", "Agility", "Attack Power", "weapon damage" },
     other = { "increases healing done" },  -- not "damage and healing"
   },
+  -- Consumables never shown, by item name (your client's language).
+  consumables_ignore = {
+    "Shiny Silver Coin",
+  },
   -- In combat, fade out the long buffs in Blizzard's buff frame (over 90
   -- seconds left as combat starts, or no duration) and weapon enchants,
   -- so it shows the short ones (LongBuffs.lua).
