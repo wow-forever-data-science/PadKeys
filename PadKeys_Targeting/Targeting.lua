@@ -195,11 +195,14 @@ interact_header:SetAttribute("_onstate-raid", [[
 ]])
 RegisterStateDriver(interact_header, "raid", "[group:raid] on; off")
 
+-- Every condition names @target: without it the client also checks your
+-- soft target, so F shot a wand at an enemy you face over the corpse you
+-- meant to loot. F attacks only what you targeted (Tab).
 local function interact_states()
   local _, wand = wand_shot()
-  local wand_state = wand and ("[equipped:%s,harm,nodead] attack; "):format(wand) or ""
-  return "[combat,harm,nodead] attack; " .. wand_state
-    .. "[help,nodead] next; [@softfriend,help,nodead] friend; interact"
+  local wand_state = wand and ("[@target,equipped:%s,harm,nodead] attack; "):format(wand) or ""
+  return "[@target,combat,harm,nodead] attack; " .. wand_state
+    .. "[@target,help,nodead] next; [@softfriend,help,nodead] friend; interact"
 end
 
 RegisterStateDriver(interact_header, "interact", interact_states())
