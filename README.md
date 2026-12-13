@@ -95,7 +95,7 @@ keyboard with each layer's keys. It's also published at
 | Radials | point with the mouse (further out for G's consumables) · release G: run · Ctrl+G only: mouse wheel pages |
 | NPC dialog | W / S move to an option or reward · F choose, accept, continue, complete · Esc close |
 | Auras | Cmd+wheel: target's auras · Ctrl+wheel: your debuffs · down: next, up: previous |
-| Faded frames | hold `\`: show them all |
+| Faded frames | hold `\`: show them all, XP written on its bar |
 
 ## Install
 
@@ -344,7 +344,9 @@ PadKeys_Fade keeps Blizzard's frames and makes them invisible instead:
   switches. Any other layout, or one you pick by hand, is left alone
   until your role changes. `roles` in `Config.lua`; `role` in
   `PadKeys/Config.lua` decides your role yourself.
-- **Hold `\`** and everything fades in; let go and it fades out again.
+- **Hold `\`** and everything fades in, with your experience written on
+  the XP bar (current / max, percent, rested; `xp_text`); let go and it
+  fades out again.
 - **Edit Mode** shows everything, labels included.
 
 Set up:
@@ -1256,7 +1258,8 @@ is loaded.
     no target, the player frame, bags, micro menu, buffs and quest
     tracker are faded. Target a mob: the player frame shows. Pull it:
     the player frame stays. Kill a quest mob: the quest tracker shows for
-    5 seconds. Hold `\`: everything shows; let go: it fades. After the fight,
+    5 seconds. Hold `\`: everything shows, the XP bar with its numbers;
+    let go: it fades. After the fight,
     the player frame stays while health and mana fill up, and fades
     about 5 seconds after they are full. Eat or drink in the wild: the
     player frame shows until you are full. Kill a mob for
