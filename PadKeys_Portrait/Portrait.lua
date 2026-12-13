@@ -1,13 +1,15 @@
 -- Your player portrait shows what you are in, so a hidden buff frame still
 -- tells you: the active stance or form (warrior stances, druid forms,
--- rogue stealth), else the active hunter aspect or paladin aura, else your
--- class icon (Config.lua).
+-- rogue stealth), else the active paladin seal, else the active hunter
+-- aspect or paladin aura, else your class icon (Config.lua).
 --
 -- Stances and forms come from the stance bar's own flags
 -- (GetShapeshiftFormInfo), plain in combat too. Aspects and auras are
 -- buffs: auras are secret in combat, so they are read out of combat only.
 -- In combat your own cast of an aspect or aura switches the icon instead
 -- (UNIT_SPELLCAST_SUCCEEDED); one cancelled in combat shows as combat ends.
+-- A seal cast in combat shows until Judgement uses it up or its 30 s run
+-- out.
 --
 -- The icon is a texture of ours on top of Blizzard's portrait, in the same
 -- frame and layer; Blizzard's portrait is only made see-through, so its
@@ -34,6 +36,13 @@ local BUFF_STANCES = {
   },                                                  -- Shadow, Frost, Fire Resistance, Sanctity
 }
 
+-- Paladin seals, shown over the aura while one is up.
+local SEALS = {
+  20154, 21082, 20165, 20166, 20164, 20375,           -- Righteousness, the Crusader, Light,
+}                                                     -- Wisdom, Justice, Command
+local JUDGEMENT = 20271
+local SEAL_SECONDS = 30
+
 local function spell_name(id)
   if C_Spell and C_Spell.GetSpellName then
     return C_Spell.GetSpellName(id)
@@ -48,6 +57,17 @@ for _, id in ipairs(BUFF_STANCES[class] or {}) do
     buff_names[name] = true
   end
 end
+
+local seal_names = {}
+if class == "PALADIN" then
+  for _, id in ipairs(SEALS) do
+    local name = spell_name(id)
+    if name then
+      seal_names[name] = true
+    end
+  end
+end
+local judgement_name = class == "PALADIN" and spell_name(JUDGEMENT)
 
 -- The icon, round like the portrait it covers.
 local parent = portrait:GetParent()
@@ -92,13 +112,13 @@ local function stance_icon()
   end
 end
 
--- The last aspect or aura seen out of combat; kept through combat.
-local buff_icon
+-- The last aspect, aura and seal seen out of combat; kept through combat.
+local buff_icon, seal_icon
 local function read_buffs()
   if not (c.buffs and next(buff_names)) or InCombatLockdown() then
     return
   end
-  local found
+  local found, seal
   pcall(function()
     for i = 1, 40 do
       local aura = C_UnitAuras.GetAuraDataByIndex("player", i, "HELPFUL")
@@ -106,12 +126,13 @@ local function read_buffs()
         break
       end
       if buff_names[aura.name] then
-        found = aura.icon
-        return
+        found = found or aura.icon
+      elseif seal_names[aura.name] then
+        seal = seal or aura.icon
       end
     end
   end)
-  buff_icon = found
+  buff_icon, seal_icon = found, seal
 end
 
 local function is_secret(v)
@@ -125,20 +146,44 @@ local function spell_texture(id)
   return GetSpellTexture and GetSpellTexture(id)
 end
 
--- A cast of an aspect or aura (any rank) makes it the one shown.
+local update
+
+-- A seal ends 30 s after its cast; a later cast restarts the count.
+local seal_cast = 0
+local function expire_seal()
+  seal_cast = seal_cast + 1
+  local cast = seal_cast
+  C_Timer.After(SEAL_SECONDS, function()
+    if cast == seal_cast and InCombatLockdown() then
+      seal_icon = nil
+      update()
+    end
+  end)
+end
+
+-- A cast of an aspect, aura or seal (any rank) makes it the one shown;
+-- Judgement uses the seal up.
 local function read_cast(spell_id)
   if not c.buffs or not spell_id or is_secret(spell_id) then
     return
   end
   local name = spell_name(spell_id)
-  if name and not is_secret(name) and buff_names[name] then
+  if not name or is_secret(name) then
+    return
+  end
+  if buff_names[name] then
     buff_icon = spell_texture(spell_id) or buff_icon
+  elseif seal_names[name] then
+    seal_icon = spell_texture(spell_id) or seal_icon
+    expire_seal()
+  elseif name == judgement_name then
+    seal_icon = nil
   end
 end
 
-local function update()
+function update()
   local ok, texture = pcall(stance_icon)
-  texture = ok and texture or buff_icon
+  texture = ok and texture or seal_icon or buff_icon
   if texture then
     show_icon(texture)
   else
