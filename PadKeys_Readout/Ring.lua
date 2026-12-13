@@ -533,6 +533,11 @@ events:SetScript("OnEvent", function(_, event, _, a, b, c4)
     stop_cast()
   elseif CAST_START[event] then
     start_cast()
+  elseif event == "UNIT_SPELLCAST_FAILED" then
+    -- A spell pressed while casting fails ("another action is in
+    -- progress") and must not end the cast it couldn't interrupt. A cast
+    -- that really ends sends STOP (or CHANNEL_STOP) too.
+    return
   elseif event:find("^UNIT_SPELLCAST") then
     stop_cast()
   else
