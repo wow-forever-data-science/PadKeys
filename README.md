@@ -697,10 +697,11 @@ of the size it had; holding G covers it while the wheel is open:
   (or take the buffs' corner on the ring while none shows);
 - a **buff you need that is missing**, in combat, just above the
   pointer: its icon with a red frame, e.g. Aspect of the Hawk for a
-  hunter (`missing`). Buffs are secret in combat, so what is on you is
-  read as combat starts and followed by your own casts (casting another
-  aspect replaces the hawk); out of combat the buff bar shows it, click
-  to cast;
+  hunter, or for a paladin with no seal on, the seal you cast last
+  (`missing`). Buffs are secret in combat, so what is on you is read as
+  combat starts and followed by your own casts (casting another aspect
+  replaces the hawk; Judgement or 30 s ends a seal); out of combat the
+  buff bar shows the hawk, click to cast;
 - your **tracked buffs**, above right: Blizzard's Cooldown Manager buff
   icons ("Tracked Buffs") follow the pointer, each while the buff is on
   you, with its time left. Pick them in the Cooldown Manager's options
@@ -1489,6 +1490,9 @@ is loaded.
     it casts, the icon goes. In combat, cast Aspect of the Cheetah: a
     red-framed hawk icon shows just above the mouse; cast the hawk: it
     goes.
+    **Seal missing**: as a paladin in combat, cast a seal and then
+    Judgement: a red-framed icon of that seal shows above the mouse; cast
+    a seal: it goes. Without Judgement it shows again 30 s after the seal.
 59. **Ammo always on the bar**: as a hunter out of combat with arrows in
     the ammo slot: the buff bar shows them with their count next to
     durability and bag space, grey over 200, yellow under. If it never

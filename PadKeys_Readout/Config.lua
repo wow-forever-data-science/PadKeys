@@ -262,7 +262,10 @@ ns.config.readout = {
 
   -- A buff you need that is missing, in combat, just above the pointer
   -- (Missing.lua): its icon with a red frame. Per class: `spell` the buff
-  -- to have, `group` the buffs that replace each other (any rank). Buffs
+  -- to have, `group` the buffs that replace each other (any rank). `any`:
+  -- any of the group will do, and the icon is the one you cast last
+  -- (`spell` until then). `lasts`: seconds the buff lasts after your cast;
+  -- `ends_on`: spells whose cast uses it up. Buffs
   -- are secret in combat: what is on you is read as combat starts and
   -- followed by your own casts. Out of combat the buff bar shows it.
   missing = {
@@ -276,6 +279,14 @@ ns.config.readout = {
         spell = 13165,   -- Aspect of the Hawk
         group = { 13165, 13163, 5118, 13159, 20043, 13161 },  -- Hawk, Monkey,
                          -- Cheetah, Pack, Wild, Beast
+      },
+      PALADIN = {
+        spell = 20154,   -- Seal of Righteousness
+        group = { 20154, 21082, 20165, 20166, 20164, 20375 },  -- Righteousness,
+                         -- the Crusader, Light, Wisdom, Justice, Command
+        any = true,
+        lasts = 30,
+        ends_on = { 20271 },  -- Judgement
       },
     },
   },
