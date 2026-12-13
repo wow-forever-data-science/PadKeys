@@ -38,7 +38,7 @@ error points at one part:
 | **PadKeys** | Key layout (action bars, movement, F interact, X sit, targeting keys), soft targeting, F1 key map, `/padkeys` | — |
 | **PadKeys_Cursor** | UI cursor (windows, unit frames, buffs) and NPC dialogs (F = A, Esc = B) | PadKeys |
 | **PadKeys_Auras** | Aura highlight on the mouse wheel: your target's nameplate auras (Cmd+wheel), your debuffs (Ctrl+wheel), next and previous | PadKeys |
-| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target yourself (C), the tank (Cmd+C) or set focus (Shift+C), F that attacks in combat or the enemy you face, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
+| **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target yourself (C), the tank (Cmd+C) or set focus (Shift+C), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
 | **PadKeys_Radial** | Radials: actions with consumables on an outer ring (G, by combat), Bar 8 (Cmd+G), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
@@ -1166,8 +1166,6 @@ is loaded.
 
 9. **Targeting** (in a group, also in combat): Ctrl+Tab through the party.
    With PadKeys_Cursor on, press Shift+\` and move over the raid frames.
-   With no target, face a mob until it is soft targeted and press F: it
-   becomes your target and you attack it, out of combat too.
    At a mailbox with an ally nearby: F should open the mailbox. Press \`,
    face an ally: F should target them, and F again the next ally in
    front of you; \` again and F interacts (needs the ally soft
