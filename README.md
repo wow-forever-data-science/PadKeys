@@ -396,9 +396,9 @@ the frames still work, and Edit Mode still moves them.
   point. It shows in combat and while you have points. If the client keeps
   the count secret, the number shows instead of the pips.
 - **PadKeys_Portrait**: your portrait shows the stance or form you are in
-  (warrior stances, druid forms, stealth), else your paladin seal, else
-  your hunter aspect or paladin aura, else your class icon
-  (`fallback = "face"` keeps Blizzard's portrait). Aspects, auras and
+  (warrior stances, druid forms, stealth, paladin auras), else your
+  hunter aspect, else your class icon; a paladin seal shows over all
+  (`fallback = "face"` keeps Blizzard's portrait). Aspects and
   seals are buffs, read out of combat only; in combat your own cast of
   one switches the icon, and one cancelled in combat shows as combat
   ends. A seal cast in combat goes on Judgement or after 30 s. A seal
