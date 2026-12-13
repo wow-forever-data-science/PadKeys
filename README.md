@@ -401,7 +401,8 @@ the frames still work, and Edit Mode still moves them.
   (`fallback = "face"` keeps Blizzard's portrait). Aspects, auras and
   seals are buffs, read out of combat only; in combat your own cast of
   one switches the icon, and one cancelled in combat shows as combat
-  ends. A seal cast in combat goes on Judgement or after 30 s.
+  ends. A seal cast in combat goes on Judgement or after 30 s. A seal
+  shows its time left as a swipe and a countdown (`seal_timer`).
 - **PadKeys_Tracking**: a round badge on the minimap's rim, at 2 o'clock
   next to the day and night dial, shows what you are tracking, in the ring
   Blizzard puts behind your level; hover it for the name. In combat only your own tracking casts change it.
@@ -1230,8 +1231,8 @@ is loaded.
 
 21. **Portrait**: your class icon shows in place of your face. Change
     stance, form, aspect or aura, in combat too; the icon follows. As a
-    paladin, cast a seal: it shows over the aura; cast Judgement in
-    combat: the aura shows again.
+    paladin, cast a seal: it shows over the aura, its time left as a
+    swipe and countdown; cast Judgement in combat: the aura shows again.
 22. **Tracking**: turn on Find Herbs or Track Beasts; a badge shows on the
     minimap's rim, and hovering it shows the name.
 

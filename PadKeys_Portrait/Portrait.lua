@@ -9,7 +9,7 @@
 -- In combat your own cast of an aspect or aura switches the icon instead
 -- (UNIT_SPELLCAST_SUCCEEDED); one cancelled in combat shows as combat ends.
 -- A seal cast in combat shows until Judgement uses it up or its 30 s run
--- out.
+-- out. A seal's time left shows as a round swipe and a countdown.
 --
 -- The icon is a texture of ours on top of Blizzard's portrait, in the same
 -- frame and layer; Blizzard's portrait is only made see-through, so its
@@ -81,6 +81,22 @@ mask:SetAllPoints(portrait)
 icon:AddMaskTexture(mask)
 icon:Hide()
 
+-- The seal's time left; our own cast times are plain numbers.
+local timer = CreateFrame("Cooldown", nil, parent, "CooldownFrameTemplate")
+timer:SetAllPoints(portrait)
+timer:SetDrawEdge(false)
+timer:SetDrawBling(false)
+timer:SetReverse(true)
+timer:SetSwipeColor(0, 0, 0, 0.6)
+pcall(timer.SetSwipeTexture, timer, "Interface\\CharacterFrame\\TempPortraitAlphaMask")
+pcall(timer.SetUseCircularEdge, timer, true)
+timer:SetHideCountdownNumbers(false)
+local countdown = timer.GetCountdownFontString and timer:GetCountdownFontString()
+if countdown then
+  ns.style(countdown, c.seal_countdown_size or 14)
+end
+timer:Hide()
+
 local function show_icon(texture)
   icon:SetTexture(texture)
   local t = ns.ICON_TRIM
@@ -114,11 +130,17 @@ end
 
 -- The last aspect, aura and seal seen out of combat; kept through combat.
 local buff_icon, seal_icon
+local seal_start, seal_duration
+
+local function is_secret(v)
+  return issecretvalue and issecretvalue(v)
+end
+
 local function read_buffs()
   if not (c.buffs and next(buff_names)) or InCombatLockdown() then
     return
   end
-  local found, seal
+  local found, seal, start, duration
   pcall(function()
     for i = 1, 40 do
       local aura = C_UnitAuras.GetAuraDataByIndex("player", i, "HELPFUL")
@@ -127,16 +149,17 @@ local function read_buffs()
       end
       if buff_names[aura.name] then
         found = found or aura.icon
-      elseif seal_names[aura.name] then
-        seal = seal or aura.icon
+      elseif seal_names[aura.name] and not seal then
+        seal = aura.icon
+        if not is_secret(aura.duration) and not is_secret(aura.expirationTime)
+            and aura.duration > 0 then
+          start, duration = aura.expirationTime - aura.duration, aura.duration
+        end
       end
     end
   end)
   buff_icon, seal_icon = found, seal
-end
-
-local function is_secret(v)
-  return issecretvalue and issecretvalue(v)
+  seal_start, seal_duration = start, duration
 end
 
 local function spell_texture(id)
@@ -175,6 +198,7 @@ local function read_cast(spell_id)
     buff_icon = spell_texture(spell_id) or buff_icon
   elseif seal_names[name] then
     seal_icon = spell_texture(spell_id) or seal_icon
+    seal_start, seal_duration = GetTime(), SEAL_SECONDS
     expire_seal()
   elseif name == judgement_name then
     seal_icon = nil
@@ -188,6 +212,12 @@ function update()
     show_icon(texture)
   else
     show_fallback()
+  end
+  if c.seal_timer and texture and texture == seal_icon and seal_start then
+    timer:SetCooldown(seal_start, seal_duration)
+    timer:Show()
+  else
+    timer:Hide()
   end
 end
 
