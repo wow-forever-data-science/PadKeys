@@ -446,6 +446,9 @@ combat (`fade_in`).
   sharpening stones on blades, weightstones on blunt weapons), a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
+- **`/pkstones`** lists each stone or oil in your bags and why it shows or
+  not: your weapons' subclass and enchant, your profile, and whether it
+  fits a bare weapon and is for you.
 - **Consumables that are for you** only, as Consumabuddy lists them:
   among the best 5 of their section for your stat-value profile and
   level. Flagged as a healer (`role` in `PadKeys/Config.lua`, or your
