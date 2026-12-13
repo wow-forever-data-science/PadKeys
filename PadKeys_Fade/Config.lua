@@ -114,7 +114,7 @@ ns.config.fade = {
       "QuestWatchFrame",
       "ObjectiveTrackerFrame",
       flash_on = { "QUEST_ACCEPTED", "QUEST_WATCH_UPDATE" },
-      flash_for = 5,
+      flash_for = 10,
     },
   },
   -- Groups that show while you drag a spell, item, macro or pet action.
