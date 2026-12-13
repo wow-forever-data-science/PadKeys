@@ -166,6 +166,7 @@ ns.config.readout = {
       "Hearthstone",
       "Track Treasure", "Find Treasure",  -- dwarf
       "Read Leyline", "Walk on Air",      -- sky elf
+      "Escape Artist",                    -- gnome: for a root, not an opener
     },
   },
 
