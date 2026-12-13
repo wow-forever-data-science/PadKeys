@@ -84,8 +84,25 @@ frame:Hide()
 
 -- The group's buff on you: its name, false for none, nil not known yet.
 local active
--- With `any`, the icon: the group's spell you cast last.
-local shown_spell = need.spell
+-- With `any`, the icon: the group's spell you cast last, else the first
+-- one you know.
+local shown_spell
+
+-- With `any`, the first spell of the group you know (any rank: a rank's
+-- ID can differ from the group's), else nil.
+local function known_of_group()
+  for _, id in ipairs(need.group or { need.spell }) do
+    if knows(id) then
+      return id
+    end
+  end
+  for name in pairs(group_names()) do
+    local info = C_Spell and C_Spell.GetSpellInfo and C_Spell.GetSpellInfo(name)
+    if info and info.spellID and knows(info.spellID) then
+      return info.spellID
+    end
+  end
+end
 
 local function read_auras()
   if InCombatLockdown() then
@@ -125,10 +142,16 @@ local function update()
   else
     missing = active ~= nil and active ~= name
   end
-  local on = in_combat() and knows(need.spell) and name and missing and
+  local known
+  if need.any then
+    known = shown_spell or known_of_group()
+  else
+    known = knows(need.spell) and need.spell
+  end
+  local on = in_combat() and known and (need.any or name) and missing and
              not UnitIsDeadOrGhost("player")
   if on then
-    icon:SetTexture(spell_texture(shown_spell))
+    icon:SetTexture(spell_texture(known))
   end
   frame:SetShown(on and true or false)
 end
