@@ -13,4 +13,7 @@ ns.config.portrait = {
   -- over the aura; in combat it goes when you cast Judgement or after 30 s.
   -- false shows stances and forms only.
   buffs = true,
+  -- A seal's time left: a round swipe and a countdown on the portrait.
+  seal_timer = true,
+  seal_countdown_size = 14,
 }
