@@ -1163,7 +1163,9 @@ is loaded.
 9. **Targeting** (in a group, also in combat): Ctrl+Tab through the party.
    With PadKeys_Cursor on, press Shift+\` and move over the raid frames.
    With no target, face a mob until it is soft targeted and press F: it
-   becomes your target and you attack it, out of combat too.
+   becomes your target and you attack it, out of combat too. Out of
+   combat, face an NPC with a mob further off in the cone: F talks to the
+   NPC.
    At a mailbox with an ally nearby: F should open the mailbox. Press \`,
    face an ally: F should target them, and F again the next ally in
    front of you; \` again and F interacts (needs the ally soft
