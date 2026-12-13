@@ -2,7 +2,8 @@
 
 local ns = PadKeys
 
--- Hold \ to show every group; they fade again as you let go.
+-- Hold \ to show every group, with your experience written on the XP
+-- bar (xp_text below); they fade again as you let go.
 ns.config.bindings["\\"] = "CLICK PadKeysFadeAll:LeftButton"
 
 ns.config.fade = {
@@ -133,6 +134,10 @@ ns.config.fade = {
   labels = true,
   label_size = 12,
   label_gap = 6,      -- pixels between the label and the bar
+  -- While \ is held: your experience on the XP bar ("1,234 / 5,000
+  -- (24%)  rested 800"). Not at max level.
+  xp_text = true,
+  xp_text_size = 12,
 
   -- Group frames by role (Roles.lua): make two Edit Mode layouts with
   -- these names, the party and raid frames bottom centre in the healer

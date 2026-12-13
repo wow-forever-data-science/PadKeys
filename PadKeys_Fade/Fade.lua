@@ -7,7 +7,8 @@
 -- (Config.lua): while a condition holds (show_when: in combat, with a
 -- target, health or mana not full, ...) or for a few seconds after a game
 -- event (flash_on: experience gained, loot in the bags). Holding the
--- show-all key (\ in Config.lua) shows every group until it is let go.
+-- show-all key (\ in Config.lua) shows every group until it is let go,
+-- with your experience written on the XP bar (xp_text).
 --
 -- Current health and power are secret values, in and out of combat, and
 -- no plain "is full" flag exists. So not_full and group_hurt never read
@@ -392,6 +393,43 @@ local driver = CreateFrame("Frame")
 local since_hover_check = HOVER_INTERVAL
 local show = {}
 
+-- Your experience, on the XP bar while the show-all key is held: our own
+-- text, so Blizzard's bar is never touched.
+local xp_holder = CreateFrame("Frame", nil, UIParent)
+xp_holder:SetFrameStrata("HIGH")
+xp_holder:SetSize(1, 1)
+local xp_text = ns.text(xp_holder, c.xp_text_size or 12, "white")
+xp_holder:Hide()
+
+local function number(n)
+  return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n)
+end
+
+local function show_xp()
+  local bar = MainStatusTrackingBarContainer
+  local max = UnitXPMax("player")
+  if not (c.xp_text and bar and max and max > 0) or IsXPUserDisabled and IsXPUserDisabled() then
+    return
+  end
+  local level = UnitLevel("player")
+  local cap = GetMaxPlayerLevel and GetMaxPlayerLevel() or MAX_PLAYER_LEVEL
+  if cap and level >= cap then
+    return
+  end
+  local xp = UnitXP("player")
+  local text = format("%s / %s (%d%%)", number(xp), number(max),
+                      math.floor(xp / max * 100))
+  local rested = GetXPExhaustion and GetXPExhaustion()
+  if rested and rested > 0 then
+    text = text .. ns.paint(format("  rested %s", number(rested)), "light")
+  end
+  xp_text:SetText(text)
+  xp_holder:ClearAllPoints()
+  xp_holder:SetPoint("CENTER", bar, "CENTER")
+  xp_text:SetPoint("CENTER", xp_holder)
+  xp_holder:Show()
+end
+
 -- The show-all key acts on press and release.
 local held = false
 local show_all = CreateFrame("Button", "PadKeysFadeAll", UIParent)
@@ -399,6 +437,11 @@ show_all:RegisterForClicks("AnyDown", "AnyUp")
 show_all:SetScript("OnClick", function(_, _, down)
   held = down
   since_hover_check = HOVER_INTERVAL
+  if down then
+    pcall(show_xp)
+  else
+    xp_holder:Hide()
+  end
 end)
 
 driver:SetScript("OnUpdate", function(_, elapsed)
