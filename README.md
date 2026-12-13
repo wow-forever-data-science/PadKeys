@@ -440,14 +440,18 @@ combat (`fade_in`).
 - **Click** an icon to fix it: a group buff you cast goes on whoever needs
   it first (click again for the next), your own buff on you, a consumable
   is used, a sharpening stone or oil goes on your first weapon without
-  one (main hand, then off hand, named in the label), a rogue's
+  one that it fits (main hand, then off hand, named in the label;
+  sharpening stones on blades, weightstones on blunt weapons), a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
 - **Consumables that are for you** only, as Consumabuddy lists them:
   among the best 5 of their section for your stat-value profile and
   level. Flagged as a healer (`role` in `PadKeys/Config.lua`, or your
   group role): your class's healing profile; otherwise your talent tree
-  with the most points. Needs Consumabuddy loaded (`stat_values`); items
+  with the most points. Stones show only when they fit a weapon you hold,
+  and the best Troll's Blood Elixir you can use always counts as for you
+  (health regeneration has no stat value), as in Consumabuddy. Needs
+  Consumabuddy loaded (`stat_values`); items
   it doesn't list, or without it, go by the words in `consumables_skip`
   (healer: no Strength, Agility or Attack Power; otherwise no
   healing-only ones). Food is the exception: with no food for you in
@@ -1514,6 +1518,10 @@ is loaded.
     and Enhancement talents only the Mongoose. Each matches Consumabuddy's
     list for that spec. If an item is missing that you expect, send its
     name.
+    Stones and Troll's Blood (needs Consumabuddy's update): as a warrior
+    with a sword and no weapon buff, carry a sharpening stone, a
+    weightstone and a Troll's Blood Elixir. Out of combat the stone and the
+    elixir show, not the weightstone; click the stone: it goes on the sword.
 
 68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
     Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury
