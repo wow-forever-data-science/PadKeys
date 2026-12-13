@@ -391,10 +391,29 @@ end
 
 -- The first weapon slot (main hand, then off hand) with a weapon and no
 -- enchant, or nil. For stones and oils.
-local function bare_weapon_slot()
+-- Whether the weapon `item` is of one of `subclasses` (weapon subclass
+-- IDs; nil fits any weapon).
+local function weapon_fits(item, subclasses)
+  if not subclasses then
+    return true
+  end
+  local get = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
+  local subclass_id = get and select(7, get(item))
+  for _, id in ipairs(subclasses) do
+    if id == subclass_id then
+      return true
+    end
+  end
+  return false
+end
+
+-- The first weapon without a temporary enchant that `subclasses` fits
+-- (sharpening stones on blades, weightstones on blunt weapons).
+local function bare_weapon_slot(subclasses)
   for _, slot in ipairs(SLOTS) do
-    if is_weapon(GetInventoryItemID("player", slot.inv)) and
-       enchant_left(slot) == nil then
+    local item = GetInventoryItemID("player", slot.inv)
+    if is_weapon(item) and enchant_left(slot) == nil and
+       weapon_fits(item, subclasses) then
       return slot
     end
   end
@@ -562,6 +581,13 @@ end
 -- library, or for an item it doesn't list, the words in consumables_skip
 -- decide instead.
 
+-- Health regeneration (Troll's Blood) has no stat value, but its elixir
+-- stacks with the others: the best one you can use is always listed
+-- (Consumabuddy's Core:BestRegen).
+--
+-- Weapon buffs that fit only some weapons (item.weapons, subclass IDs)
+-- count only when one fits a weapon you hold (Core:FitsWeapon).
+
 -- Talent tab assumed before the first point (Consumabuddy's startTree).
 local START_TREE = {
   DRUID = 2, HUNTER = 1, MAGE = 3, PALADIN = 3, PRIEST = 3, ROGUE = 2,
@@ -634,22 +660,51 @@ local function score(item, profile)
   return total
 end
 
+-- Whether a weapon buff fits a weapon you hold; anything fits with no
+-- weapon on.
+local function fits_held(item)
+  if not item.weapons then
+    return true
+  end
+  local any = false
+  for _, slot in ipairs(SLOTS) do
+    local weapon = GetInventoryItemID("player", slot.inv)
+    if is_weapon(weapon) then
+      any = true
+      if weapon_fits(weapon, item.weapons) then
+        return true
+      end
+    end
+  end
+  return not any
+end
+
 -- The IDs Consumabuddy would list for `profile` at your level: per
 -- section the best TOP with a score above 0 (enchants: the best per
--- slot). Remembered until the profile or level changes.
+-- slot), and the best health regeneration. Remembered until the
+-- profile, level or weapons change.
 local listed, listed_key
 local function listed_ids(data, profile)
   local _, class = UnitClass("player")
   local level = UnitLevel("player")
-  local key = tostring(profile) .. ":" .. level
+  local key = tostring(profile) .. ":" .. level .. ":" ..
+              tostring(GetInventoryItemID("player", 16)) .. ":" ..
+              tostring(GetInventoryItemID("player", 17))
   if key == listed_key then
     return listed
   end
   local ranked = {}
+  local regen
   for _, item in ipairs(data.consumables) do
     local allowed = not item.slot or not SLOT_CLASSES[item.slot] or
                     SLOT_CLASSES[item.slot][class]
-    if allowed and item.level <= level then
+    local hp5 = item.stats and item.stats.HP5
+    if allowed and item.level <= level and hp5 and
+       (not regen or hp5 > regen.stats.HP5 or
+        (hp5 == regen.stats.HP5 and item.level > regen.level)) then
+      regen = item
+    end
+    if allowed and item.level <= level and fits_held(item) then
       ranked[item.section] = ranked[item.section] or {}
       table.insert(ranked[item.section], { item = item, score = score(item, profile) })
     end
@@ -675,6 +730,9 @@ local function listed_ids(data, profile)
         end
       end
     end
+  end
+  if regen then
+    listed[regen.id] = true
   end
   return listed
 end
@@ -732,7 +790,7 @@ local function consumable_rows(rows)
             elseif kind == "food" then
               wanted = not has_buff(spell_name(WELL_FED) or "Well Fed", WELL_FED)
             elseif kind == "weapon" then
-              weapon_slot = bare_weapon_slot()
+              weapon_slot = bare_weapon_slot(by_id and by_id[id] and by_id[id].weapons)
               wanted = weapon_slot ~= nil
             end
             local mine = wanted and for_you(id, spell, ids, skip)

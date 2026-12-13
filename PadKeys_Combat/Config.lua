@@ -72,7 +72,9 @@ ns.config.combat.buffs = {
   -- your stat-value profile and level, with a score above 0. Flagged as
   -- a healer (PadKeys/Config.lua role, or your group role): your class's
   -- healing profile; otherwise the profile of your talent tree with the
-  -- most points. Food is the exception: without a food that is for you,
+  -- most points. Stones only when they fit a weapon you hold, and the
+  -- best Troll's Blood Elixir always (no stat value, but it stacks with
+  -- the other elixirs). Food is the exception: without a food that is for you,
   -- the best other Well Fed food you carry shows (Stamina food is worth 0
   -- to a cat or a caster, but Well Fed still gives more experience).
   -- Needs Consumabuddy (its LibForeverData-1.0); false, or
