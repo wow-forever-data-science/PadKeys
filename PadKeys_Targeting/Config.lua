@@ -35,10 +35,15 @@ ns.config.tank = {
 --      equipped: Shoot, also out of combat, unless wand is false)
 --   2. in ally mode (`), a living ally or enemy targeted: target the next
 --      ally in front of you, so each press moves on
---   3. in ally mode (`), a living ally soft targeted: make them your target
---   4. otherwise: Interact
+--   3. outside ally mode, no target and a living enemy soft targeted: make
+--      it your target and start your attack as in 1, in and out of combat
+--      (the client's Interact does not attack a soft target; it also wins
+--      over a herb or chest next to the enemy; soft_enemy = false turns
+--      this off)
+--   4. in ally mode (`), a living ally soft targeted: make them your target
+--   5. otherwise: Interact
 -- In ally mode in a raid, F picks a raid member instead (raid below).
--- 2 and 3 are opt in because macro conditions can't see soft interact
+-- 2 and 4 are opt in because macro conditions can't see soft interact
 -- targets, so F would pick a nearby ally over a mailbox or NPC.
 -- inspect: in ally mode with a living ally targeted, this key (Cmd+F on a
 -- Mac, the base MOD) inspects them instead of targeting the last enemy.
@@ -47,6 +52,7 @@ ns.config.interact = {
   inspect = ns.config.mod .. "F",
   auto_shot = true,
   wand = true,
+  soft_enemy = true,
   -- In ally mode in a raid, F picks a raid member instead: hold F, move
   -- the mouse a little (it can be anywhere on screen) to move the
   -- highlight over the raid frames, release F to target them. A tap
@@ -59,7 +65,7 @@ ns.config.interact = {
   },
 }
 
--- Ally soft targeting, used by 3 above and by helpful spells, needs these
+-- Ally soft targeting, used by 4 above and by helpful spells, needs these
 -- CVars. They belong to wow-settings (see CLAUDE.md), not this addon:
 --   SoftTargetFriend      3   on for keyboard and gamepad
 --   SoftTargetFriendArc   1   a cone in front of you, like enemies
