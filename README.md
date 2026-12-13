@@ -323,7 +323,7 @@ PadKeys_Fade keeps Blizzard's frames and makes them invisible instead:
   - the **party frames** everywhere but in an inn or a city; there in
     combat, or while someone is hurt;
   - the **experience and reputation bars** for 4 seconds as they change;
-  - the **quest tracker** for 5 seconds as you take a quest or an
+  - the **quest tracker** for 10 seconds as you take a quest or an
     objective moves. The quest you just took, or whose objective just
     moved, goes to its top, tracked if it wasn't (PadKeys_Cursor,
     `quest.newest_first`, `quest.progress_first`). It is untracked again
@@ -1258,7 +1258,7 @@ is loaded.
     no target, the player frame, bags, micro menu, buffs and quest
     tracker are faded. Target a mob: the player frame shows. Pull it:
     the player frame stays. Kill a quest mob: the quest tracker shows for
-    5 seconds. Hold `\`: everything shows, the XP bar with its numbers;
+    10 seconds. Hold `\`: everything shows, the XP bar with its numbers;
     let go: it fades. After the fight,
     the player frame stays while health and mana fill up, and fades
     about 5 seconds after they are full. Eat or drink in the wild: the
