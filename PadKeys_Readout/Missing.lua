@@ -1,14 +1,16 @@
 -- A buff you need that is missing, in combat, just above the pointer
 -- (Config.lua, readout.missing): its icon with a red frame, e.g. Aspect
--- of the Hawk for a hunter. Out of combat the buff bar (PadKeys_Combat)
--- shows it, with a click to cast it.
+-- of the Hawk for a hunter, or a seal for a paladin with none on (any
+-- seal will do; the icon is the seal you cast last). Out of combat the
+-- buff bar (PadKeys_Combat) shows the hawk, with a click to cast it.
 --
 -- Buffs are secret in combat and addon code can't read them, so which
 -- buff of the group is on you is read out of combat, then followed
 -- through combat by your own casts (UNIT_SPELLCAST_SUCCEEDED): casting
--- another aspect replaces the hawk. Death clears it. A buff cancelled in
--- combat is only seen as combat ends, as on PadKeys_Portrait. Nothing
--- here is secure, and nothing takes the mouse.
+-- another aspect replaces the hawk. Death clears it. A seal ends on
+-- Judgement or when its time runs out, timed from your cast. A buff
+-- cancelled in combat is only seen as combat ends, as on
+-- PadKeys_Portrait. Nothing here is secure, and nothing takes the mouse.
 
 local ns = PadKeys
 local c = ns.config.readout
@@ -82,6 +84,8 @@ frame:Hide()
 
 -- The group's buff on you: its name, false for none, nil not known yet.
 local active
+-- With `any`, the icon: the group's spell you cast last.
+local shown_spell = need.spell
 
 local function read_auras()
   if InCombatLockdown() then
@@ -97,6 +101,9 @@ local function read_auras()
       end
       if group[aura.name] then
         found = aura.name
+        if need.any and aura.spellId and not is_secret(aura.spellId) then
+          shown_spell = aura.spellId
+        end
         return
       end
     end
@@ -112,12 +119,50 @@ end
 
 local function update()
   local name = spell_name(need.spell)
-  local on = in_combat() and knows(need.spell) and name and active ~= nil and
-             active ~= name and not UnitIsDeadOrGhost("player")
+  local missing
+  if need.any then
+    missing = active == false
+  else
+    missing = active ~= nil and active ~= name
+  end
+  local on = in_combat() and knows(need.spell) and name and missing and
+             not UnitIsDeadOrGhost("player")
   if on then
-    icon:SetTexture(spell_texture(need.spell))
+    icon:SetTexture(spell_texture(shown_spell))
   end
   frame:SetShown(on and true or false)
+end
+
+-- need.lasts: the buff ends that many seconds after its cast; a later
+-- cast restarts the count.
+local cast_count = 0
+local function time_out()
+  cast_count = cast_count + 1
+  local cast = cast_count
+  C_Timer.After(need.lasts, function()
+    if cast == cast_count and in_combat() then
+      active = false
+      update()
+    end
+  end)
+end
+
+-- need.ends_on: spells whose cast uses the buff up.
+local ends_on = {}
+for _, id in ipairs(need.ends_on or {}) do
+  ends_on[id] = true
+end
+local end_names = {}
+local function ends_it(name)
+  if not next(end_names) then
+    for id in pairs(ends_on) do
+      local n = spell_name(id)
+      if n then
+        end_names[n] = true
+      end
+    end
+  end
+  return end_names[name]
 end
 
 local events = CreateFrame("Frame")
@@ -133,6 +178,14 @@ events:SetScript("OnEvent", function(_, event, _, _, spell_id)
     local name = spell_id and not is_secret(spell_id) and spell_name(spell_id)
     if name and not is_secret(name) and group_names()[name] then
       active = name
+      if need.any then
+        shown_spell = spell_id
+      end
+      if need.lasts then
+        time_out()
+      end
+    elseif name and not is_secret(name) and ends_it(name) then
+      active = false
     end
   elseif event == "PLAYER_DEAD" then
     active = false
