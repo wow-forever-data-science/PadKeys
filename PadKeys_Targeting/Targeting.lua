@@ -11,15 +11,7 @@
 -- fight); otherwise it interacts. Out of combat F is left to the client's
 -- Interact, which alone sees what is in front of you and starts Auto Shot
 -- on a targeted enemy. It would not start a wand, so with a wand equipped
--- F also shoots a living enemy you target out of combat. With no target
--- and an enemy soft targeted, F targets it and attacks, in and out of
--- combat: the client's Interact does not attack a soft target. The client
--- has no soft target while you have one (SoftTargetWithLocked 0), so
--- [@softenemy] also means "no target". Out of combat an NPC, corpse, herb
--- or chest the client would interact with comes first: macro conditions
--- can't see it, so addon code reads it on PLAYER_SOFT_INTERACT_CHANGED and
--- sets an attribute on the header. Addon code can't set it in combat, so
--- in combat the enemy always comes first.
+-- F also shoots a living enemy you target out of combat.
 -- Ally mode (one key toggles it) makes F target the ally you
 -- face instead, as F picks an enemy by attacking it. It takes F over
 -- attacking, so F never shoots in ally mode. With an ally already
@@ -141,15 +133,6 @@ attack:SetAttribute("useOnKeyDown", true)
 attack:SetAttribute("type", "macro")
 attack:SetAttribute("macrotext", attack_macro())
 
--- The soft targeted enemy: target it, then attack as above.
-local soft_attack = CreateFrame("Button", "PadKeysAttackSoftEnemy", UIParent,
-                                "SecureActionButtonTemplate")
-soft_attack:RegisterForClicks("AnyDown")
-soft_attack:SetAttribute("useOnKeyDown", true)
-soft_attack:SetAttribute("type", "macro")
-soft_attack:SetAttribute("macrotext",
-  "/target [@softenemy,harm,nodead]\n" .. attack_macro())
-
 local friend = CreateFrame("Button", "PadKeysTargetSoftFriend", UIParent,
                            "SecureActionButtonTemplate")
 friend:RegisterForClicks("AnyDown")
@@ -202,11 +185,6 @@ interact_header:SetAttribute("apply", [[
   elseif state == "next" and self:GetAttribute("ally") then
     self:SetBindingClick(true, key, "PadKeysTargetNextFriend")
     self:SetBindingClick(false, self:GetAttribute("inspect"), "PadKeysInspect")
-  elseif state ~= "next" and not self:GetAttribute("ally")
-      and (self:GetAttribute("state-softenemy") == "combat"
-           or self:GetAttribute("state-softenemy") == "on"
-              and not self:GetAttribute("softinteract")) then
-    self:SetBindingClick(true, key, "PadKeysAttackSoftEnemy")
   end
 ]])
 interact_header:SetAttribute("_onstate-interact", [[
@@ -225,40 +203,6 @@ local function interact_states()
 end
 
 RegisterStateDriver(interact_header, "interact", interact_states())
-
--- A soft targeted enemy, apart from the interact state so it never hides
--- a soft targeted ally from ally mode.
-if ns.config.interact.soft_enemy then
-  interact_header:SetAttribute("_onstate-softenemy", [[
-    self:RunAttribute("apply")
-  ]])
-  RegisterStateDriver(interact_header, "softenemy",
-    "[@softenemy,harm,nodead,combat] combat; [@softenemy,harm,nodead] on; off")
-
-  -- Something to interact with other than the enemy itself.
-  local function soft_interact()
-    local ok, found = pcall(function()
-      return UnitExists("softinteract")
-        and not UnitIsUnit("softinteract", "softenemy")
-    end)
-    return ok and found and true or false
-  end
-
-  local watch = CreateFrame("Frame")
-  watch:RegisterEvent("PLAYER_SOFT_INTERACT_CHANGED")
-  watch:RegisterEvent("PLAYER_SOFT_ENEMY_CHANGED")
-  watch:RegisterEvent("PLAYER_REGEN_ENABLED")
-  watch:SetScript("OnEvent", function()
-    if InCombatLockdown() then
-      return
-    end
-    local found = soft_interact()
-    if found ~= (interact_header:GetAttribute("softinteract") or false) then
-      interact_header:SetAttribute("softinteract", found)
-      interact_header:Execute([[ self:RunAttribute("apply") ]])
-    end
-  end)
-end
 
 -- Ally mode toggle. Runs in the restricted environment, with owner = the
 -- interact header.
