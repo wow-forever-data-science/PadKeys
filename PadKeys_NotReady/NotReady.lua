@@ -111,7 +111,7 @@ cooldown:SetHideCountdownNumbers(not c.countdown)
 local countdown = cooldown.GetCountdownFontString and
   cooldown:GetCountdownFontString()
 if countdown then
-  ns.style(countdown, c.countdown_size or 24)
+  ns.style(countdown, c.countdown_size or 28)
 end
 
 -- Full strength at once, then the fade. Playing it again mid-fade stops
