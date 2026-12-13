@@ -688,8 +688,8 @@ local function listed_ids(data, profile)
   local _, class = UnitClass("player")
   local level = UnitLevel("player")
   local key = tostring(profile) .. ":" .. level .. ":" ..
-              tostring(GetInventoryItemID("player", 16)) .. ":" ..
-              tostring(GetInventoryItemID("player", 17))
+              tostring((GetInventoryItemID("player", 16))) .. ":" ..
+              tostring((GetInventoryItemID("player", 17)))
   if key == listed_key then
     return listed
   end
