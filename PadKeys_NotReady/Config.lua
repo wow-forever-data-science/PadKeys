@@ -31,6 +31,9 @@ ns.config.not_ready = {
   swipe = true,
   -- Slightly rounded corners, as on the PadKeys bar; false for square.
   rounded = true,
+  -- Pressing a spell while your target is out of its range flashes its
+  -- icon in grey, without a countdown.
+  out_of_range = true,
   -- Pressing a key during the global cooldown alone flashes nothing.
   ignore_gcd = true,
   -- Pressing a bandage under Recently Bandaged flashes the debuff with its

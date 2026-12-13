@@ -47,7 +47,7 @@ error points at one part:
 | **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
 | **PadKeys_Readout** | Beside the mouse: a white pointer dot, a ring around it that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, your swing timer as a hairline outside that, your health and mana out of combat, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
-| **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second | PadKeys |
+| **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second; a spell out of range flashes in grey | PadKeys |
 | **PadKeys_Cooldowns** | Blizzard's Cooldown Manager (cooldowns, buff icons, buff bars) in the PadKeys look: black borders, grey tints, the countdown without a swipe | PadKeys |
 | **PadKeys_Totems** | Blizzard's totem bar in the PadKeys look: black borders, no gold or element frames | PadKeys |
 | **PadKeys_Combo** | Combo points as a row of black and white pips above the bar, in place of Blizzard's (rogues, druids in Cat Form) | PadKeys |
@@ -564,6 +564,9 @@ on it, then fades out over a second. `anchor = "center"` puts it above your
 character instead. Another
 press on cooldown, of the same key or another, replaces it at once. The
 global cooldown alone flashes nothing.
+
+Press a spell while your target is out of its range and its icon flashes
+the same way, in grey and without a time (`out_of_range` in Config.lua).
 
 A spell whose cooldown only starts when its buff ends (Rapid Fire) flashes
 too while the buff runs, but without a time: the game has none to give
@@ -1250,7 +1253,8 @@ is loaded.
     and fades out over a second. Press it twice fast: the flash restarts.
     Press another key on cooldown mid-fade: its icon replaces the first.
     Spam a key during the global cooldown alone: nothing flashes. Use a
-    potion on cooldown from the bags: it flashes too.
+    potion on cooldown from the bags: it flashes too. Target a mob far
+    away and press a ranged spell: its icon flashes in grey.
 
 **Stage 11: PadKeys_Fade conditions**
 
