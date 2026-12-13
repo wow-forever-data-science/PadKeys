@@ -37,6 +37,9 @@ ns.config.tank = {
 --      ally in front of you, so each press moves on
 --   3. in ally mode (`), a living ally soft targeted: make them your target
 --   4. otherwise: Interact
+-- F never attacks an enemy that is only soft targeted: it took F from
+-- loot and NPCs in front of you (macro conditions can't see them, so in
+-- combat F can't tell). Tab, or any ability, starts on a soft target.
 -- In ally mode in a raid, F picks a raid member instead (raid below).
 -- 2 and 3 are opt in because macro conditions can't see soft interact
 -- targets, so F would pick a nearby ally over a mailbox or NPC.
