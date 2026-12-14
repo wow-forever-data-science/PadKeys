@@ -126,7 +126,8 @@ ns.config.radial = {
   -- (east, then counter-clockwise; false leaves one empty). A segment is a
   -- list of item names, best first: the first one in your bags is used.
   -- { spell = { "Astral Recall" } } holds the first of those spells you
-  -- know instead of an item.
+  -- know instead of an item; with item names beside it
+  -- ({ "Free Action Potion", spell = { ... } }) the spell wins when known.
   -- { use = "Drink" } instead takes any item in your bags whose use is
   -- that spell (Drink, Food, First Aid for bandages), the highest item
   -- level your level allows. The picks are made out of combat, as your
@@ -139,15 +140,16 @@ ns.config.radial = {
     sets = {
       -- In the directions of the readouts at the mouse: buffs upper
       -- right, healing lower right (where your incoming damage shows).
-      -- Bandages west and the Hearthstone north in both sets (in a fight,
-      -- to hearth out of one going badly). Mana south-west and health
+      -- Bandages west, the Hearthstone north and Astral Recall north-west
+      -- in both sets (in a fight, to hearth out of one going badly). Mana south-west and health
       -- south-east in both sets too: the mana potion and the drink, the
       -- healing potion and the food.
       fight = {
         { "Mighty Rage Potion", "Great Rage Potion", "Rage Potion" },   -- E
         { "Limited Invulnerability Potion" },                           -- NE
         { "Hearthstone" },                                              -- N
-        { "Free Action Potion" },                                       -- NW
+        -- NW: Astral Recall for shamans, as out of combat; else the potion.
+        { "Free Action Potion", spell = { "Astral Recall", "Ancestral Recall" } },
         { use = "First Aid" },                                          -- W
         { "Major Mana Potion", "Superior Mana Potion", "Greater Mana Potion",
           "Mana Potion", "Lesser Mana Potion", "Minor Mana Potion" },  -- SW

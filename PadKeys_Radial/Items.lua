@@ -11,7 +11,8 @@
 -- change in combat (Ring.lua).
 --
 -- { spell = { name, ... } } holds a spell instead: the first of those you
--- know (Astral Recall beside the Hearthstone).
+-- know (Astral Recall beside the Hearthstone). With item names beside it,
+-- a known spell wins and the items are for classes without it.
 --
 -- { quest_items = true } is a segment of its own: shown while you carry a
 -- quest item with a use, it opens the bags that hold them (by /clicking
@@ -191,14 +192,14 @@ local function fill()
                           name = format("Quest items (%d)", quest.count) }
         button:SetAttribute("*type-" .. segment, "macro")
         button:SetAttribute("*macrotext-" .. segment, quest_macro(quest))
-      elseif id then
-        picks[set][i] = { id = id, name = GetItemInfo(id) }
-        button:SetAttribute("*type-" .. segment, "macro")
-        button:SetAttribute("*macrotext-" .. segment, "/use item:" .. id)
       elseif spell_id then
         picks[set][i] = { spell = spell_id, name = spell_name }
         button:SetAttribute("*type-" .. segment, "macro")
         button:SetAttribute("*macrotext-" .. segment, "/cast " .. spell_name)
+      elseif id then
+        picks[set][i] = { id = id, name = GetItemInfo(id) }
+        button:SetAttribute("*type-" .. segment, "macro")
+        button:SetAttribute("*macrotext-" .. segment, "/use item:" .. id)
       else
         button:SetAttribute("*type-" .. segment, nil)
         button:SetAttribute("*macrotext-" .. segment, nil)
