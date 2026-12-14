@@ -845,7 +845,7 @@ in combat and another out of it:
 - **In combat**, in the directions of the readouts at the mouse: rage
   potion east, Limited Invulnerability Potion north-east, Hearthstone
   north (as out of combat, to hearth out of a fight going badly), Free
-  Action Potion north-west, bandage west, mana potion
+  Action Potion north-west (Astral Recall instead for shamans), bandage west, mana potion
   south-west, healthstone south, healing potion south-east.
 - **Out of combat**: drink south-west (as the mana potion), food
   south-east (as the healing potion), Hearthstone north, Astral Recall
