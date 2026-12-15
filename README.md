@@ -744,7 +744,7 @@ Three kinds of things show at the mouse:
 | Kind | What | Dims |
 |---|---|---|
 | Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
-| Info | tracked buffs, totems, ready big cooldowns, debuffs, health and mana arcs | to 25% |
+| Info | tracked buffs, totems, ready big cooldowns, debuffs, health and mana arcs | to 5% |
 | Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
@@ -1670,8 +1670,8 @@ is loaded.
     bar. Click it: you eat. Carry a food Consumabuddy lists for you
     too: only that one shows.
 87. **Info dims while busy**: in combat with tracked buffs, debuffs and
-    a ready big cooldown at the mouse, sweep the mouse: they drop to a
-    quarter; hold still: back to full after half a second. Cast a 2 s
+    a ready big cooldown at the mouse, sweep the mouse: they all but
+    vanish (5%); hold still: back to full after half a second. Cast a 2 s
     spell with the mouse still: dimmed until the cast ends, then back.
     The pointer dot, cast ring and lit G wheel icons stay full. Open Edit
     Mode: nothing dims. If tracked buffs or debuffs never dim, or stay

@@ -122,7 +122,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
 
   local target = 1
   if not editing() and (busy_until > now or warning_up(now)) then
-    target = c.dimmed or 0.25
+    target = c.dimmed or 0.05
   end
   if level == target then
     return
