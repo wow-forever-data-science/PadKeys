@@ -41,6 +41,7 @@ local point = t.point or "BOTTOMLEFT"
 row:SetSize(1, size)
 row:SetPoint(point, readout, "CENTER", t.x or 62, t.y or 96)
 row:EnableMouse(false)
+ns.attend(row) -- info: dims while the mouse moves (PadKeys Attention.lua)
 
 local function make_icon()
   local f = CreateFrame("Frame", nil, row)

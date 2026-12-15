@@ -11,5 +11,6 @@ Theme.lua
 Skin.lua
 Role.lua
 Core.lua
+Attention.lua
 Layout.lua
 KeyMap.lua

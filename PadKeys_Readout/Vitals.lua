@@ -83,6 +83,7 @@ local function make_arc(arc, color)
   local frame = CreateFrame("Frame", nil, readout)
   frame:SetSize(v.size or 85, v.size or 85)
   frame:SetPoint("CENTER", readout, "CENTER")
+  ns.attend(frame) -- info: dims while the mouse moves (PadKeys Attention.lua)
   -- Shown or not: a curve's alpha, maybe secret.
   local show = CreateFrame("Frame", nil, frame)
   show:SetAllPoints()
