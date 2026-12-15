@@ -128,7 +128,7 @@ ns.config.cursor_offset = { x = 0, y = 0 }
 -- Warnings and the ready / not ready flashes never dim.
 ns.config.attention = {
   enabled = true,
-  dimmed = 0.25,      -- the info's alpha while dimmed
+  dimmed = 0.05,      -- the info's alpha while dimmed
   still = 0.5,        -- seconds of a still mouse, no cast and no warning
   moving_speed = 60,  -- pixels per second that count as moving
   fade = 0.15,        -- seconds to fade down or up
