@@ -1,0 +1,136 @@
+-- Less at the mouse while your eyes are busy (Config.lua, attention).
+-- What the PadKeys addons draw at the mouse comes in three kinds:
+-- - warnings, to act on now: a missing or running-out buff, heavy damage,
+--   a boss ability, low health or mana (lit potions, the pet heal);
+-- - info, to glance at when calm: tracked buffs, totems, ready big
+--   cooldowns, debuffs, the health and mana arcs;
+-- - flashes, which fade by themselves: ready and not ready, combat text.
+--
+-- Info dims to `dimmed` while the mouse moves or you cast, and while a
+-- warning is up; it comes back `still` seconds after the last of them.
+-- Warnings and flashes never dim.
+--
+-- An info piece hands its frame to ns.attend. Only that frame's alpha is
+-- set, a plain number; a secret alpha on a frame inside it (a health
+-- curve) is multiplied in by the client, never by addon code. A
+-- Blizzard frame keeps the alpha Blizzard gives it, times ours.
+--
+-- Health and mana are secret in combat, so their warnings can't dim the
+-- info: only plain warnings (ns.warn, the hit times) do.
+
+local ns = PadKeys
+local c = ns.config.attention
+if not (c and c.enabled) then
+  ns.attend = function() end
+  ns.warn = function() end
+  return
+end
+
+local function is_secret(v)
+  return issecretvalue and issecretvalue(v)
+end
+
+local function editing()
+  return EditModeManagerFrame and EditModeManagerFrame.IsEditModeActive and
+         EditModeManagerFrame:IsEditModeActive()
+end
+
+-- --- Warnings ---------------------------------------------------------------
+
+local warnings = {}
+
+-- A plain warning by name ("missing", "boss"), on or off.
+function ns.warn(name, on)
+  warnings[name] = on and true or nil
+end
+
+local function warning_up(now)
+  return next(warnings) ~= nil or
+         (ns.player_hit_until or 0) > now or (ns.pet_hit_until or 0) > now
+end
+
+-- --- Frames -----------------------------------------------------------------
+
+-- frames[frame] = Blizzard's own alpha for it, or 1 for one of ours;
+-- set_alpha[frame] = the widget's own SetAlpha (Blizzard may replace the
+-- frame's method, and nothing is stored on Blizzard's frames).
+local frames, set_alpha = {}, {}
+local level = 1
+local applying = false
+
+local function apply(frame)
+  local base = frames[frame]
+  applying = true
+  pcall(set_alpha[frame], frame, base * level)
+  applying = false
+end
+
+-- An info frame, dimmed with the rest. blizzard: a Blizzard frame, whose
+-- own SetAlpha calls are kept as its base.
+function ns.attend(frame, blizzard)
+  if not frame or frames[frame] then
+    return
+  end
+  set_alpha[frame] = getmetatable(frame).__index.SetAlpha
+  frames[frame] = blizzard and frame:GetAlpha() or 1
+  if blizzard then
+    hooksecurefunc(frame, "SetAlpha", function(self, alpha)
+      if applying or alpha == nil or is_secret(alpha) then
+        return
+      end
+      frames[self] = alpha
+      apply(self)
+    end)
+  end
+  apply(frame)
+end
+
+-- --- Driver -----------------------------------------------------------------
+
+local casting = false
+local busy_until = 0
+local last_x, last_y
+
+local driver = CreateFrame("Frame")
+for _, event in ipairs({
+  "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_STOP",
+  "UNIT_SPELLCAST_CHANNEL_START", "UNIT_SPELLCAST_CHANNEL_STOP",
+}) do
+  driver:RegisterUnitEvent(event, "player")
+end
+driver:SetScript("OnEvent", function(_, event)
+  casting = event == "UNIT_SPELLCAST_START" or
+            event == "UNIT_SPELLCAST_CHANNEL_START"
+end)
+
+local fade_speed = 1 / (c.fade or 0.15)
+
+driver:SetScript("OnUpdate", function(_, elapsed)
+  local now = GetTime()
+  local x, y = GetCursorPosition()
+  if last_x and elapsed > 0 then
+    local scale = UIParent:GetEffectiveScale()
+    local speed = math.sqrt((x - last_x) ^ 2 + (y - last_y) ^ 2) / scale / elapsed
+    if speed > (c.moving_speed or 60) then
+      busy_until = now + (c.still or 0.5)
+    end
+  end
+  last_x, last_y = x, y
+  if casting then
+    busy_until = now + (c.still or 0.5)
+  end
+
+  local target = 1
+  if not editing() and (busy_until > now or warning_up(now)) then
+    target = c.dimmed or 0.25
+  end
+  if level == target then
+    return
+  end
+  local step = elapsed * fade_speed
+  level = target > level and math.min(target, level + step) or
+          math.max(target, level - step)
+  for frame in pairs(frames) do
+    apply(frame)
+  end
+end)

@@ -76,6 +76,7 @@ local column = CreateFrame("Frame", nil, readout)
 column:SetSize(size, size)
 column:SetPoint("LEFT", readout, "CENTER", b.x or 92, b.y or 0)
 column:EnableMouse(false)
+ns.attend(column) -- info: dims while the mouse moves (PadKeys Attention.lua)
 
 local icons = {}
 for i = 1, b.max or 4 do

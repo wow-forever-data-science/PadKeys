@@ -707,7 +707,9 @@ of the size it had; holding G covers it while the wheel is open:
   (`missing`). Buffs are secret in combat, so what is on you is read as
   combat starts and followed by your own casts (casting another aspect
   replaces the hawk; Judgement or 30 s ends a seal); out of combat the
-  buff bar shows the hawk, click to cast;
+  buff bar shows the hawk, click to cast. A seal's last 5 seconds show
+  too, with a pulsing amber frame (`expiring`). An aspect has no time, so
+  it is only ever missing;
 - your **tracked buffs**, above right: Blizzard's Cooldown Manager buff
   icons ("Tracked Buffs") follow the pointer, each while the buff is on
   you, with its time left. Pick them in the Cooldown Manager's options
@@ -734,6 +736,25 @@ dungeons on Forever fill Blizzard's encounter timeline isn't known yet:
 if Blizzard's own timeline never shows in a boss fight, the boss rows
 won't either. Sizes, places and switches are in
 `PadKeys_Readout/Config.lua`.
+
+### Less at the mouse while your eyes are busy
+
+Three kinds of things show at the mouse:
+
+| Kind | What | Dims |
+|---|---|---|
+| Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
+| Info | tracked buffs, totems, ready big cooldowns, debuffs, health and mana arcs | to 25% |
+| Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
+
+- Info dims while the mouse moves or you cast, and while a warning is up
+- It comes back 0.5 s after the last of them (a still mouse, no cast, no warning)
+- Only plain warnings dim it: a missing or running-out buff, heavy damage
+  (3 s), a boss ability. Low health or mana is secret in combat, so it
+  can't
+- Not while Edit Mode is open
+- `attention` in `PadKeys/Config.lua`: `dimmed`, `still`, `moving_speed`,
+  `fade`, `enabled = false` to turn it off
 
 ## Targeting (works in combat)
 
@@ -1648,6 +1669,18 @@ is loaded.
     from a city, without Well Fed: one of them shows red on the buff
     bar. Click it: you eat. Carry a food Consumabuddy lists for you
     too: only that one shows.
+87. **Info dims while busy**: in combat with tracked buffs, debuffs and
+    a ready big cooldown at the mouse, sweep the mouse: they drop to a
+    quarter; hold still: back to full after half a second. Cast a 2 s
+    spell with the mouse still: dimmed until the cast ends, then back.
+    The pointer dot, cast ring and lit G wheel icons stay full. Open Edit
+    Mode: nothing dims. If tracked buffs or debuffs never dim, or stay
+    dim, send
+    `/run print(BuffIconCooldownViewer:GetAlpha(), DebuffFrame:GetAlpha())`.
+88. **Seal running out**: as a paladin in combat, cast a seal and wait:
+    25 s later its icon shows above the mouse with a pulsing amber frame,
+    and the info around it dims; at 30 s the frame turns red (missing).
+    Cast a seal: it goes and the info comes back.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

@@ -120,6 +120,20 @@ ns.modules = {
 -- left, clear of the arrow. Edit, then /reload.
 ns.config.cursor_offset = { x = 0, y = 0 }
 
+-- Less at the mouse while your eyes are busy (Attention.lua). The info
+-- there (tracked buffs, totems, ready big cooldowns, debuffs, the health
+-- and mana arcs) dims while the mouse moves or you cast, and while a
+-- warning is up (a missing or running-out buff, heavy damage, a boss
+-- ability); `still` seconds after the last of them it comes back.
+-- Warnings and the ready / not ready flashes never dim.
+ns.config.attention = {
+  enabled = true,
+  dimmed = 0.25,      -- the info's alpha while dimmed
+  still = 0.5,        -- seconds of a still mouse, no cast and no warning
+  moving_speed = 60,  -- pixels per second that count as moving
+  fade = 0.15,        -- seconds to fade down or up
+}
+
 -- Your role, for the group frame layouts (PadKeys_Fade) and the
 -- consumables on the buff bar (PadKeys_Combat): "auto" is the role you
 -- hold in the group, else your talents (most points in Holy, Discipline

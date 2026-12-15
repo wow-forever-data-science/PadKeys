@@ -164,6 +164,7 @@ local function show_boss_event(id)
   row.event = id
   row.since = GetTime()
   row:Show()
+  ns.warn("boss", true)
 end
 
 local function remove_boss_event(id)
@@ -174,6 +175,11 @@ local function remove_boss_event(id)
       row:Hide()
     end
   end
+  local any = false
+  for _, row in ipairs(boss_rows) do
+    any = any or row.event ~= nil
+  end
+  ns.warn("boss", any)
 end
 
 -- --- Driver -----------------------------------------------------------------

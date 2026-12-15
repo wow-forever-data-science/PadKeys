@@ -266,7 +266,8 @@ ns.config.readout = {
   -- to have, `group` the buffs that replace each other (any rank). `any`:
   -- any of the group will do, and the icon is the one you cast last
   -- (`spell` until then). `lasts`: seconds the buff lasts after your cast;
-  -- `ends_on`: spells whose cast uses it up. Buffs
+  -- `ends_on`: spells whose cast uses it up. `expiring`: its last seconds
+  -- show too, with a pulsing amber frame (a buff with a time). Buffs
   -- are secret in combat: what is on you is read as combat starts and
   -- followed by your own casts. Out of combat the buff bar shows it.
   missing = {
@@ -287,6 +288,7 @@ ns.config.readout = {
                          -- the Crusader, Light, Wisdom, Justice, Command
         any = true,
         lasts = 30,
+        expiring = 5,    -- an amber frame for its last 5 seconds
         ends_on = { 20271 },  -- Judgement
       },
     },
