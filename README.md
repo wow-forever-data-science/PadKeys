@@ -444,7 +444,7 @@ combat (`fade_in`).
 - **Click** an icon to fix it: a group buff you cast goes on whoever needs
   it first (click again for the next), your own buff on you, a consumable
   is used, a sharpening stone or oil goes on your first weapon without
-  one that it fits (main hand, then off hand, named in the label;
+  one that it fits (a shaman's imbue stays beside it) (main hand, then off hand, named in the label;
   sharpening stones on blades, weightstones on blunt weapons), a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
@@ -1686,6 +1686,11 @@ is loaded.
     mana oil in your bags, out of combat: the oil shows on the buff bar,
     no imbue icon. Respec to Enhancement: the imbue shows again. If the
     imbue still shows, send `/run print(PadKeys.talent_tree())`.
+90. **Oil beside Windfury**: as an Enhancement shaman with Windfury on
+    the main hand and an oil or stone for you in your bags, out of combat:
+    the oil still shows, and using it keeps Windfury. Oil on, Windfury
+    off: the imbue shows. If one hides the other, send
+    `/run for _,e in pairs(C_Item.GetWeaponEnchantInfo(0)) do print(e.enchantType, e.timeLeft) end`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
