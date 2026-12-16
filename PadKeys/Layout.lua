@@ -8,8 +8,32 @@
 -- login applies the layout again if anything changed one of them (a
 -- wow-settings apply of older bindings, a changed Config.lua). After
 -- /padkeys restore nothing is applied until the next /padkeys apply.
+--
+-- /padkeys save keeps your own bindings of these keys, made in the game's
+-- Key Bindings, for your class and talent tree (the tab with the most
+-- points): that layout then wins over Config.lua, and changing tree
+-- switches to the other tree's. /padkeys reset drops it again.
 
 local _, ns = ...
+
+-- Your class and talent tree ("SHAMAN:1"), and a name for it ("Shaman
+-- Elemental"). Before the first point: tree 0, the class alone.
+local function spec()
+  local class_name, class = UnitClass("player")
+  local tree = ns.talent_tree() or 0
+  local tree_name
+  if tree > 0 then
+    local ok, a, b = pcall(GetTalentTabInfo, tree)
+    tree_name = ok and (type(a) == "string" and a or b) or nil
+  end
+  return class .. ":" .. tree,
+         tree_name and class_name .. " " .. tree_name or class_name
+end
+
+-- This spec's saved bindings: key -> action ("" unbinds), or nil.
+local function saved_layout()
+  return ns.db.layouts and ns.db.layouts[(spec())]
+end
 
 -- One row per key: the action it gets (false unbinds) and what it has now.
 -- Keys an earlier apply took for an addon that is no longer loaded get
@@ -17,7 +41,11 @@ local _, ns = ...
 -- addon leaves no dead keys.
 local function planned_changes()
   local rows = {}
+  local own = saved_layout() or {}
   for key, action in pairs(ns.config.bindings) do
+    if own[key] ~= nil then
+      action = own[key] ~= "" and own[key] or false
+    end
     rows[#rows + 1] = { key = key, action = action, old = GetBindingAction(key) }
   end
   for key, saved in pairs(ns.db.keys or {}) do
@@ -77,8 +105,55 @@ function ns.apply_layout(quiet)
     end
   end
   SaveBindings(GetCurrentBindingSet())
-  ns.say(quiet and "keys were out of date; layout applied again." or
-         "layout applied. /padkeys restore undoes it.")
+  local _, name = spec()
+  if quiet and saved_layout() then
+    ns.say(format("keys set to your %s layout.", name))
+  else
+    ns.say(quiet and "keys were out of date; layout applied again." or
+           "layout applied. /padkeys restore undoes it.")
+  end
+end
+
+-- Your bindings of PadKeys' keys as they are now, where they differ from
+-- Config.lua, become this spec's layout.
+function ns.save_layout()
+  local id, name = spec()
+  local own, changed = {}, {}
+  for key, action in pairs(ns.config.bindings) do
+    local now = GetBindingAction(key)
+    if now ~= (action or "") then
+      own[key] = now
+      changed[#changed + 1] = key
+    end
+  end
+  ns.db.layouts = ns.db.layouts or {}
+  ns.db.layouts[id] = #changed > 0 and own or nil
+  if #changed == 0 then
+    ns.say(format("your keys match Config.lua; nothing saved for %s.", name))
+    return
+  end
+  table.sort(changed)
+  for _, key in ipairs(changed) do
+    ns.say(format("%s: %s", key, own[key] ~= "" and own[key] or "(unbound)"))
+  end
+  ns.say(format("saved as your %s layout. /padkeys reset drops it.", name))
+end
+
+-- Drop this spec's layout and go back to Config.lua.
+function ns.reset_layout()
+  if blocked() then
+    return
+  end
+  local id, name = spec()
+  if not (ns.db.layouts and ns.db.layouts[id]) then
+    ns.say(format("no saved layout for %s.", name))
+    return
+  end
+  ns.db.layouts[id] = nil
+  ns.say(format("%s layout dropped; back to Config.lua.", name))
+  if ns.db.keys then
+    ns.apply_layout()
+  end
 end
 
 function ns.restore_layout()
@@ -103,12 +178,37 @@ function ns.restore_layout()
 end
 
 -- The client loads the saved bindings around login, so this waits a moment.
-local sync = CreateFrame("Frame")
-sync:RegisterEvent("PLAYER_LOGIN")
-sync:SetScript("OnEvent", function()
+-- Moving to another talent tree switches to its layout; several talent
+-- events come at once, and a switch held back by combat runs as it ends.
+-- Nothing else re-applies, so a rebind stays until the next login or
+-- /padkeys save.
+local last_spec, waiting
+local function sync_soon()
+  if waiting then
+    return
+  end
+  waiting = true
   C_Timer.After(1, function()
-    if ns.db.keys and not InCombatLockdown() and out_of_date() then
+    waiting = false
+    if InCombatLockdown() then
+      return -- PLAYER_REGEN_ENABLED tries again
+    end
+    last_spec = spec()
+    if ns.db.keys and out_of_date() then
       ns.apply_layout(true)
     end
   end)
+end
+
+local sync = CreateFrame("Frame")
+for _, event in ipairs({
+  "PLAYER_LOGIN", "CHARACTER_POINTS_CHANGED", "PLAYER_TALENT_UPDATE",
+  "ACTIVE_TALENT_GROUP_CHANGED", "PLAYER_REGEN_ENABLED",
+}) do
+  pcall(sync.RegisterEvent, sync, event)
+end
+sync:SetScript("OnEvent", function(_, event)
+  if event == "PLAYER_LOGIN" or (last_spec and spec() ~= last_spec) then
+    sync_soon()
+  end
 end)
