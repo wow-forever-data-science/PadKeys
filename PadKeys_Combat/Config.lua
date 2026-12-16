@@ -61,7 +61,8 @@ ns.config.combat.buffs = {
   hide_resting = true,
   -- Buffs to leave out: fortitude, mark, intellect, spirit, blessing,
   -- mage_armor, demon_armor, inner_fire, omen, thorns, trueshot, poisons,
-  -- lightning_shield, imbue.
+  -- lightning_shield, imbue (Enhancement shamans only; Elemental and
+  -- Restoration get an oil from the consumables instead).
   -- e.g. ignore = { spirit = true },
   ignore = {},
   -- Consumables in your bags whose buff you don't have (elixirs, flasks,

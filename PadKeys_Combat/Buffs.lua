@@ -13,7 +13,7 @@
 --   it (or has under 5 minutes left), by name;
 -- - your own class buffs (mage and warlock armor, Inner Fire, Omen of
 --   Clarity, Thorns, Trueshot Aura, Aspect of the Hawk, Lightning Shield) and, for rogues and shamans,
---   poisons or an imbue on your weapons;
+--   poisons or (Enhancement) an imbue on your weapons;
 -- - consumables in your bags whose buff you don't have: elixirs, flasks,
 --   scrolls, food that makes you Well Fed, and sharpening stones or oils
 --   while your main or off hand weapon has no enchant (main hand first).
@@ -43,7 +43,9 @@ local MANA = {
 -- classes with mana; `own_only`: only when you know it (a talent nobody
 -- else can be seen to have); `per_caster`: one each from every caster in
 -- the group (blessings). `class`: a buff of your own, shown when you know
--- it. `weapon`: weapon enchants (rogue poisons, shaman imbues). `warn_at`:
+-- it. `weapon`: weapon enchants (rogue poisons, shaman imbues). `tree`:
+-- only while that talent tab has the most points (before the first point,
+-- that tab is assumed). `warn_at`:
 -- seconds left under which it shows, for buffs shorter than the usual. Turn one off with
 -- `ignore` in Config.lua.
 local BUFFS = {
@@ -63,8 +65,9 @@ local BUFFS = {
   { key = "aspect_hawk", class = "HUNTER", spells = { 13165 } },
   { key = "poisons", class = "ROGUE", weapon = true, spells = { 2842 } },
   { key = "lightning_shield", class = "SHAMAN", spells = { 324 } },
-  -- Rockbiter lasts 5 minutes, so it warns under 1 minute.
-  { key = "imbue", class = "SHAMAN", weapon = true, label = "Imbue", warn_at = 60,
+  -- Rockbiter lasts 5 minutes, so it warns under 1 minute. Enhancement
+  -- only: an Elemental or Restoration shaman gets an oil instead.
+  { key = "imbue", class = "SHAMAN", weapon = true, tree = 2, label = "Imbue", warn_at = 60,
     spells = { 8017, 8024, 8033, 8232 } },                      -- Rockbiter, Flametongue, Frostbrand, Windfury
 }
 
@@ -420,7 +423,8 @@ local function bare_weapon_slot(subclasses)
 end
 
 local function weapon_rows(buff, my_class, rows)
-  if buff.class ~= my_class or not knows_any(buff) then
+  if buff.class ~= my_class or not knows_any(buff) or
+     (buff.tree and (ns.talent_tree() or buff.tree) ~= buff.tree) then
     return
   end
   for _, slot in ipairs(SLOTS) do
