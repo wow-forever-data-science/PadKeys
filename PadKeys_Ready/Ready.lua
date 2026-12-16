@@ -139,6 +139,8 @@ end
 -- to start, usable = last usable flag (reactive ones only).
 local state = {}
 local on_gcd = {}
+-- The longest global cooldown, in seconds.
+local GCD = 1.5
 
 local function read_gcd()
   for action = 1, MAX_ACTION_SLOT do
@@ -168,6 +170,11 @@ local function scan()
         local cd = ab.GetActionCooldown(action)
         local cooling = ns.cooling(cd, on_gcd[action])
         local lname = name:lower()
+        -- A cooldown past the global cooldown's length: a global cooldown
+        -- seen as a cooldown for a moment (spamming another spell) never
+        -- gets there, so it doesn't flash a reactive ability.
+        local long_cooling = cooling and s.cooling_since ~= nil and
+                             now - s.cooling_since >= GCD
 
         -- A cooldown that ends after lasting long enough.
         if cooling then
@@ -185,7 +192,7 @@ local function scan()
         -- energy counts as lit, so a resource coming back doesn't flash it.
         if REACTIVE[lname] then
           local usable, no_mana = ab.IsUsableAction(action)
-          usable = (usable or no_mana) and not cooling or false
+          usable = (usable or no_mana) and not long_cooling or false
           if usable and s.usable == false and fighting() then
             ready = action
           end

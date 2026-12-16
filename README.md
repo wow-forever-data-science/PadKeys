@@ -1691,6 +1691,12 @@ is loaded.
     the oil still shows, and using it keeps Windfury. Oil on, Windfury
     off: the imbue shows. If one hides the other, send
     `/run for _,e in pairs(C_Item.GetWeaponEnchantInfo(0)) do print(e.enchantType, e.timeLeft) end`.
+91. **No Fire Nova flash while casting**: as a shaman with a fire totem
+    down and Fire Nova ready, spam Lightning Bolt on a mob: Fire Nova
+    never flashes. Cast Fire Nova, keep casting bolts: it flashes once,
+    when its cooldown ends. If it still flashes with the bolts, send
+    `/run local c=C_ActionBar.GetActionCooldown(SLOT) print(c.isActive, c.isOnGCD, C_ActionBar.IsUsableAction(SLOT))`
+    with Fire Nova's action slot, run during a bolt.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
