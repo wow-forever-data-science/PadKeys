@@ -50,7 +50,7 @@ One owner per setting, so this repo and `wow-settings` never undo each other.
 
 | Setting | Owner | Other repo |
 |---|---|---|
-| Bindings of PadKeys' keys (`Config.lua`, saved in `PadKeysDB.keys`) | PadKeys | `wow-settings` leaves them out of snapshot and apply |
+| Bindings of PadKeys' keys (`Config.lua`, or your `/padkeys save` layout per class and talent tree in `PadKeysDB.layouts`; old keys in `PadKeysDB.keys`) | PadKeys | `wow-settings` leaves them out of snapshot and apply |
 | All other key bindings | `wow-settings` | PadKeys does not bind them |
 | CVars, incl. soft targeting | `wow-settings` (incl. its `WowSettings` addon for CVars the client does not save) | PadKeys sets no CVars |
 | Edit Mode layouts (their contents) | `wow-settings` | PadKeys never edits a layout |

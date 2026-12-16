@@ -126,6 +126,13 @@ keyboard with each layer's keys. It's also published at
    `wow-settings` apply of older bindings), so `Config.lua` stays the
    source of truth. After `/padkeys restore` this stops until the next
    apply.
+   - **Your own keys per spec**: rebind any of PadKeys' keys in the game's
+     Key Bindings, then `/padkeys save`. Those bindings become the layout
+     for your class and talent tree (the one with the most points, e.g.
+     Shaman Elemental) and win over `Config.lua`. Moving to another tree
+     switches to its saved layout, or to `Config.lua` without one.
+     `/padkeys reset` drops this tree's layout. A rebind you don't save is
+     undone at the next login.
 5. Check that **Action Bars 2, 3, 4 and 5** are on (Options or Edit Mode;
    `wow-settings` turns them on). The Cmd, Shift, Ctrl and Option layers
    fire those bars, so their buttons must exist. Only the first four
@@ -135,7 +142,7 @@ keyboard with each layer's keys. It's also published at
    WoW the macOS permission it asks for. Otherwise Cmd+Q (Action Bar 2,
    slot 5) **quits the game**, and other Cmd shortcuts go to macOS.
 
-Commands: `/padkeys preview`, `apply`, `restore`, `cursor`, `map`, `bar`,
+Commands: `/padkeys preview`, `apply`, `restore`, `save`, `reset`, `cursor`, `map`, `bar`,
 `fade`, `status` (which PadKeys addons are loaded).
 Each addon has its own `Config.lua` with its keys and settings: edit it,
 `/reload` and `/padkeys apply`. On Windows, set `MOD = "ALT-"` at the top
@@ -1697,6 +1704,14 @@ is loaded.
     when its cooldown ends. If it still flashes with the bolts, send
     `/run local c=C_ActionBar.GetActionCooldown(SLOT) print(c.isActive, c.isOnGCD, C_ActionBar.IsUsableAction(SLOT))`
     with Fire Nova's action slot, run during a bolt.
+92. **Keys saved per spec**: as an Elemental shaman, rebind a PadKeys
+    key in Key Bindings (e.g. Cmd+R to another action), then
+    `/padkeys save`: chat lists the key and says "saved as your Shaman
+    Elemental layout". `/reload`: the key keeps your binding. Move most
+    points into Enhancement: chat says the keys were set, the key is back
+    to `Config.lua`'s. Back to Elemental: your binding returns.
+    `/padkeys reset`: back to `Config.lua`. If a step fails, send
+    `/run print(PadKeys.talent_tree(), GetBindingAction("META-R"))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

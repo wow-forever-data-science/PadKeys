@@ -42,6 +42,8 @@ local HELP = {
   "/padkeys preview - list the key changes /padkeys apply would make",
   "/padkeys apply - set the key layout from Config.lua",
   "/padkeys restore - put back the keys you had before",
+  "/padkeys save - keep your own bindings of PadKeys' keys for this class and talent tree",
+  "/padkeys reset - drop this class and talent tree's saved keys",
   "/padkeys cursor - toggle the keyboard UI cursor (PadKeys_Cursor)",
   "/padkeys map - show the key map",
   "/padkeys bar - unlock / lock the bar to drag it; bar reset (PadKeys_Bar)",
@@ -71,6 +73,10 @@ SlashCmdList.PADKEYS = function(msg)
     ns.apply_layout()
   elseif cmd == "restore" then
     ns.restore_layout()
+  elseif cmd == "save" then
+    ns.save_layout()
+  elseif cmd == "reset" then
+    ns.reset_layout()
   elseif cmd == "cursor" then
     if ns.toggle_cursor then
       ns.toggle_cursor()
