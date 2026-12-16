@@ -1681,6 +1681,11 @@ is loaded.
     25 s later its icon shows above the mouse with a pulsing amber frame,
     and the info around it dims; at 30 s the frame turns red (missing).
     Cast a seal: it goes and the info comes back.
+89. **Oil, not imbue, off Enhancement**: as a shaman with most talent
+    points in Elemental or Restoration, a bare main hand and a wizard or
+    mana oil in your bags, out of combat: the oil shows on the buff bar,
+    no imbue icon. Respec to Enhancement: the imbue shows again. If the
+    imbue still shows, send `/run print(PadKeys.talent_tree())`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
