@@ -12,13 +12,15 @@
 -- /padkeys save keeps your own bindings of these keys, made in the game's
 -- Key Bindings, for your class and talent tree (the tab with the most
 -- points): that layout then wins over Config.lua, and changing tree
--- switches to the other tree's. /padkeys reset drops it again.
+-- switches to the other tree's. /padkeys reset drops it again. Other
+-- PadKeys addons save their part too (ns.layout_parts): PadKeys_Radial
+-- the spells on the slots it fills.
 
 local _, ns = ...
 
 -- Your class and talent tree ("SHAMAN:1"), and a name for it ("Shaman
 -- Elemental"). Before the first point: tree 0, the class alone.
-local function spec()
+function ns.spec()
   local class_name, class = UnitClass("player")
   local tree = ns.talent_tree() or 0
   local tree_name
@@ -29,6 +31,12 @@ local function spec()
   return class .. ":" .. tree,
          tree_name and class_name .. " " .. tree_name or class_name
 end
+
+local spec = ns.spec
+
+-- More to save with /padkeys save, from other PadKeys addons: each
+-- { save = function(id) -> lines saved, reset = function(id) -> bool }.
+ns.layout_parts = {}
 
 -- This spec's saved bindings: key -> action ("" unbinds), or nil.
 local function saved_layout()
@@ -128,13 +136,22 @@ function ns.save_layout()
   end
   ns.db.layouts = ns.db.layouts or {}
   ns.db.layouts[id] = #changed > 0 and own or nil
-  if #changed == 0 then
-    ns.say(format("your keys match Config.lua; nothing saved for %s.", name))
+  table.sort(changed)
+  local lines = {}
+  for _, key in ipairs(changed) do
+    lines[#lines + 1] = format("%s: %s", key, own[key] ~= "" and own[key] or "(unbound)")
+  end
+  for _, part in ipairs(ns.layout_parts) do
+    for _, line in ipairs(part.save(id)) do
+      lines[#lines + 1] = line
+    end
+  end
+  if #lines == 0 then
+    ns.say(format("your keys and bars match the Config.lua files; nothing saved for %s.", name))
     return
   end
-  table.sort(changed)
-  for _, key in ipairs(changed) do
-    ns.say(format("%s: %s", key, own[key] ~= "" and own[key] or "(unbound)"))
+  for _, line in ipairs(lines) do
+    ns.say(line)
   end
   ns.say(format("saved as your %s layout. /padkeys reset drops it.", name))
 end
@@ -145,11 +162,17 @@ function ns.reset_layout()
     return
   end
   local id, name = spec()
-  if not (ns.db.layouts and ns.db.layouts[id]) then
+  local had = ns.db.layouts and ns.db.layouts[id] ~= nil
+  for _, part in ipairs(ns.layout_parts) do
+    had = part.reset(id) or had
+  end
+  if not had then
     ns.say(format("no saved layout for %s.", name))
     return
   end
-  ns.db.layouts[id] = nil
+  if ns.db.layouts then
+    ns.db.layouts[id] = nil
+  end
   ns.say(format("%s layout dropped; back to Config.lua.", name))
   if ns.db.keys then
     ns.apply_layout()

@@ -133,6 +133,11 @@ keyboard with each layer's keys. It's also published at
      switches to its saved layout, or to `Config.lua` without one.
      `/padkeys reset` drops this tree's layout. A rebind you don't save is
      undone at the next login.
+   - **Your own spells on the placed slots**: PadKeys_Radial puts spells
+     on some slots (a shaman's totems on Bar 8 and Bar 4 slots 1-4). Drag
+     another spell onto one, or clear it, then `/padkeys save`: that slot
+     keeps your spell (or is left alone) for this class and talent tree.
+     Unsaved, it is placed back at the next login.
 5. Check that **Action Bars 2, 3, 4 and 5** are on (Options or Edit Mode;
    `wow-settings` turns them on). The Cmd, Shift, Ctrl and Option layers
    fire those bars, so their buttons must exist. Only the first four
@@ -1712,6 +1717,13 @@ is loaded.
     to `Config.lua`'s. Back to Elemental: your binding returns.
     `/padkeys reset`: back to `Config.lua`. If a step fails, send
     `/run print(PadKeys.talent_tree(), GetBindingAction("META-R"))`.
+93. **Placed spells saved per spec**: as an Elemental shaman, swap
+    Earthbind (Bar 4 slot 1, Ctrl+Q) with another spell, then
+    `/padkeys save`: chat lists "Bar 4 slot 1: ... (was Earthbind
+    Totem)". `/reload`: no "placed Earthbind Totem" line, your spell
+    stays. `/padkeys reset`: Earthbind goes back on slot 1. If it is
+    placed back anyway, send
+    `/run print(PadKeys.spec(), GetActionInfo(25))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

@@ -95,6 +95,9 @@ ns.config.radial = {
   -- are skipped; a slot that holds its spell is left alone; anything else
   -- on a listed slot is replaced. Out of combat only. Unlisted slots are
   -- yours to fill by hand. {} for a class (or no entry) places nothing.
+  -- To change a listed slot in game: drag your spell onto it (or clear
+  -- it), then /padkeys save; kept per class and talent tree, and
+  -- /padkeys reset drops it.
   place = {
     SHAMAN = {
       -- Cmd+G (Action Bar 8). Slots 1-8 go E, NE, N, NW, W, SW, S, SE;
