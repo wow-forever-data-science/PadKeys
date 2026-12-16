@@ -367,13 +367,18 @@ local function is_weapon(item)
   return class_id == 2
 end
 
+-- Enchant types (Enum.ItemEnchantType): a shaman's imbue sits beside a
+-- stone or oil on the same weapon, so each is looked for on its own.
+local TEMPORARY, IMBUE = 2, 3
+
 -- Seconds of enchant left on the weapon slot, or nil if none; false if
--- it can't be read.
-local function enchant_left(slot)
+-- it can't be read. `kind`: only that enchant type (nil: any).
+local function enchant_left(slot, kind)
   local ok, left = pcall(function()
     if C_Item and C_Item.GetWeaponEnchantInfo then
       for _, enchant in pairs(C_Item.GetWeaponEnchantInfo(slot.slot) or {}) do
-        if enchant.hasEnchant then
+        if enchant.hasEnchant and
+           (not kind or not enchant.enchantType or enchant.enchantType == kind) then
           return (enchant.timeLeft or 0) / 1000
         end
       end
@@ -411,11 +416,12 @@ local function weapon_fits(item, subclasses)
 end
 
 -- The first weapon without a temporary enchant that `subclasses` fits
--- (sharpening stones on blades, weightstones on blunt weapons).
+-- (sharpening stones on blades, weightstones on blunt weapons). A
+-- shaman's imbue doesn't count: an oil goes on beside it.
 local function bare_weapon_slot(subclasses)
   for _, slot in ipairs(SLOTS) do
     local item = GetInventoryItemID("player", slot.inv)
-    if is_weapon(item) and enchant_left(slot) == nil and
+    if is_weapon(item) and enchant_left(slot, TEMPORARY) == nil and
        weapon_fits(item, subclasses) then
       return slot
     end
@@ -430,7 +436,7 @@ local function weapon_rows(buff, my_class, rows)
   for _, slot in ipairs(SLOTS) do
     local item = GetInventoryItemID("player", slot.inv)
     if is_weapon(item) then
-      local left = enchant_left(slot)
+      local left = enchant_left(slot, my_class == "SHAMAN" and IMBUE or nil)
       if left ~= false and low(left, buff.warn_at) then
         local click
         if my_class == "ROGUE" then
@@ -1530,7 +1536,7 @@ SlashCmdList.PADKEYSSTONES = function()
     end
     ns.say(format("%s: item %s, class %s, subclass %s, enchant %s", slot.name,
                   tostring(item), tostring(class_id), tostring(subclass_id),
-                  tostring(enchant_left(slot))))
+                  tostring(enchant_left(slot, TEMPORARY))))
   end
   local data = cfg.stat_values ~= false and consumable_data()
   local profile = data and stat_profile(data)
