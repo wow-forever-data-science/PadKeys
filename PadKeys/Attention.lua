@@ -1,14 +1,15 @@
 -- Less at the mouse while your eyes are busy (Config.lua, attention).
--- What the PadKeys addons draw at the mouse comes in three kinds:
+-- What the PadKeys addons draw at the mouse comes in four kinds:
 -- - warnings, to act on now: a missing or running-out buff, heavy damage,
 --   a boss ability, low health or mana (lit potions, the pet heal);
--- - info, to glance at when calm: tracked buffs, totems, ready big
---   cooldowns, debuffs, the health and mana arcs;
--- - flashes, which fade by themselves: ready and not ready, combat text.
+-- - info, to glance at when calm: totems, ready big cooldowns, debuffs,
+--   the health and mana arcs;
+-- - flashes, which fade by themselves: ready and not ready, combat text;
+-- - your tracked buffs, always shown (PadKeys_Readout Dock.lua).
 --
 -- Info dims to `dimmed` while the mouse moves or you cast, and while a
 -- warning is up; it comes back `still` seconds after the last of them.
--- Warnings and flashes never dim.
+-- Warnings, flashes and tracked buffs never dim.
 --
 -- An info piece hands its frame to ns.attend. Only that frame's alpha is
 -- set, a plain number; a secret alpha on a frame inside it (a health

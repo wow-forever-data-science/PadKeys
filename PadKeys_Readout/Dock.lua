@@ -141,12 +141,12 @@ local function dock_frame(frame, point, x, y, scale)
   }
 end
 
--- Both are info: they dim while the mouse moves (PadKeys Attention.lua),
--- times the alpha Blizzard gives them.
+-- Your tracked buffs always show, also while the mouse moves or you
+-- cast. Debuffs are info: they dim then (PadKeys Attention.lua), times
+-- the alpha Blizzard gives them.
 if c.buffs and BuffIconCooldownViewer then
   dock_frame(BuffIconCooldownViewer, c.buffs_point or "BOTTOMLEFT",
              c.buffs_x or 62, c.buffs_y or 62, c.buffs_scale or 0.6)
-  ns.attend(BuffIconCooldownViewer, true)
 end
 if c.debuffs and DebuffFrame then
   dock_frame(DebuffFrame, c.debuffs_point or "RIGHT",
