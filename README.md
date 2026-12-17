@@ -751,13 +751,14 @@ won't either. Sizes, places and switches are in
 
 ### Less at the mouse while your eyes are busy
 
-Three kinds of things show at the mouse:
+Four kinds of things show at the mouse:
 
 | Kind | What | Dims |
 |---|---|---|
 | Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
-| Info | tracked buffs, totems, ready big cooldowns, debuffs, health and mana arcs | to 5% |
+| Info | totems, ready big cooldowns, debuffs, health and mana arcs | to 5% |
 | Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
+| Self buffs | tracked buffs | never |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
 - It comes back 0.5 s after the last of them (a still mouse, no cast, no warning)
@@ -1682,12 +1683,12 @@ is loaded.
     bar. Click it: you eat. Carry a food Consumabuddy lists for you
     too: only that one shows.
 87. **Info dims while busy**: in combat with tracked buffs, debuffs and
-    a ready big cooldown at the mouse, sweep the mouse: they all but
-    vanish (5%); hold still: back to full after half a second. Cast a 2 s
-    spell with the mouse still: dimmed until the cast ends, then back.
-    The pointer dot, cast ring and lit G wheel icons stay full. Open Edit
-    Mode: nothing dims. If tracked buffs or debuffs never dim, or stay
-    dim, send
+    a ready big cooldown at the mouse, sweep the mouse: debuffs and the
+    cooldown all but vanish (5%); hold still: back to full after half a
+    second. Cast a 2 s spell with the mouse still: dimmed until the cast
+    ends, then back. The tracked buffs, pointer dot, cast ring and lit G
+    wheel icons stay full throughout. Open Edit Mode: nothing dims. If
+    tracked buffs dim, or debuffs never dim or stay dim, send
     `/run print(BuffIconCooldownViewer:GetAlpha(), DebuffFrame:GetAlpha())`.
 88. **Seal running out**: as a paladin in combat, cast a seal and wait:
     25 s later its icon shows above the mouse with a pulsing amber frame,
