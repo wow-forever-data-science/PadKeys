@@ -943,7 +943,9 @@ show), a mana spell on slot 6 (south-west: Evocation, Innervate, Life
 Tap), Mend Pet or Health Funnel on slot 7 (south, where the pet warning
 shows; without a pet a second heal or defensive) and a heal or defensive
 on slot 8 (south-east, where your incoming damage shows). Ready cooldowns aren't lit: the column at the mouse shows them.
-`{ pull = 6 }` lights an opener if you want one back.
+`{ pull = 6 }` lights an opener if you want one back. On Action Bar 6
+only spells light: an item put on one of these slots (a Hearthstone)
+stays unlit, as the consumables ring lights the potions.
 
 Other rules: `"proc"` (the spell's proc glow), `"ready"` (usable and off
 cooldown), `"casting"` (your target is casting, for an interrupt),
@@ -1725,6 +1727,11 @@ is loaded.
     stays. `/padkeys reset`: Earthbind goes back on slot 1. If it is
     placed back anyway, send
     `/run print(PadKeys.spec(), GetActionInfo(25))`.
+94. **No lit Hearthstone**: put the Hearthstone on Action Bar 6 slot 7
+    (south) and get hit hard, or drop under 50% health with no pet out:
+    no red frame at the mouse. A spell there still lights. If the
+    Hearthstone still flashes, send
+    `/run print(GetActionInfo(151))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

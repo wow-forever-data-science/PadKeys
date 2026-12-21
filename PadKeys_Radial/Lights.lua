@@ -193,14 +193,26 @@ end
 
 -- --- Rules ------------------------------------------------------------------
 
+-- Whether action slot `slot` holds an item. An action page's rules are
+-- for spells: a Hearthstone put on the pet heal's slot stays unlit (the
+-- consumables ring lights the potions and healthstone).
+local function holds_item(slot)
+  local ok, kind = pcall(GetActionInfo, slot or 0)
+  return ok and kind == "item"
+end
+
 -- The rule for a segment: the page's lights ("main" as the page G opens
 -- now), or for the items page the lights of the set showing now.
 local function rule_for(page, index)
+  local slot = ns.ring_slot and ns.ring_slot(page, index)
   page = ns.ring_page and ns.ring_page(page) or page
   local list = lights[page]
   if page == "items" and list then
     local set = SecureCmdOptionParse(config.items.pick or "") or ""
     list = list[set]
+  end
+  if slot and holds_item(slot) then
+    return nil
   end
   return list and list[index]
 end

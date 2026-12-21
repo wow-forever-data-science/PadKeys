@@ -252,6 +252,8 @@ ns.config.radial = {
   -- Lit segments, on the wheels and their faint copy, per page and
   -- segment (1 = east, counter-clockwise). For the items page, per set.
   -- Lighting only changes the look; the segment does what it always does.
+  -- On an action page only spells light: an item there (a Hearthstone)
+  -- never does.
   -- Any rule can add color = { r, g, b } for its frame on the copy at the
   -- mouse (white otherwise) and pulse = true to make that frame pulse.
   --   { health = 0.35 }  your health under 35%; add hits = true to light
