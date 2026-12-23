@@ -635,9 +635,11 @@ What changes fast, beside the mouse pointer, only while it matters:
   and never fills. **Red while your target is out of range** of your
   class's spell (`ring.range_spells`: Lightning Bolt on an enemy,
   Healing Wave on a friend for a shaman), as your action bars grey out.
-  For an Elemental shaman **Lightning Bolt's icon** is the pointer
-  instead, round, grey out of range (`ring.pointer_icons`, per class and
-  talent tab).
+  A **spell's icon** is the pointer instead, round, grey out of range
+  of that spell: for an Elemental shaman Lightning Bolt
+  (`ring.pointer_icons`, per class and talent tab), for every other spec
+  your **last cast** (`ring.pointer_icon_default = "last"`; auto attacks
+  left out). Before your first cast, the dot.
   While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
   dot is back as the cast ends;
@@ -1767,6 +1769,11 @@ is loaded.
     in colour. Respec to Enhancement: the white dot is back (red out of
     range). If the dot stays as Elemental, send
     `/run print(PadKeys.talent_tree())`.
+98. **Last cast as the pointer**: as a Feral druid, /reload: the white
+    dot. Cast Claw on a mob: Claw's round icon is the pointer. Step
+    back out of melee: it goes grey; back in: colour. Cast Rake: Rake's
+    icon. Auto attack alone never changes it. If the dot stays after a
+    cast, send `/run print(PadKeys.talent_tree())`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

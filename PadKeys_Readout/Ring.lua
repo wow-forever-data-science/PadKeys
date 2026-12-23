@@ -131,53 +131,77 @@ end
 -- class's spell (ring.range_spells; harm on an enemy, help on a friend),
 -- asked a few times a second while you have a target. Unknown (no
 -- spell for it, not learnt, or a secret answer): white.
--- For a spec in ring.pointer_icons (talent tab with the most points) a
--- spell's icon takes the dot's place, grey out of range instead of red.
+-- A spell's icon takes the dot's place, round, grey out of range instead
+-- of red: per talent tab (the one with the most points) the spell in
+-- ring.pointer_icons, else your last cast (ring.pointer_icon_default =
+-- "last"; its own range first, range_spells when it has none). Before
+-- your first cast: the dot.
 local class = select(2, UnitClass("player"))
 local range_spells = r.range ~= false and (r.range_spells or {})[class] or {}
-local spec_icons = (r.pointer_icons or {})[class]
-if pointer and (next(range_spells) or spec_icons) then
+local spec_icons = (r.pointer_icons or {})[class] or {}
+local default_icon = r.pointer_icon_default
+if pointer then
   local white = r.pointer_color or { 1, 1, 1 }
   local red = r.range_color or { 1, 0.15, 0.15 }
   local alpha = r.pointer_alpha or 1
   local grey = r.pointer_icon_grey or 0.5
 
-  local spell_icon
-  if spec_icons then
-    local holder = CreateFrame("Frame", nil, dot)
-    holder:SetAllPoints()
-    holder:EnableMouse(false)
-    spell_icon = round_icon(holder, r.pointer_icon_size or 18)
-    spell_icon.holder = holder
-    holder:Hide()
+  local holder = CreateFrame("Frame", nil, dot)
+  holder:SetAllPoints()
+  holder:EnableMouse(false)
+  local spell_icon = round_icon(holder, r.pointer_icon_size or 18)
+  holder:Hide()
+
+  -- Your last cast, for "last". Auto attacks don't count.
+  local AUTO = { [6603] = true, [75] = true, [5019] = true }  -- Attack, Auto Shot, Shoot
+  local last_cast
+
+  -- Whether the target is in range of `spell`: true, false, or nil when
+  -- the client can't say (no range, wrong kind of target, secret).
+  local function in_range_of(spell)
+    local ok, in_range = pcall(C_Spell.IsSpellInRange, spell, "target")
+    if not ok or is_secret(in_range) then
+      return nil
+    end
+    return in_range
   end
 
-  local function out_of_range()
-    if not UnitExists("target") then
+  -- Out of range of the icon's spell, else of your class's spell for this
+  -- kind of target.
+  local function out_of_range(icon)
+    if r.range == false or not UnitExists("target") then
       return false
     end
-    local spell
-    if UnitCanAttack("player", "target") then
-      spell = range_spells.harm
-    elseif UnitCanAssist("player", "target") then
-      spell = range_spells.help
+    local in_range = icon and in_range_of(icon)
+    if in_range == nil then
+      local spell
+      if UnitCanAttack("player", "target") then
+        spell = range_spells.harm
+      elseif UnitCanAssist("player", "target") then
+        spell = range_spells.help
+      end
+      in_range = spell and in_range_of(spell)
     end
-    if not spell then
-      return false
-    end
-    local ok, in_range = pcall(C_Spell.IsSpellInRange, spell, "target")
-    return ok and not is_secret(in_range) and in_range == false
+    return in_range == false
   end
 
   -- The spell whose icon is the pointer now, or nil for the dot.
-  local function spec_spell()
-    local tree = spec_icons and ns.talent_tree and ns.talent_tree()
-    return tree and spec_icons[tree]
+  local function icon_spell()
+    local tree = ns.talent_tree and ns.talent_tree()
+    local pick = tree and spec_icons[tree]
+    if pick == nil then
+      pick = default_icon
+    end
+    if pick == "last" then
+      return last_cast
+    end
+    return pick or nil
   end
 
   local shown_out, shown_spell
   local function update_range()
-    local out, spell = out_of_range(), spec_spell()
+    local spell = icon_spell()
+    local out = out_of_range(spell)
     if out == shown_out and spell == shown_spell then
       return
     end
@@ -187,15 +211,13 @@ if pointer and (next(range_spells) or spec_icons) then
       spell_icon:SetDesaturated(out)
       local v = out and grey or 1
       spell_icon:SetVertexColor(v, v, v, alpha)
-      spell_icon.holder:Show()
+      holder:Show()
       pointer:Hide()
       if pointer_rim then
         pointer_rim:Hide()
       end
     else
-      if spell_icon then
-        spell_icon.holder:Hide()
-      end
+      holder:Hide()
       local color = out and red or white
       pointer:SetVertexColor(color[1], color[2], color[3], alpha)
       pointer:Show()
@@ -211,7 +233,17 @@ if pointer and (next(range_spells) or spec_icons) then
   watch:RegisterEvent("PLAYER_TARGET_CHANGED")
   pcall(watch.RegisterEvent, watch, "PLAYER_TALENT_UPDATE")
   pcall(watch.RegisterEvent, watch, "CHARACTER_POINTS_CHANGED")
-  watch:SetScript("OnEvent", update_range)
+  pcall(watch.RegisterUnitEvent, watch, "UNIT_SPELLCAST_SUCCEEDED", "player")
+  watch:SetScript("OnEvent", function(_, event, _, _, id)
+    if event == "UNIT_SPELLCAST_SUCCEEDED" then
+      if is_secret(id) or not id or AUTO[id] or
+         not C_Spell.GetSpellTexture(id) then
+        return
+      end
+      last_cast = id
+    end
+    update_range()
+  end)
 end
 
 -- While you cast or channel, the spell's icon takes the dot's place in
