@@ -133,8 +133,8 @@ end
 -- spell for it, not learnt, or a secret answer): white.
 -- A spell's icon takes the dot's place, round, grey out of range instead
 -- of red: per talent tab (the one with the most points) the spell in
--- ring.pointer_icons, else your last cast (ring.pointer_icon_default =
--- "last": ranged harmful spells only, cleared by a form change; its own
+-- ring.pointer_icons, else ring.pointer_icon_default (off: the dot; or
+-- "last", your last cast: ranged harmful spells only, cleared by a form change; its own
 -- range first, range_spells when it has none). Before
 -- your first cast: the dot.
 local class = select(2, UnitClass("player"))
