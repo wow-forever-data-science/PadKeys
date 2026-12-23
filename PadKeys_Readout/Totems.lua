@@ -18,7 +18,9 @@
 -- Your own buffs in totems.casts (Elune's Light) join the row after the
 -- totems. Auras can't be read in combat, so each is timed from your own
 -- cast (UNIT_SPELLCAST_SUCCEEDED, matched by name) for its listed
--- seconds; death clears them.
+-- seconds; death clears them. Buffs never dim, like the tracked buffs:
+-- their icons sit on a frame over the row that isn't handed to
+-- ns.attend.
 
 local ns = PadKeys
 local c = ns.config.readout
@@ -43,8 +45,13 @@ row:SetPoint(point, readout, "CENTER", t.x or 62, t.y or 96)
 row:EnableMouse(false)
 ns.attend(row) -- info: dims while the mouse moves (PadKeys Attention.lua)
 
-local function make_icon()
-  local f = CreateFrame("Frame", nil, row)
+-- The buffs' icons: over the row, following it, never dimmed.
+local buff_row = CreateFrame("Frame", nil, readout)
+buff_row:SetAllPoints(row)
+buff_row:EnableMouse(false)
+
+local function make_icon(parent)
+  local f = CreateFrame("Frame", nil, parent)
   f:SetSize(size, size)
   ns.box(f, 0, c.rounded)
   f.icon = f:CreateTexture(nil, "ARTWORK")
@@ -72,13 +79,13 @@ end
 
 local icons = {}
 for i = 1, slots do
-  icons[i] = make_icon()
+  icons[i] = make_icon(row)
 end
 
 -- Own buffs: name -> { seconds, icon frame }; shown while running.
 local casts = {}
 for name, seconds in pairs(t.casts or {}) do
-  casts[name] = { seconds = seconds, frame = make_icon() }
+  casts[name] = { seconds = seconds, frame = make_icon(buff_row) }
 end
 
 local function update()

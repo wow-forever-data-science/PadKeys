@@ -5,11 +5,12 @@
 -- - info, to glance at when calm: totems, ready big cooldowns, debuffs,
 --   the health and mana arcs;
 -- - flashes, which fade by themselves: ready and not ready, combat text;
--- - your tracked buffs, always shown (PadKeys_Readout Dock.lua).
+-- - your buffs, always shown: the tracked buffs (PadKeys_Readout
+--   Dock.lua) and your timed own buffs (Totems.lua, totems.casts).
 --
 -- Info dims to `dimmed` while the mouse moves or you cast, and while a
 -- warning is up; it comes back `still` seconds after the last of them.
--- Warnings, flashes and tracked buffs never dim.
+-- Warnings, flashes and buffs never dim.
 --
 -- An info piece hands its frame to ns.attend. Only that frame's alpha is
 -- set, a plain number; a secret alpha on a frame inside it (a health
