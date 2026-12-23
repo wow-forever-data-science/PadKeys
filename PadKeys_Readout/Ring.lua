@@ -134,8 +134,8 @@ end
 -- A spell's icon takes the dot's place, round, grey out of range instead
 -- of red: per talent tab (the one with the most points) the spell in
 -- ring.pointer_icons, else your last cast (ring.pointer_icon_default =
--- "last", harmful spells only; its own range first, range_spells when
--- it has none). Before
+-- "last": ranged harmful spells only, cleared by a form change; its own
+-- range first, range_spells when it has none). Before
 -- your first cast: the dot.
 local class = select(2, UnitClass("player"))
 local range_spells = r.range ~= false and (r.range_spells or {})[class] or {}
@@ -153,10 +153,27 @@ if pointer then
   local spell_icon = round_icon(holder, r.pointer_icon_size or 18)
   holder:Hide()
 
-  -- Your last harmful cast, for "last": no buffs, heals or forms (Thorns
-  -- stayed up), and no auto attacks.
+  -- Your last ranged harmful cast in this form, for "last": no buffs,
+  -- heals or forms (Thorns stayed up), no melee attacks (Maul: range
+  -- up to MELEE yards), no auto attacks. A new form (bear, cat, caster)
+  -- starts from the dot.
   local AUTO = { [6603] = true, [75] = true, [5019] = true }  -- Attack, Auto Shot, Shoot
+  local MELEE = 5
   local last_cast
+  local form = GetShapeshiftForm and GetShapeshiftForm() or 0
+
+  local function counts(id)
+    if is_secret(id) or not id or AUTO[id] or not C_Spell.GetSpellTexture(id) then
+      return false
+    end
+    local ok, harmful = pcall(C_Spell.IsSpellHarmful, id)
+    if not ok or is_secret(harmful) or not harmful then
+      return false
+    end
+    local info = C_Spell.GetSpellInfo(id)
+    local range = info and info.maxRange
+    return type(range) == "number" and not is_secret(range) and range > MELEE
+  end
 
   -- Whether the target is in range of `spell`: true, false, or nil when
   -- the client can't say (no range, wrong kind of target, secret).
@@ -236,17 +253,19 @@ if pointer then
   pcall(watch.RegisterEvent, watch, "PLAYER_TALENT_UPDATE")
   pcall(watch.RegisterEvent, watch, "CHARACTER_POINTS_CHANGED")
   pcall(watch.RegisterUnitEvent, watch, "UNIT_SPELLCAST_SUCCEEDED", "player")
+  pcall(watch.RegisterEvent, watch, "UPDATE_SHAPESHIFT_FORM")
   watch:SetScript("OnEvent", function(_, event, _, _, id)
     if event == "UNIT_SPELLCAST_SUCCEEDED" then
-      if is_secret(id) or not id or AUTO[id] or
-         not C_Spell.GetSpellTexture(id) then
-        return
-      end
-      local ok, harmful = pcall(C_Spell.IsSpellHarmful, id)
-      if not ok or is_secret(harmful) or not harmful then
+      if not counts(id) then
         return
       end
       last_cast = id
+    elseif event == "UPDATE_SHAPESHIFT_FORM" then
+      local now = GetShapeshiftForm and GetShapeshiftForm() or 0
+      if now == form then
+        return
+      end
+      form, last_cast = now, nil
     end
     update_range()
   end)
