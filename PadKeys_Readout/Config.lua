@@ -47,7 +47,7 @@ ns.config.readout = {
     pointer_icons = {
       SHAMAN = { [1] = 403 },  -- Elemental: Lightning Bolt
     },
-    pointer_icon_default = "last",
+    pointer_icon_default = false,  -- the dot; "last" tried, too busy
     pointer_icon_size = 18,    -- pixels across
     pointer_icon_grey = 0.5,   -- how bright the grey icon is (1: as bright)
     -- While you cast or channel, the spell's icon takes the dot's place
