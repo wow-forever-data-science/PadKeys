@@ -638,8 +638,9 @@ What changes fast, beside the mouse pointer, only while it matters:
   A **spell's icon** is the pointer instead, round, grey out of range
   of that spell: for an Elemental shaman Lightning Bolt
   (`ring.pointer_icons`, per class and talent tab), for every other spec
-  your **last harmful cast** (`ring.pointer_icon_default = "last"`; no
-  buffs, heals, forms or auto attacks). Before your first cast, the dot.
+  your **last ranged harmful cast** in this form
+  (`ring.pointer_icon_default = "last"`; no buffs, heals, melee or auto
+  attacks; shifting to bear, cat or caster form brings the dot back). Before your first cast, the dot.
   While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
   dot is back as the cast ends;
@@ -1769,11 +1770,13 @@ is loaded.
     in colour. Respec to Enhancement: the white dot is back (red out of
     range). If the dot stays as Elemental, send
     `/run print(PadKeys.talent_tree())`.
-98. **Last cast as the pointer**: as a Feral druid, /reload: the white
-    dot. Cast Claw on a mob: Claw's round icon is the pointer. Step
-    back out of melee: it goes grey; back in: colour. Cast Rake: Rake's
-    icon. Thorns, Cat Form or auto attack never change it. If the dot stays after a
-    cast, send `/run print(PadKeys.talent_tree())`.
+98. **Last cast as the pointer**: as a druid in caster form, /reload:
+    the white dot. Cast Moonfire on a mob: Moonfire's round icon is the
+    pointer; walk past 30 yards: grey; back in: colour. Cast Thorns: still
+    Moonfire. Shift to bear: the dot. Maul: still the dot (melee). Back to
+    caster form: the dot until the next Moonfire or Wrath. If the dot
+    stays after Moonfire, send
+    `/run local i=C_Spell.GetSpellInfo(8921) print(i.maxRange, C_Spell.IsSpellHarmful(8921))`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
