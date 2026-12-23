@@ -46,8 +46,10 @@ local MANA = {
 -- it. `weapon`: weapon enchants (rogue poisons, shaman imbues). `tree`:
 -- only while that talent tab has the most points (before the first point,
 -- that tab is assumed). `warn_at`:
--- seconds left under which it shows, for buffs shorter than the usual. Turn one off with
--- `ignore` in Config.lua.
+-- seconds left under which it shows, for buffs shorter than the usual.
+-- `charges`: its charges on the icon, and it shows once some are used
+-- (fewer than it had when it went on). Turn one off with `ignore` in
+-- Config.lua.
 local BUFFS = {
   { key = "fortitude", caster = "PRIEST", who = "all", spells = { 1243, 21562 } },
   { key = "mark", caster = "DRUID", who = "all", spells = { 1126, 21849 } },
@@ -64,7 +66,10 @@ local BUFFS = {
   { key = "trueshot", class = "HUNTER", spells = { 19506 } },
   { key = "aspect_hawk", class = "HUNTER", spells = { 13165 } },
   { key = "poisons", class = "ROGUE", weapon = true, spells = { 2842 } },
-  { key = "lightning_shield", class = "SHAMAN", spells = { 324 } },
+  -- Lightning Shield or Water Shield (Season of Discovery rune 408510,
+  -- or 24398): one replaces the other, so either will do.
+  { key = "lightning_shield", class = "SHAMAN", label = "Shield", charges = true,
+    spells = { 324, 408510, 24398 } },
   -- Rockbiter lasts 5 minutes, so it warns under 1 minute. Enhancement
   -- only: an Elemental or Restoration shaman gets an oil instead.
   { key = "imbue", class = "SHAMAN", weapon = true, tree = 2, label = "Imbue", warn_at = 60,
@@ -335,20 +340,54 @@ local function group_row(buff, units, casters)
   return row
 end
 
+-- The aura of the family on you with the most time left, nil if none.
+local function own_aura(buff)
+  local names, best = names_of(buff), nil
+  for _, aura in ipairs(buffs_of("player") or {}) do
+    if names[aura.name] and (not best or aura.left > best.left) then
+      best = aura
+    end
+  end
+  return best
+end
+
+-- The most charges each aura had (by instance ID): its full charges,
+-- as charges only go down after the cast.
+local full_charges = {}
+
+-- Its charges as text, and whether some are used; nil without charges.
+local function charges_of(aura)
+  local stacks = aura and aura.stacks
+  if not stacks or stacks < 1 or not aura.instance then
+    return nil, false
+  end
+  local full = math.max(full_charges[aura.instance] or 0, stacks)
+  full_charges[aura.instance] = full
+  return tostring(stacks), stacks < full
+end
+
 local function own_row(buff, my_class)
   if buff.class ~= my_class or not knows_any(buff) then
     return nil
   end
   local left = time_left("player", buff)
-  if left == false or not low(left, buff.warn_at) then
+  if left == false then
     return nil
   end
-  local spell = best_known(buff)
+  local aura = buff.charges and own_aura(buff)
+  local badge, used = charges_of(aura)
+  if not low(left, buff.warn_at) and not used then
+    return nil
+  end
+  -- Click: the one on you again (Water Shield stays Water Shield), else
+  -- the best you know.
+  local spell = aura and aura.name or best_known(buff)
   return {
-    icon = spell_icon(buff.spells[1]),
+    icon = aura and aura.icon or spell_icon(buff.spells[1]),
     label = label_of(buff),
     missing = left == nil and { "you" } or {},
     left = left,
+    badge = badge,
     click = spell and { type = "spell", spell = spell, unit = "player" },
   }
 end
@@ -1416,7 +1455,7 @@ local function draw(rows)
     end
     b.text:SetText(text or "")
     local others = missing > 1 or (missing == 1 and row.missing[1] ~= "you")
-    -- A watched buff's stacks, or how many miss it.
+    -- A watched buff's stacks, a shield's charges, or how many miss it.
     b.badge:SetText(row.badge or (others and tostring(missing)) or "")
     set_click(b, row.click)
     b:Show()

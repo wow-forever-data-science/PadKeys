@@ -452,6 +452,9 @@ combat (`fade_in`).
 - A **red frame**: missing (the icon is grey). A number on its top right
   is how many in the group miss it.
 - **Yellow** with a time: under 5 minutes left.
+- A shaman's **Shield** (Lightning Shield or Water Shield, either will
+  do): its charges on the top right, and yellow once some are used
+  (fewer than when it went on). Click: the same shield again.
 - **Grey** with a number: a supply running low (see below).
 - **Click** an icon to fix it: a group buff you cast goes on whoever needs
   it first (click again for the next), your own buff on you, a consumable
@@ -1738,6 +1741,12 @@ is loaded.
     no red frame at the mouse. A spell there still lights. If the
     Hearthstone still flashes, send
     `/run print(GetActionInfo(151))`.
+95. **Shield charges**: as a shaman, cast Lightning Shield and get hit
+    once, then leave combat: the Shield icon shows on the buff bar, yellow,
+    its charges left on the top right. Click it: the shield is full again
+    and the icon goes. Same with Water Shield (click casts Water Shield).
+    If Water Shield shows as missing while on, send
+    `/run for i=1,40 do local a=C_UnitAuras.GetAuraDataByIndex("player",i,"HELPFUL") if a and a.name:find("Shield") then print(a.name, a.spellId, a.applications) end end`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
