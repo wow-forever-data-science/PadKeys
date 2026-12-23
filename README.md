@@ -632,7 +632,10 @@ What changes fast, beside the mouse pointer, only while it matters:
   (`ring.pointer`, 6 px, no outline; `ring.pointer_rim = 2` gives it a
   dark rim): with the arrow hidden it is
   your pointer. It sits on top of everything, bags and windows included,
-  and never fills. While you cast or channel, the spell's **icon**
+  and never fills. **Red while your target is out of range** of your
+  class's spell (`ring.range_spells`: Lightning Bolt on an enemy,
+  Healing Wave on a friend for a shaman), as your action bars grey out.
+  While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
   dot is back as the cast ends;
 - a **cast ring** around it, just inside the G wheel's inner icons,
@@ -1749,6 +1752,11 @@ is loaded.
     and the icon goes. Same with Water Shield (click casts Water Shield).
     If Water Shield shows as missing while on, send
     `/run for i=1,40 do local a=C_UnitAuras.GetAuraDataByIndex("player",i,"HELPFUL") if a and a.name:find("Shield") then print(a.name, a.spellId, a.applications) end end`.
+96. **Out of range at the mouse**: as a shaman, target a mob and walk
+    away: past 30 yards the dot at the mouse turns red, and back in range
+    it is white again. Target a friend past 40 yards: red (Healing Wave).
+    No target: white. If it never turns red, send
+    `/run print(C_Spell.IsSpellInRange(403, "target"))` while far away.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

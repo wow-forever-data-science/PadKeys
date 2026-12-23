@@ -20,6 +20,23 @@ ns.config.readout = {
     pointer_alpha = 1,
     pointer_rim = 0,     -- a dark rim's width in pixels (2 for one); 0 for none
     pointer_rim_alpha = 0.6,
+    -- Out of range: the dot turns red while your target is out of range
+    -- of your class's spell below, `harm` on an enemy, `help` on a friend
+    -- (spell IDs, any rank; the range your action bars grey out by). No
+    -- target, or no spell for it: white. false: always white.
+    range = true,
+    range_color = { 1, 0.15, 0.15 },
+    range_spells = {
+      DRUID = { harm = 5176, help = 5185 },    -- Wrath, Healing Touch
+      HUNTER = { harm = 75 },                  -- Auto Shot
+      MAGE = { harm = 116, help = 1459 },      -- Frostbolt, Arcane Intellect
+      PALADIN = { harm = 20271, help = 635 },  -- Judgement, Holy Light
+      PRIEST = { harm = 585, help = 2050 },    -- Smite, Lesser Heal
+      ROGUE = { harm = 1752 },                 -- Sinister Strike
+      SHAMAN = { harm = 403, help = 331 },     -- Lightning Bolt, Healing Wave
+      WARLOCK = { harm = 686 },                -- Shadow Bolt
+      WARRIOR = { harm = 78 },                 -- Heroic Strike
+    },
     -- While you cast or channel, the spell's icon takes the dot's place
     -- in the middle, round; the dot is back as the cast ends. false: the
     -- dot stays.
