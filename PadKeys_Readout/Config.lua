@@ -40,7 +40,8 @@ ns.config.readout = {
     -- A spell's icon as the pointer instead of the dot, per class and
     -- talent tab (the one with the most points), round: grey while your
     -- target is out of range of it (range_spells when it has no range),
-    -- instead of red. "last": your last cast (auto attacks left out);
+    -- instead of red. "last": your last harmful cast (no buffs, heals,
+    -- forms or auto attacks);
     -- false: the dot. pointer_icon_default is for every tab not listed;
     -- before your first cast the dot shows.
     pointer_icons = {

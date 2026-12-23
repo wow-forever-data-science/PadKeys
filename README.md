@@ -638,8 +638,8 @@ What changes fast, beside the mouse pointer, only while it matters:
   A **spell's icon** is the pointer instead, round, grey out of range
   of that spell: for an Elemental shaman Lightning Bolt
   (`ring.pointer_icons`, per class and talent tab), for every other spec
-  your **last cast** (`ring.pointer_icon_default = "last"`; auto attacks
-  left out). Before your first cast, the dot.
+  your **last harmful cast** (`ring.pointer_icon_default = "last"`; no
+  buffs, heals, forms or auto attacks). Before your first cast, the dot.
   While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
   dot is back as the cast ends;
@@ -1772,7 +1772,7 @@ is loaded.
 98. **Last cast as the pointer**: as a Feral druid, /reload: the white
     dot. Cast Claw on a mob: Claw's round icon is the pointer. Step
     back out of melee: it goes grey; back in: colour. Cast Rake: Rake's
-    icon. Auto attack alone never changes it. If the dot stays after a
+    icon. Thorns, Cat Form or auto attack never change it. If the dot stays after a
     cast, send `/run print(PadKeys.talent_tree())`.
 
 Known risks:
