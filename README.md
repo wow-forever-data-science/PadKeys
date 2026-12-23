@@ -715,7 +715,8 @@ of the size it had; holding G covers it while the wheel is open:
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
   Your own buffs in `totems.casts` (**Elune's Light**, the Night Elf
-  racial) join the row after them, timed from your cast;
+  racial, and a shaman's **Lightning Mastery**, which the Cooldown
+  Manager doesn't offer) join the row after them, timed from your cast;
   They join the tracked buffs' line, right after the last one showing
   (or take the buffs' corner on the ring while none shows);
 - a **buff you need that is missing**, in combat, just above the
@@ -1684,6 +1685,7 @@ is loaded.
     seconds on it. Die with it up: it goes. If it never shows, send
     `/run print(C_Spell.GetSpellName(SPELLID))` with the spell ID from its
     tooltip (or the name your client shows).
+    Same for Lightning Mastery as a shaman: 15 s after the cast.
 85. **Thorns on the buff bar**: as a druid who knows Thorns, out of
     combat and not resting, without Thorns: a red Thorns icon on the buff
     bar. Click it: your highest rank goes on you and the icon goes. Under
