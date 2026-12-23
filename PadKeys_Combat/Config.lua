@@ -73,7 +73,8 @@ ns.config.combat.buffs = {
   -- your stat-value profile and level, with a score above 0. Flagged as
   -- a healer (PadKeys/Config.lua role, or your group role): your class's
   -- healing profile; otherwise the profile of your talent tree with the
-  -- most points. Stones only when they fit a weapon you hold, and the
+  -- most points. Stones and oils: a weapon holds one, so the best one you
+  -- carry that fits a bare weapon (score above 0), and the
   -- best Troll's Blood Elixir always (no stat value, but it stacks with
   -- the other elixirs). Food is the exception: without a food that is for you,
   -- the best other Well Fed food you carry shows (Stamina food is worth 0

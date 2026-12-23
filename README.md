@@ -461,14 +461,16 @@ combat (`fade_in`).
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
 - **`/pkstones`** lists each stone or oil in your bags and why it shows or
-  not: your weapons' subclass and enchant, your profile, and whether it
-  fits a bare weapon and is for you.
+  not: your weapons' subclass and enchant, your profile, whether it
+  fits a bare weapon, and its score for you (nil: not for you).
 - **Consumables that are for you** only, as Consumabuddy lists them:
   among the best 5 of their section for your stat-value profile and
   level. Flagged as a healer (`role` in `PadKeys/Config.lua`, or your
   group role): your class's healing profile; otherwise your talent tree
-  with the most points. Stones show only when they fit a weapon you hold,
-  and the best Troll's Blood Elixir you can use always counts as for you
+  with the most points. Stones and oils are the exception: a weapon holds
+  one at a time, so the best one you carry that fits a bare weapon shows
+  (score above 0), even when Consumabuddy ranks 5 you don't carry above
+  it. The best Troll's Blood Elixir you can use always counts as for you
   (health regeneration has no stat value), as in Consumabuddy. Needs
   Consumabuddy loaded (`stat_values`); items
   it doesn't list, or without it, go by the words in `consumables_skip`
@@ -1577,6 +1579,10 @@ is loaded.
     with a sword and no weapon buff, carry a sharpening stone, a
     weightstone and a Troll's Blood Elixir. Out of combat the stone and the
     elixir show, not the weightstone; click the stone: it goes on the sword.
+    Best oil you carry: as an Enhancement shaman with a bare weapon and
+    only a Minor Wizard Oil, out of combat: the oil shows. Add a
+    weightstone that fits the weapon: only the weightstone shows. If the
+    oil doesn't show, send the `/pkstones` lines.
 
 68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
     Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury

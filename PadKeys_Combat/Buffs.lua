@@ -767,11 +767,26 @@ local function food_score(id, spell, profile, skip)
   return not for_other_role(spell, skip) and 0 or nil
 end
 
+-- How good a stone or oil is for you: its score for your profile, nil at
+-- 0 or below (Wizard Oil for a warrior) or when it is for another role
+-- (consumables_skip); 0 without a score.
+local function weapon_score(id, spell, profile, skip)
+  local item = by_id and by_id[id]
+  if item and profile then
+    local value = score(item, profile)
+    return value > 0 and value or nil
+  end
+  return not for_other_role(spell, skip) and 0 or nil
+end
+
 -- Each consumable in your bags (once per item) whose buff you don't have,
 -- and that is for you. Food is the exception: Well Fed of any kind
 -- beats none (and gives more experience), so without a food that is for
 -- you, the best other one you carry shows (Stamina food counts 0 for a
--- cat or a caster, but still feeds you).
+-- cat or a caster, but still feeds you). Stones and oils too: a weapon
+-- holds one at a time, so the best one you carry that fits a bare weapon
+-- shows, not the best 5 there are (a Minor Wizard Oil when Consumabuddy
+-- ranks stones you don't carry above it).
 local function consumable_rows(rows)
   if not cfg.consumables or not buffs_of("player") then
     return
@@ -787,6 +802,7 @@ local function consumable_rows(rows)
   end
   local seen, counts, found = {}, {}, {}
   local fed_listed, fed_best, fed_best_score = false, nil, nil
+  local weapon_best, weapon_best_score, weapon_best_slot
   for bag = 0, NUM_BAG_SLOTS or 4 do
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
       local id = C_Container.GetContainerItemID(bag, slot)
@@ -796,7 +812,7 @@ local function consumable_rows(rows)
         if not seen[id] then
           seen[id] = true
           local icon, class_id, subclass_id = item_icon_class(id)
-          local wanted, weapon_slot
+          local wanted
           if class_id == 0 and not ignored[item_name(id) or ""] then
             local kind, buff, spell = consumable_kind(id, subclass_id)
             if kind == "buff" then
@@ -804,8 +820,12 @@ local function consumable_rows(rows)
             elseif kind == "food" then
               wanted = not has_buff(spell_name(WELL_FED) or "Well Fed", WELL_FED)
             elseif kind == "weapon" then
-              weapon_slot = bare_weapon_slot(by_id and by_id[id] and by_id[id].weapons)
-              wanted = weapon_slot ~= nil
+              -- Picked after the loop: the best one you carry.
+              local bare = bare_weapon_slot(by_id and by_id[id] and by_id[id].weapons)
+              local value = bare and weapon_score(id, spell, profile, skip)
+              if value and (not weapon_best_score or value > weapon_best_score) then
+                weapon_best, weapon_best_score, weapon_best_slot = id, value, bare
+              end
             end
             local mine = wanted and for_you(id, spell, ids, skip)
             if kind == "food" and wanted then
@@ -818,7 +838,7 @@ local function consumable_rows(rows)
             wanted = mine
           end
           if wanted then
-            found[#found + 1] = { id = id, icon = icon, slot = weapon_slot }
+            found[#found + 1] = { id = id, icon = icon }
           end
         end
       end
@@ -827,6 +847,10 @@ local function consumable_rows(rows)
   if fed_best and not fed_listed then
     local icon = item_icon_class(fed_best)
     found[#found + 1] = { id = fed_best, icon = icon }
+  end
+  if weapon_best then
+    local icon = item_icon_class(weapon_best)
+    found[#found + 1] = { id = weapon_best, icon = icon, slot = weapon_best_slot }
   end
   for _, item in ipairs(found) do
     local name = item_name(item.id)
@@ -1540,7 +1564,6 @@ SlashCmdList.PADKEYSSTONES = function()
   end
   local data = cfg.stat_values ~= false and consumable_data()
   local profile = data and stat_profile(data)
-  local ids = profile and listed_ids(data, profile)
   ns.say(format("level %d, profile %s, healer %s", UnitLevel("player"),
                 profile and profile.label or "none", tostring(ns.is_healer())))
   local seen = {}
@@ -1557,11 +1580,10 @@ SlashCmdList.PADKEYSSTONES = function()
         local item = by_id and by_id[id]
         if kind == "weapon" or (item and item.weapons) then
           local slot = bare_weapon_slot(item and item.weapons)
-          ns.say(format("%s (%d): kind %s, bare weapon it fits %s, listed %s, for you %s",
+          ns.say(format("%s (%d): kind %s, bare weapon it fits %s, score %s",
                         item_name(id) or "?", id, tostring(kind),
                         slot and slot.name or "none",
-                        tostring(ids and ids[id]),
-                        tostring(for_you(id, spell, ids,
+                        tostring(weapon_score(id, spell, profile,
                           (cfg.consumables_skip or {})[ns.is_healer() and "healer" or "other"]))))
         end
       end
