@@ -258,6 +258,8 @@ ns.config.readout = {
     -- client's language) = seconds, timed from your cast.
     casts = {
       ["Elune's Light"] = 15,  -- Night Elf racial, 10% crit
+      ["Lightning Mastery"] = 15,  -- shaman, 16166: faster Lightning Bolt,
+                                   -- no Chain Lightning cooldown
     },
   },
 
