@@ -635,6 +635,9 @@ What changes fast, beside the mouse pointer, only while it matters:
   and never fills. **Red while your target is out of range** of your
   class's spell (`ring.range_spells`: Lightning Bolt on an enemy,
   Healing Wave on a friend for a shaman), as your action bars grey out.
+  For an Elemental shaman **Lightning Bolt's icon** is the pointer
+  instead, round, grey out of range (`ring.pointer_icons`, per class and
+  talent tab).
   While you cast or channel, the spell's **icon**
   takes its place, round, in the middle (`ring.cast_icon`, 24 px); the
   dot is back as the cast ends;
@@ -1758,6 +1761,12 @@ is loaded.
     it is white again. Target a friend past 40 yards: red (Healing Wave).
     No target: white. If it never turns red, send
     `/run print(C_Spell.IsSpellInRange(403, "target"))` while far away.
+97. **Lightning Bolt pointer**: as an Elemental shaman (most points in
+    Elemental), the pointer is Lightning Bolt's round icon, not the dot.
+    Target a mob past 30 yards: the icon goes grey; back in range it is
+    in colour. Respec to Enhancement: the white dot is back (red out of
+    range). If the dot stays as Elemental, send
+    `/run print(PadKeys.talent_tree())`.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

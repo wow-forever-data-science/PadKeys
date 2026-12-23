@@ -1,7 +1,8 @@
 -- At the mouse pointer (Config.lua, readout.ring; PadKeys/Config.lua
 -- cursor_offset moves it): a solid white dot exactly where it points
 -- (ring.pointer), over everything, bags and windows included, red while
--- your target is out of range (ring.range), the spell's
+-- your target is out of range (ring.range); for some specs a spell's icon
+-- instead, grey out of range (ring.pointer_icons); the spell's
 -- icon in its place while you cast (ring.cast_icon), and around
 -- it, just inside the G wheel's inner icons, a ring that is empty most of
 -- the time:
@@ -78,7 +79,7 @@ frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 -- The pointer: a solid white dot where the mouse points, on a dark rim
 -- so it shows on light ground too. A frame of its own in the TOOLTIP
 -- strata, so it stays on top of bags, windows and the G wheel.
-local dot, pointer
+local dot, pointer, pointer_rim
 if r.pointer ~= false then
   dot = CreateFrame("Frame", "PadKeysReadoutPointerDot", frame)
   dot:SetAllPoints()
@@ -89,11 +90,11 @@ if r.pointer ~= false then
   local pointer_size = r.pointer_size or 6
   local rim = r.pointer_rim or 2
   if rim > 0 then
-    local back = dot:CreateTexture(nil, "BACKGROUND")
-    back:SetSize(pointer_size + 2 * rim, pointer_size + 2 * rim)
-    back:SetPoint("CENTER")
-    back:SetTexture(DOT)
-    back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
+    pointer_rim = dot:CreateTexture(nil, "BACKGROUND")
+    pointer_rim:SetSize(pointer_size + 2 * rim, pointer_size + 2 * rim)
+    pointer_rim:SetPoint("CENTER")
+    pointer_rim:SetTexture(DOT)
+    pointer_rim:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
   end
   pointer = dot:CreateTexture(nil, "ARTWORK")
   pointer:SetSize(pointer_size, pointer_size)
@@ -103,19 +104,58 @@ if r.pointer ~= false then
   pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 1)
 end
 
+-- A spell's icon, round, on a dark rim, centred in `parent`.
+local function round_icon(parent, icon_size)
+  local rim = r.pointer_rim or 2
+  local back
+  if rim > 0 then
+    back = parent:CreateTexture(nil, "BACKGROUND")
+    back:SetSize(icon_size + 2 * rim, icon_size + 2 * rim)
+    back:SetPoint("CENTER")
+    back:SetTexture(MEDIA .. "Dot")
+    back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
+  end
+  local tex = parent:CreateTexture(nil, "ARTWORK")
+  tex:SetSize(icon_size, icon_size)
+  tex:SetPoint("CENTER")
+  tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  local mask = parent:CreateMaskTexture()
+  mask:SetAllPoints(tex)
+  mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask",
+                  "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+  tex:AddMaskTexture(mask)
+  return tex, back
+end
+
 -- Out of range: the dot red while your target is out of range of your
 -- class's spell (ring.range_spells; harm on an enemy, help on a friend),
 -- asked a few times a second while you have a target. Unknown (no
 -- spell for it, not learnt, or a secret answer): white.
-local range_spells = r.range ~= false and pointer and
-  (r.range_spells or {})[select(2, UnitClass("player"))]
-if range_spells then
+-- For a spec in ring.pointer_icons (talent tab with the most points) a
+-- spell's icon takes the dot's place, grey out of range instead of red.
+local class = select(2, UnitClass("player"))
+local range_spells = r.range ~= false and (r.range_spells or {})[class] or {}
+local spec_icons = (r.pointer_icons or {})[class]
+if pointer and (next(range_spells) or spec_icons) then
   local white = r.pointer_color or { 1, 1, 1 }
   local red = r.range_color or { 1, 0.15, 0.15 }
   local alpha = r.pointer_alpha or 1
-  local shown
+  local grey = r.pointer_icon_grey or 0.5
+
+  local spell_icon
+  if spec_icons then
+    local holder = CreateFrame("Frame", nil, dot)
+    holder:SetAllPoints()
+    holder:EnableMouse(false)
+    spell_icon = round_icon(holder, r.pointer_icon_size or 18)
+    spell_icon.holder = holder
+    holder:Hide()
+  end
 
   local function out_of_range()
+    if not UnitExists("target") then
+      return false
+    end
     local spell
     if UnitCanAttack("player", "target") then
       spell = range_spells.harm
@@ -129,18 +169,48 @@ if range_spells then
     return ok and not is_secret(in_range) and in_range == false
   end
 
+  -- The spell whose icon is the pointer now, or nil for the dot.
+  local function spec_spell()
+    local tree = spec_icons and ns.talent_tree and ns.talent_tree()
+    return tree and spec_icons[tree]
+  end
+
+  local shown_out, shown_spell
   local function update_range()
-    local out = UnitExists("target") and out_of_range()
-    if out ~= shown then
-      shown = out
+    local out, spell = out_of_range(), spec_spell()
+    if out == shown_out and spell == shown_spell then
+      return
+    end
+    shown_out, shown_spell = out, spell
+    if spell then
+      spell_icon:SetTexture(C_Spell.GetSpellTexture(spell))
+      spell_icon:SetDesaturated(out)
+      local v = out and grey or 1
+      spell_icon:SetVertexColor(v, v, v, alpha)
+      spell_icon.holder:Show()
+      pointer:Hide()
+      if pointer_rim then
+        pointer_rim:Hide()
+      end
+    else
+      if spell_icon then
+        spell_icon.holder:Hide()
+      end
       local color = out and red or white
       pointer:SetVertexColor(color[1], color[2], color[3], alpha)
+      pointer:Show()
+      if pointer_rim then
+        pointer_rim:Show()
+      end
     end
   end
 
+  update_range()
   C_Timer.NewTicker(r.range_every or 0.2, update_range)
   local watch = CreateFrame("Frame")
   watch:RegisterEvent("PLAYER_TARGET_CHANGED")
+  pcall(watch.RegisterEvent, watch, "PLAYER_TALENT_UPDATE")
+  pcall(watch.RegisterEvent, watch, "CHARACTER_POINTS_CHANGED")
   watch:SetScript("OnEvent", update_range)
 end
 
@@ -154,25 +224,7 @@ if r.cast_icon ~= false then
   icon:SetFrameStrata("TOOLTIP")
   icon:SetFrameLevel(10000)
   icon:EnableMouse(false)
-  local icon_size = r.cast_icon_size or 24
-  local rim = r.pointer_rim or 2
-  if rim > 0 then
-    local back = icon:CreateTexture(nil, "BACKGROUND")
-    back:SetSize(icon_size + 2 * rim, icon_size + 2 * rim)
-    back:SetPoint("CENTER")
-    back:SetTexture(MEDIA .. "Dot")
-    back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
-  end
-  local tex = icon:CreateTexture(nil, "ARTWORK")
-  tex:SetSize(icon_size, icon_size)
-  tex:SetPoint("CENTER")
-  tex:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-  local mask = icon:CreateMaskTexture()
-  mask:SetAllPoints(tex)
-  mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask",
-                  "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-  tex:AddMaskTexture(mask)
-  icon.tex = tex
+  icon.tex = round_icon(icon, r.cast_icon_size or 24)
   icon:Hide()
 end
 
