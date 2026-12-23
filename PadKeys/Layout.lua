@@ -23,11 +23,7 @@ local _, ns = ...
 function ns.spec()
   local class_name, class = UnitClass("player")
   local tree = ns.talent_tree() or 0
-  local tree_name
-  if tree > 0 then
-    local ok, a, b = pcall(GetTalentTabInfo, tree)
-    tree_name = ok and (type(a) == "string" and a or b) or nil
-  end
+  local tree_name = tree > 0 and select(2, ns.talent_tab(tree)) or nil
   return class .. ":" .. tree,
          tree_name and class_name .. " " .. tree_name or class_name
 end
@@ -206,6 +202,24 @@ end
 -- Nothing else re-applies, so a rebind stays until the next login or
 -- /padkeys save.
 local last_spec, waiting
+
+-- Layouts and placed spells saved while the talent tree couldn't be read
+-- (before ns.talent_tab used C_SpecializationInfo) sit under tree 0
+-- ("SHAMAN:0"). Once the tree is known they move to it, if it has none.
+local function adopt_tree_zero()
+  local id = spec()
+  local zero = id:gsub(":%d+$", ":0")
+  if id == zero then
+    return
+  end
+  for _, key in ipairs({ "layouts", "places" }) do
+    local saved = ns.db[key]
+    if saved and saved[zero] and not saved[id] then
+      saved[id], saved[zero] = saved[zero], nil
+    end
+  end
+end
+
 local function sync_soon()
   if waiting then
     return
@@ -216,6 +230,7 @@ local function sync_soon()
     if InCombatLockdown() then
       return -- PLAYER_REGEN_ENABLED tries again
     end
+    adopt_tree_zero()
     last_spec = spec()
     if ns.db.keys and out_of_date() then
       ns.apply_layout(true)
