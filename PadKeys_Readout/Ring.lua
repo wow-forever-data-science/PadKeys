@@ -134,7 +134,8 @@ end
 -- A spell's icon takes the dot's place, round, grey out of range instead
 -- of red: per talent tab (the one with the most points) the spell in
 -- ring.pointer_icons, else your last cast (ring.pointer_icon_default =
--- "last"; its own range first, range_spells when it has none). Before
+-- "last", harmful spells only; its own range first, range_spells when
+-- it has none). Before
 -- your first cast: the dot.
 local class = select(2, UnitClass("player"))
 local range_spells = r.range ~= false and (r.range_spells or {})[class] or {}
@@ -152,7 +153,8 @@ if pointer then
   local spell_icon = round_icon(holder, r.pointer_icon_size or 18)
   holder:Hide()
 
-  -- Your last cast, for "last". Auto attacks don't count.
+  -- Your last harmful cast, for "last": no buffs, heals or forms (Thorns
+  -- stayed up), and no auto attacks.
   local AUTO = { [6603] = true, [75] = true, [5019] = true }  -- Attack, Auto Shot, Shoot
   local last_cast
 
@@ -238,6 +240,10 @@ if pointer then
     if event == "UNIT_SPELLCAST_SUCCEEDED" then
       if is_secret(id) or not id or AUTO[id] or
          not C_Spell.GetSpellTexture(id) then
+        return
+      end
+      local ok, harmful = pcall(C_Spell.IsSpellHarmful, id)
+      if not ok or is_secret(harmful) or not harmful then
         return
       end
       last_cast = id
