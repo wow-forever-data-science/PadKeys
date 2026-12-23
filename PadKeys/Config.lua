@@ -125,7 +125,8 @@ ns.config.cursor_offset = { x = 0, y = 0 }
 -- dims while the mouse moves or you cast, and while a warning is up (a
 -- missing or running-out buff, heavy damage, a boss ability); `still`
 -- seconds after the last of them it comes back. Warnings, the ready /
--- not ready flashes and your tracked buffs never dim.
+-- not ready flashes and your buffs (tracked, and timed ones like
+-- Lightning Mastery) never dim.
 ns.config.attention = {
   enabled = true,
   dimmed = 0.05,      -- the info's alpha while dimmed
