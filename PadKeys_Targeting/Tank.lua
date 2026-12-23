@@ -96,19 +96,7 @@ end
 local trees = {}
 
 local function inspected_tree()
-  if not (GetNumTalentTabs and GetTalentTabInfo) then
-    return nil
-  end
-  local best, best_points = nil, 0
-  for i = 1, GetNumTalentTabs(true) or 3 do
-    -- classic: name, icon, points; newer: id, name, description, icon, points
-    local ok, a, _, b, _, d = pcall(GetTalentTabInfo, i, true)
-    local points = ok and plain_number(type(a) == "number" and d or b) or 0
-    if points > best_points then
-      best, best_points = i, points
-    end
-  end
-  return best
+  return ns.talent_tree(true)
 end
 
 local function has_tank_aura(unit)
