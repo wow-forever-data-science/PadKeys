@@ -37,6 +37,14 @@ ns.config.readout = {
       WARLOCK = { harm = 686 },                -- Shadow Bolt
       WARRIOR = { harm = 78 },                 -- Heroic Strike
     },
+    -- A spell's icon as the pointer instead of the dot, per class and
+    -- talent tab (the one with the most points), round: grey while your
+    -- target is out of range of range_spells, instead of red.
+    pointer_icons = {
+      SHAMAN = { [1] = 403 },  -- Elemental: Lightning Bolt
+    },
+    pointer_icon_size = 18,    -- pixels across
+    pointer_icon_grey = 0.5,   -- how bright the grey icon is (1: as bright)
     -- While you cast or channel, the spell's icon takes the dot's place
     -- in the middle, round; the dot is back as the cast ends. false: the
     -- dot stays.
