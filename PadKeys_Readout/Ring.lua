@@ -1,6 +1,7 @@
 -- At the mouse pointer (Config.lua, readout.ring; PadKeys/Config.lua
 -- cursor_offset moves it): a solid white dot exactly where it points
--- (ring.pointer), over everything, bags and windows included, the spell's
+-- (ring.pointer), over everything, bags and windows included, red while
+-- your target is out of range (ring.range), the spell's
 -- icon in its place while you cast (ring.cast_icon), and around
 -- it, just inside the G wheel's inner icons, a ring that is empty most of
 -- the time:
@@ -77,7 +78,7 @@ frame:SetFrameLevel(readout:GetFrameLevel() + 5)
 -- The pointer: a solid white dot where the mouse points, on a dark rim
 -- so it shows on light ground too. A frame of its own in the TOOLTIP
 -- strata, so it stays on top of bags, windows and the G wheel.
-local dot
+local dot, pointer
 if r.pointer ~= false then
   dot = CreateFrame("Frame", "PadKeysReadoutPointerDot", frame)
   dot:SetAllPoints()
@@ -94,12 +95,53 @@ if r.pointer ~= false then
     back:SetTexture(DOT)
     back:SetVertexColor(0, 0, 0, r.pointer_rim_alpha or 0.6)
   end
-  local pointer = dot:CreateTexture(nil, "ARTWORK")
+  pointer = dot:CreateTexture(nil, "ARTWORK")
   pointer:SetSize(pointer_size, pointer_size)
   pointer:SetPoint("CENTER")
   pointer:SetTexture(DOT)
   local pc = r.pointer_color or { 1, 1, 1 }
   pointer:SetVertexColor(pc[1], pc[2], pc[3], r.pointer_alpha or 1)
+end
+
+-- Out of range: the dot red while your target is out of range of your
+-- class's spell (ring.range_spells; harm on an enemy, help on a friend),
+-- asked a few times a second while you have a target. Unknown (no
+-- spell for it, not learnt, or a secret answer): white.
+local range_spells = r.range ~= false and pointer and
+  (r.range_spells or {})[select(2, UnitClass("player"))]
+if range_spells then
+  local white = r.pointer_color or { 1, 1, 1 }
+  local red = r.range_color or { 1, 0.15, 0.15 }
+  local alpha = r.pointer_alpha or 1
+  local shown
+
+  local function out_of_range()
+    local spell
+    if UnitCanAttack("player", "target") then
+      spell = range_spells.harm
+    elseif UnitCanAssist("player", "target") then
+      spell = range_spells.help
+    end
+    if not spell then
+      return false
+    end
+    local ok, in_range = pcall(C_Spell.IsSpellInRange, spell, "target")
+    return ok and not is_secret(in_range) and in_range == false
+  end
+
+  local function update_range()
+    local out = UnitExists("target") and out_of_range()
+    if out ~= shown then
+      shown = out
+      local color = out and red or white
+      pointer:SetVertexColor(color[1], color[2], color[3], alpha)
+    end
+  end
+
+  C_Timer.NewTicker(r.range_every or 0.2, update_range)
+  local watch = CreateFrame("Frame")
+  watch:RegisterEvent("PLAYER_TARGET_CHANGED")
+  watch:SetScript("OnEvent", update_range)
 end
 
 -- While you cast or channel, the spell's icon takes the dot's place in
