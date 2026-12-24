@@ -20,7 +20,10 @@ ns.config.cooldowns = {
   grey_tints = true,
   -- Buff bars: the bar in light grey on black instead of orange.
   grey_bars = true,
-  -- Countdown size on the Essential icons. The other viewers' countdowns,
-  -- charges and stacks keep Blizzard's sizes, in the theme font.
+  -- Countdown size on the Essential icons. Utility countdowns and charges
+  -- keep Blizzard's sizes, in the theme font.
   countdown_size = 18,
+  -- Buff icons and buff bars: their countdown and stacks this many times
+  -- Blizzard's size, outlined as all text on icons.
+  buff_text_scale = 2,
 }
