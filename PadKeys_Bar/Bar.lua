@@ -207,7 +207,7 @@ for i, key in ipairs(FACE_KEYS) do
   local countdown = b.cooldown.GetCountdownFontString and
     b.cooldown:GetCountdownFontString()
   if countdown then
-    ns.style(countdown, c.countdown_size or 20)
+    ns.style(countdown, c.countdown_size or 20, nil, true)
   end
 
   -- Text above the icon; the countdown goes over it all, so the key

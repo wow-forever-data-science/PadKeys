@@ -47,7 +47,7 @@ end
 
 local function style_text(fs, size)
   if fs then
-    ns.style(fs, size)
+    ns.style(fs, size, nil, true)
   end
 end
 

@@ -179,7 +179,7 @@ function ns.create_wheel(name)
     local countdown = cooldown.GetCountdownFontString and
       cooldown:GetCountdownFontString()
     if countdown then
-      ns.style(countdown, countdown_size)
+      ns.style(countdown, countdown_size, nil, true)
     end
     segment.cooldown = cooldown
   end

@@ -72,7 +72,7 @@ local function make_row(side)
   local countdown = row.cooldown.GetCountdownFontString and
     row.cooldown:GetCountdownFontString()
   if countdown then
-    ns.style(countdown, (c.text_size or 13) + 1)
+    ns.style(countdown, (c.text_size or 13) + 1, nil, true)
   end
   row.label = ns.text(row, c.text_size or 13, "white", "OVERLAY",
                       "GameFontHighlight")

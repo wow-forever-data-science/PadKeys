@@ -95,7 +95,7 @@ pcall(timer.SetUseCircularEdge, timer, true)
 timer:SetHideCountdownNumbers(false)
 local countdown = timer.GetCountdownFontString and timer:GetCountdownFontString()
 if countdown then
-  ns.style(countdown, c.seal_countdown_size or 28)
+  ns.style(countdown, c.seal_countdown_size or 28, nil, true)
 end
 timer:Hide()
 

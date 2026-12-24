@@ -21,11 +21,12 @@ function ns.paint(text, shade)
 end
 
 -- Restyle a font string: the theme font at `size`, white (or `shade`), with
--- a drop shadow. A font file that can't be loaded leaves the string's own
--- font object.
-function ns.style(fs, size, shade)
+-- a drop shadow. `outline` adds a black outline, for text drawn on an icon,
+-- where a bright icon hides a shadow alone. A font file that can't be
+-- loaded leaves the string's own font object.
+function ns.style(fs, size, shade, outline)
   local _, current = fs:GetFont()
-  fs:SetFont(c.font, size or current or 12, "")
+  fs:SetFont(c.font, size or current or 12, outline and "OUTLINE" or "")
   local v = ns.grey[shade] or shade or 1
   fs:SetTextColor(v, v, v)
   fs:SetShadowColor(0, 0, 0, 1)
