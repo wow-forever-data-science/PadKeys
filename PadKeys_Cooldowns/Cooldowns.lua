@@ -9,6 +9,13 @@
 -- swipe and tint again on every refresh, so those changes run right after
 -- Blizzard's own (hooksecurefunc on the icon's methods).
 --
+-- Blizzard hides a tracked buff that isn't on you but keeps its slot
+-- until the viewer's next layout, a gap in the row. With pack_buffs the
+-- shown buff icons move up into the gaps whenever one shows or hides,
+-- placed as Blizzard's grid layout places them (the viewer is its own
+-- container; GridLayoutFrameMixin:Layout). Only SetPoint on the icons,
+-- which aren't protected, so it works in combat too.
+--
 -- The Cooldown Manager handles secret aura data in secure code. This only
 -- calls widget methods on its frames and keeps its own notes in a table of
 -- its own, never on Blizzard's frames, so Blizzard's code stays untainted.
@@ -108,6 +115,36 @@ local function skin_bar(item)
   ns.conceal(bar.Pip)
 end
 
+local function by_layout_index(a, b)
+  return a.layoutIndex < b.layoutIndex
+end
+
+-- The shown buff icons, in order, one after another from the viewer's
+-- corner: the grid layout with only those icons.
+local function pack(viewer)
+  local shown = {}
+  for _, child in ipairs({ viewer:GetChildren() }) do
+    if child.layoutIndex and child:IsShown() and not child.ignoreInLayout then
+      shown[#shown + 1] = child
+    end
+  end
+  table.sort(shown, by_layout_index)
+  local right = viewer.layoutFramesGoingRight
+  local up = viewer.layoutFramesGoingUp
+  local corner = (up and "BOTTOM" or "TOP") .. (right and "LEFT" or "RIGHT")
+  local offset = 0
+  for _, item in ipairs(shown) do
+    item:ClearAllPoints()
+    if viewer.isHorizontal then
+      item:SetPoint(corner, viewer, corner, right and offset or -offset, 0)
+      offset = offset + item:GetWidth() + (viewer.childXPadding or 0)
+    else
+      item:SetPoint(corner, viewer, corner, 0, up and offset or -offset)
+      offset = offset + item:GetHeight() + (viewer.childYPadding or 0)
+    end
+  end
+end
+
 local function skin(item, kind, viewer_name)
   if skinned[item] then
     return
@@ -147,6 +184,14 @@ local function skin(item, kind, viewer_name)
     ns.tint(item.CooldownFlash.Flipbook, "white")
   end
   skin_bar(item)
+  if c.pack_buffs and kind == "buff" then
+    local viewer = _G[viewer_name]
+    local function repack()
+      pack(viewer)
+    end
+    item:HookScript("OnShow", repack)
+    item:HookScript("OnHide", repack)
+  end
 
   if swipes[kind] and item.RefreshSpellCooldownInfo then
     hooksecurefunc(item, "RefreshSpellCooldownInfo", swipes[kind])
