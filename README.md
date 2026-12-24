@@ -403,7 +403,9 @@ the frames still work, and Edit Mode still moves them.
   of red, blue and dark; buff swipes are black; buff bars are light grey
   on black. Text on icons has a black outline; buff icons' countdown and
   stacks are twice Blizzard's size (`buff_text_scale`). Tracked buffs
-  close up: a buff that isn't on you leaves no gap (`pack_buffs`).
+  close up: a buff that isn't on you leaves no gap (`pack_buffs`), and
+  show only auras on you, not your Renew on your target
+  (`own_buffs_only`).
 - **PadKeys_Totems**: the totem bar's buttons and slots get the black
   border; Blizzard's frame art and the element-coloured frames go
   (`element_colors = true` keeps the colours).
@@ -1791,6 +1793,9 @@ is loaded.
     no gap. The middle one goes on: it shows between them. One runs out
     in combat: the others close up at once. Edit Mode or the Cooldown
     Manager's options open: every slot shows, in Blizzard's order.
+101. **Own buffs only**: track Renew. Renew yourself: its icon shows.
+    Target a friend and Renew them, not yourself: no Renew icon, and the
+    other tracked buffs close up. Renew yourself too: it shows again.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
