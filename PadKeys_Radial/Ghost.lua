@@ -84,7 +84,7 @@ local function make_icon(radius_scale, index)
   local countdown = cooldown.GetCountdownFontString and
     cooldown:GetCountdownFontString()
   if countdown then
-    ns.style(countdown, c.countdown_size or 11)
+    ns.style(countdown, c.countdown_size or 11, nil, true)
   end
   return { holder = holder, icon = icon, glow = glow, edge = edge,
            glow_frame = glow_frame, cooldown = cooldown }

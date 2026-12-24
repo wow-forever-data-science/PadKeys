@@ -71,7 +71,7 @@ local function make_icon(parent)
   local countdown = f.cooldown.GetCountdownFontString and
     f.cooldown:GetCountdownFontString()
   if countdown then
-    ns.style(countdown, t.countdown_size or 11)
+    ns.style(countdown, t.countdown_size or 11, nil, true)
   end
   f:Hide()
   return f

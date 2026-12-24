@@ -22,7 +22,7 @@ local ACTIONS = 12 -- three pages of four (Call of the Elements, ...)
 
 local function style_text(fs, size)
   if fs then
-    ns.style(fs, size)
+    ns.style(fs, size, nil, true)
   end
 end
 
