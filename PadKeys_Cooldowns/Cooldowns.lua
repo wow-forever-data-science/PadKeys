@@ -45,9 +45,11 @@ local function hide_ring(frame)
   end
 end
 
-local function style_text(fs, size)
+-- `scale` times `size`, or times the font string's own size.
+local function style_text(fs, size, scale)
   if fs then
-    ns.style(fs, size, nil, true)
+    local _, current = fs:GetFont()
+    ns.style(fs, (size or current or 12) * (scale or 1), nil, true)
   end
 end
 
@@ -123,21 +125,23 @@ local function skin(item, kind, viewer_name)
     ns.skin_icon(holder, icon, 0, c.rounded)
   end
 
+  -- Buff icons' text at buff_text_scale times Blizzard's size; the
+  -- Essential countdown at countdown_size; the rest at Blizzard's size.
+  local scale = kind ~= "cooldown" and c.buff_text_scale or 1
   local cooldown = item.GetCooldownFrame and item:GetCooldownFrame()
   if cooldown and cooldown.GetCountdownFontString then
-    -- The other viewers keep Blizzard's size, in the theme font.
     local essential = viewer_name == "EssentialCooldownViewer"
     style_text(cooldown:GetCountdownFontString(),
-               essential and c.countdown_size or nil)
+               essential and c.countdown_size or nil, scale)
   end
   if item.ChargeCount then
-    style_text(item.ChargeCount.Current)
+    style_text(item.ChargeCount.Current, nil, scale)
   end
   if item.Applications then
-    style_text(item.Applications.Applications)
+    style_text(item.Applications.Applications, nil, scale)
   end
   if kind == "bar" and item.Icon then
-    style_text(item.Icon.Applications)
+    style_text(item.Icon.Applications, nil, scale)
   end
   if item.CooldownFlash and item.CooldownFlash.Flipbook then
     ns.tint(item.CooldownFlash.Flipbook, "white")
