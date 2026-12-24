@@ -16,6 +16,12 @@
 -- container; GridLayoutFrameMixin:Layout). Only SetPoint on the icons,
 -- which aren't protected, so it works in combat too.
 --
+-- A tracked buff looks for its aura on you, then on your target (Renew
+-- on the mob or friend you target). With own_buffs_only an icon showing
+-- an aura on the target gets alpha 0 and leaves the row. Which unit it
+-- is: the unit name Blizzard keeps on the icon (auraDataUnit, "player"
+-- or "target", a plain string), read after each RefreshData.
+--
 -- The Cooldown Manager handles secret aura data in secure code. This only
 -- calls widget methods on its frames and keeps its own notes in a table of
 -- its own, never on Blizzard's frames, so Blizzard's code stays untainted.
@@ -115,6 +121,9 @@ local function skin_bar(item)
   ns.conceal(bar.Pip)
 end
 
+-- Buff icons showing an aura on the target, not on you.
+local on_target = setmetatable({}, { __mode = "k" })
+
 local function by_layout_index(a, b)
   return a.layoutIndex < b.layoutIndex
 end
@@ -124,7 +133,8 @@ end
 local function pack(viewer)
   local shown = {}
   for _, child in ipairs({ viewer:GetChildren() }) do
-    if child.layoutIndex and child:IsShown() and not child.ignoreInLayout then
+    if child.layoutIndex and child:IsShown() and not child.ignoreInLayout
+       and not on_target[child] then
       shown[#shown + 1] = child
     end
   end
@@ -191,6 +201,19 @@ local function skin(item, kind, viewer_name)
     end
     item:HookScript("OnShow", repack)
     item:HookScript("OnHide", repack)
+  end
+  if c.own_buffs_only and kind == "buff" and item.RefreshData then
+    local viewer = _G[viewer_name]
+    hooksecurefunc(item, "RefreshData", function(self)
+      local target = self.auraDataUnit == "target" or nil
+      if on_target[self] ~= target then
+        on_target[self] = target
+        self:SetAlpha(target and 0 or 1)
+        if c.pack_buffs then
+          pack(viewer)
+        end
+      end
+    end)
   end
 
   if swipes[kind] and item.RefreshSpellCooldownInfo then

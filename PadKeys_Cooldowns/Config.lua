@@ -26,6 +26,9 @@ ns.config.cooldowns = {
   -- Tracked buffs: the shown icons close up, no gap where a buff that
   -- isn't on you keeps its slot. false: Blizzard's fixed slots.
   pack_buffs = true,
+  -- Tracked buffs: only auras on you. Blizzard also shows one on your
+  -- target (your Renew on a friend or a mob); true hides those.
+  own_buffs_only = true,
   -- Buff icons and buff bars: their countdown and stacks this many times
   -- Blizzard's size, outlined as all text on icons.
   buff_text_scale = 2,

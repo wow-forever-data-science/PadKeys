@@ -141,7 +141,8 @@ local function buffs_edge(viewer)
   local s = viewer:GetEffectiveScale() / readout:GetEffectiveScale()
   local cx, cy = readout:GetCenter()
   for _, icon in ipairs({ viewer:GetChildren() }) do
-    if icon:IsShown() and icon:GetRight() then
+    -- Alpha 0: a buff on your target (PadKeys_Cooldowns own_buffs_only).
+    if icon:IsShown() and icon:GetAlpha() > 0 and icon:GetRight() then
       local r, b = icon:GetRight() * s - cx, icon:GetBottom() * s - cy
       right = math.max(right or r, r)
       bottom = math.min(bottom or b, b)
