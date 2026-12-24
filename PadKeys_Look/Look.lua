@@ -7,9 +7,6 @@
 --   again on every ADDON_LOADED.
 -- * Names and damage numbers above heads are drawn by the game from the
 --   UNIT_NAME_FONT and DAMAGE_TEXT_FONT globals, read once at login.
--- * Blizzard's buff and debuff icons: their timer and stack count with a
---   black outline, buff_text_scale times Blizzard's size. Each icon's
---   text is restyled once, after Blizzard first fills the row.
 -- * Chat windows get a black background, saved in the game's own chat
 --   window settings (SetChatWindowColor / SetChatWindowAlpha), so
 --   Blizzard's fade on mouseover keeps working. Blizzard's FCF_SetWindow*
@@ -65,33 +62,6 @@ if c.game_font then
   UNIT_NAME_FONT = font
   DAMAGE_TEXT_FONT = font
   restyle_fonts()
-end
-
--- Each font string's own size, kept from before the first restyle.
-local buff_sizes = setmetatable({}, { __mode = "k" })
-
-local function style_buff_text(fs)
-  if fs and not buff_sizes[fs] then
-    local _, size = fs:GetFont()
-    buff_sizes[fs] = size or 10
-    ns.style(fs, buff_sizes[fs] * c.buff_text_scale, nil, true)
-  end
-end
-
-local function style_buffs(frame)
-  for _, button in ipairs(frame.auraFrames or {}) do
-    style_buff_text(button.Duration)
-    style_buff_text(button.Count)
-  end
-end
-
-if c.buff_text_scale then
-  for _, frame in ipairs({ BuffFrame, DebuffFrame }) do
-    if frame and frame.UpdateAuraButtons then
-      style_buffs(frame)
-      hooksecurefunc(frame, "UpdateAuraButtons", style_buffs)
-    end
-  end
 end
 
 local owner = CreateFrame("Frame", "PadKeysLookOwner", UIParent)

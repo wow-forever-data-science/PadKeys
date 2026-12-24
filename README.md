@@ -386,10 +386,7 @@ ExtraBold, `ns.config.theme.font` in `PadKeys/Config.lua`), keeping
 Blizzard's sizes and outlines. Names and damage numbers above heads change
 after a relog. Chat windows get a black background through Blizzard's own
 chat window settings, so they still fade with the mouse as before.
-Blizzard's buff and debuff icons show their timer and stack count with a
-black outline at twice Blizzard's size (`buff_text_scale`).
-`game_font`, `buff_text_scale` and `chat_alpha` are in
-`PadKeys_Look/Config.lua`.
+`game_font` and `chat_alpha` are in `PadKeys_Look/Config.lua`.
 
 ## Cooldown Manager, totem bar and combo points
 
@@ -405,7 +402,8 @@ the frames still work, and Edit Mode still moves them.
   Manager's options. Out of range, no mana and not usable are grey instead
   of red, blue and dark; buff swipes are black; buff bars are light grey
   on black. Text on icons has a black outline; buff icons' countdown and
-  stacks are twice Blizzard's size (`buff_text_scale`).
+  stacks are twice Blizzard's size (`buff_text_scale`). Tracked buffs
+  close up: a buff that isn't on you leaves no gap (`pack_buffs`).
 - **PadKeys_Totems**: the totem bar's buttons and slots get the black
   border; Blizzard's frame art and the element-coloured frames go
   (`element_colors = true` keeps the colours).
@@ -1783,12 +1781,16 @@ is loaded.
     stays after Moonfire, send
     `/run local i=C_Spell.GetSpellInfo(8921) print(i.maxRange, C_Spell.IsSpellHarmful(8921))`.
 99. **Buff text**: put a buff on yourself that stacks or runs out
-    (Rejuvenation, a weapon poison): its timer and stack count, in the
-    buff frame and on the tracked buffs at the pointer, are twice their
-    old size with a black outline, readable on a bright green icon. A
-    debuff the same. Too big: lower `buff_text_scale` in
-    `PadKeys_Look/Config.lua` (buff frame) or
-    `PadKeys_Cooldowns/Config.lua` (tracked buffs).
+    (Rejuvenation, a weapon poison): its timer and stack count on the
+    tracked buffs at the pointer are twice their old size with a black
+    outline, readable on a bright green icon. Blizzard's buff frame keeps
+    its own text. Too big: lower `buff_text_scale` in
+    `PadKeys_Cooldowns/Config.lua`.
+100. **Tracked buffs close up**: track three buffs in the Cooldown
+    Manager and have the first and third on you: they sit side by side,
+    no gap. The middle one goes on: it shows between them. One runs out
+    in combat: the others close up at once. Edit Mode or the Cooldown
+    Manager's options open: every slot shows, in Blizzard's order.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays
