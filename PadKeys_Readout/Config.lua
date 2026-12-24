@@ -200,11 +200,11 @@ ns.config.readout = {
     },
   },
 
-  -- Your health and mana out of combat (Vitals.lua): two arcs around the
+  -- Your health and mana, also in combat (Vitals.lua): two arcs around the
   -- cast and swing ring, drawn like it, towards the G wheel's food and
   -- drink: health red south-east (food), mana blue south-west (drink). Each
   -- fills counter-clockwise, the rest a faint track, with its percent just
-  -- outside; each shows at `low` or less, combat hides both. No mana:
+  -- outside; each shows at `low` or less, in combat too. No mana:
   -- no mana arc. Angles in degrees counter-clockwise from east; an arc
   -- fills from `from` towards `to`, in 2.5 degree steps.
   vitals = {

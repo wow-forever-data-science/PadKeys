@@ -715,7 +715,7 @@ of the size it had; holding G covers it while the wheel is open:
   already on you stays hidden in combat, found by its place in the row
   (the game hides which debuff an icon is then); one that lands in combat
   shows until combat ends;
-- your **health and mana**, out of combat: two arcs around the cast
+- your **health and mana**, in and out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
   south-east) and drink (mana, blue, south-west), each with its percent just
   outside; each at 60% or less (`vitals.low`), never while dead or a
@@ -1667,7 +1667,8 @@ is loaded.
     pointer (towards the food) and a blue one south-west (towards the drink),
     each with its percent outside, at 60% or less. Eat and drink: they
     fill counter-clockwise, the percent counts up, and each goes above
-    60%. In combat none shows. On a warrior or rogue no blue arc.
+    60%. Fight with no potions in your bags and drop under 60%: both
+    arcs show in combat too. On a warrior or rogue no blue arc.
 81. **Pointer dot and swing hairline**: new textures, so restart the
     client first. Over open ground a small solid white dot is the
     pointer. Open your bags and move over them: the dot stays on top,
