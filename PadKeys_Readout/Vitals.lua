@@ -1,10 +1,10 @@
--- Your health and mana out of combat as two arcs around the cast and
+-- Your health and mana, in and out of combat, as two arcs around the cast and
 -- swing ring (Config.lua, readout.vitals), drawn as that ring is, towards
--- the G wheel's food and drink out of combat: health red south-east (the
+-- the G wheel's food and drink: health red south-east (the
 -- food), mana blue south-west (the drink). Each fills counter-clockwise, the
 -- empty part a faint track, with its percent just outside. Each shows
--- at vitals.low (60%) or less; combat hides both, and so does being dead
--- or a ghost. No mana (a warrior, a rogue):
+-- at vitals.low (60%) or less, also in combat (with or without potions
+-- in your bags); being dead or a ghost hides both. No mana (a warrior, a rogue):
 -- no mana arc.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
@@ -68,10 +68,6 @@ end)()
 
 local to_100 = CurveConstants and CurveConstants.ScaleTo100
 
-local function in_combat()
-  return InCombatLockdown() or UnitAffectingCombat("player")
-end
-
 local function dead()
   return UnitIsDeadOrGhost("player")
 end
@@ -121,7 +117,7 @@ local mana = make_arc(v.mana, v.mana_color or { 0.25, 0.5, 1 })
 -- read(curve): the percent through the curve, maybe secret.
 local function fill(arc, read)
   local read_ok, shown = pcall(read, low)
-  if in_combat() or dead() or not (low and read_ok and shown ~= nil and
+  if dead() or not (low and read_ok and shown ~= nil and
                          pcall(arc.show.SetAlpha, arc.show, shown)) then
     arc.show:SetAlpha(0)
     return
@@ -175,8 +171,6 @@ events:RegisterUnitEvent("UNIT_POWER_UPDATE", "player")
 events:RegisterUnitEvent("UNIT_MAXPOWER", "player")
 events:RegisterUnitEvent("UNIT_DISPLAYPOWER", "player")
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
-events:RegisterEvent("PLAYER_REGEN_DISABLED")
-events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("PLAYER_DEAD")
 events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
