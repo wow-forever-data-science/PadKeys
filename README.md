@@ -730,6 +730,7 @@ of the size it had; holding G covers it while the wheel is open:
   Your own buffs in `totems.casts` (**Elune's Light**, the Night Elf
   racial, and a shaman's **Lightning Mastery**, which the Cooldown
   Manager doesn't offer) join the row after them, timed from your cast;
+  their seconds are as big as on the tracked buffs (`totems.same_text`);
   They join the tracked buffs' line, right after the last one showing
   (or take the buffs' corner on the ring while none shows);
 - a **buff you need that is missing**, in combat, just above the
@@ -1793,6 +1794,12 @@ is loaded.
     no gap. The middle one goes on: it shows between them. One runs out
     in combat: the others close up at once. Edit Mode or the Cooldown
     Manager's options open: every slot shows, in Blizzard's order.
+101. **Same buff text**: as a Night Elf with a tracked buff (any spell
+    in the Cooldown Manager's Tracked Buffs) that has shown once since
+    login, cast Elune's Light: its seconds at the pointer are as big as
+    the tracked buff's. Too big or small for you: `buff_text_scale` in
+    `PadKeys_Cooldowns/Config.lua` sets both. Still small: send
+    `/run local i=BuffIconCooldownViewer:GetChildren() print(i and select(2,i:GetCooldownFrame():GetCountdownFontString():GetFont()), i and i:GetEffectiveScale())`.
 101. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
