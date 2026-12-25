@@ -283,6 +283,10 @@ ns.config.readout = {
     y = 35,
     beside_buffs = true,
     countdown = true,
+    -- The seconds as big as on the tracked buffs (PadKeys_Cooldowns
+    -- buff_text_scale), so Elune's Light reads like Renew. false, or
+    -- while no tracked buff has shown yet: countdown_size.
+    same_text = true,
     countdown_size = 12,
     -- Your own buffs on the same row, after the totems: name (your
     -- client's language) = seconds, timed from your cast.

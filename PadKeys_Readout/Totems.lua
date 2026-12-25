@@ -15,6 +15,9 @@
 -- icon or no duration (a summon that never runs out) is left out. Nothing here is
 -- secure, and nothing takes the mouse.
 --
+-- Their countdown is as big as the tracked buffs' (same_text): its size
+-- is read from a tracked buff icon on each update, times the scales.
+--
 -- Your own buffs in totems.casts (Elune's Light) join the row after the
 -- totems. Auras can't be read in combat, so each is timed from your own
 -- cast (UNIT_SPELLCAST_SUCCEEDED, matched by name) for its listed
@@ -68,13 +71,48 @@ local function make_icon(parent)
   f.cooldown:SetReverse(true)
   f.cooldown:SetSwipeColor(0, 0, 0, 0.6)
   f.cooldown:SetHideCountdownNumbers(not t.countdown)
-  local countdown = f.cooldown.GetCountdownFontString and
+  f.countdown = f.cooldown.GetCountdownFontString and
     f.cooldown:GetCountdownFontString()
-  if countdown then
-    ns.style(countdown, t.countdown_size or 11, nil, true)
+  if f.countdown then
+    ns.style(f.countdown, t.countdown_size or 11, nil, true)
   end
   f:Hide()
   return f
+end
+
+-- The tracked buffs' countdown size (PadKeys_Cooldowns buff_text_scale),
+-- in this row's scale, read from one of their icons; nil while the
+-- Cooldown Manager has handed out none. Font sizes and scales are plain.
+local function buff_countdown_size()
+  local viewer = BuffIconCooldownViewer
+  if not viewer then
+    return nil
+  end
+  for _, item in ipairs({ viewer:GetChildren() }) do
+    local cooldown = item.GetCooldownFrame and item:GetCooldownFrame()
+    local fs = cooldown and cooldown.GetCountdownFontString and
+      cooldown:GetCountdownFontString()
+    local font_size = fs and select(2, fs:GetFont())
+    if font_size then
+      return font_size * item:GetEffectiveScale() / row:GetEffectiveScale()
+    end
+  end
+end
+
+-- Every icon's countdown, as big as on the tracked buffs when same_text.
+local text_size
+local function size_text(all)
+  local want = t.same_text and buff_countdown_size() or
+               t.countdown_size or 11
+  if math.abs(want - (text_size or 0)) < 0.5 then
+    return
+  end
+  text_size = want
+  for _, f in ipairs(all) do
+    if f.countdown then
+      ns.style(f.countdown, want, nil, true)
+    end
+  end
 end
 
 local icons = {}
@@ -89,6 +127,11 @@ for name, seconds in pairs(t.casts or {}) do
 end
 
 local function update()
+  local all = { unpack(icons) }
+  for _, cast in pairs(casts) do
+    all[#all + 1] = cast.frame
+  end
+  size_text(all)
   local shown = {}
   for slot = 1, slots do
     local f = icons[slot]
