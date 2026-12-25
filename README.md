@@ -770,6 +770,15 @@ if Blizzard's own timeline never shows in a boss fight, the boss rows
 won't either. Sizes, places and switches are in
 `PadKeys_Readout/Config.lua`.
 
+Most of them can also be changed in game: **Options > AddOns > PadKeys >
+Readout**. Showing or hiding a part (ring, swing timer, health and mana,
+big cooldowns, totems, missing buff, pet, boss abilities, target's cast)
+applies at once; settings marked (reload) apply after the page's Reload
+UI button. What you set is saved for the whole account (`PadKeysDB`) and
+wins over `Config.lua`; Blizzard's Defaults button on the page puts the
+`Config.lua` values back. A part that was off at login needs a reload to
+turn on.
+
 ### Less at the mouse while your eyes are busy
 
 Four kinds of things show at the mouse:
@@ -1801,9 +1810,17 @@ is loaded.
     the tracked buff's. Too big or small for you: `buff_text_scale` in
     `PadKeys_Cooldowns/Config.lua` sets both. Still small: send
     `/run local i=BuffIconCooldownViewer:GetChildren() print(i and select(2,i:GetCooldownFrame():GetCountdownFontString():GetFont()), i and i:GetEffectiveScale())`.
-101. **Own buffs only**: track Renew. Renew yourself: its icon shows.
+102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+103. **In-game options**: Esc > Options > AddOns > PadKeys > Readout.
+    Untick Swing timer: the hairline goes at once. Tick it: it is back.
+    Same for the cast ring, health and mana, big cooldowns, totems,
+    missing buff, pet, boss abilities and target's cast. Move the Cast
+    ring size slider, press Reload UI: the ring has the new size, also
+    after a relog. Press Blizzard's Defaults on the page, then Reload UI:
+    all as in `Config.lua`. A part off at login and ticked: chat says to
+    reload. Lua error on opening the page: send it (PadKeys_Debug).
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

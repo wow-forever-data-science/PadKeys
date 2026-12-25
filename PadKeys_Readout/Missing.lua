@@ -69,7 +69,8 @@ local function group_names()
 end
 
 local size = m.size or 29
-local frame = CreateFrame("Frame", nil, readout)
+local frame = CreateFrame("Frame", nil,
+                          ns.readout_part("missing", "missing.enabled"))
 frame:SetSize(size, size)
 frame:SetPoint(m.point or "BOTTOM", readout, "CENTER", m.x or 0, m.y or 22)
 frame:EnableMouse(false)

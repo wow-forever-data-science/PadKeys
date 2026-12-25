@@ -72,7 +72,7 @@ end
 
 -- --- Icons ------------------------------------------------------------------
 
-local column = CreateFrame("Frame", nil, readout)
+local column = CreateFrame("Frame", nil, ns.readout_part("big", "big.enabled"))
 column:SetSize(size, size)
 column:SetPoint("LEFT", readout, "CENTER", b.x or 92, b.y or 0)
 column:EnableMouse(false)

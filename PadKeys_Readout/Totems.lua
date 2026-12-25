@@ -41,7 +41,8 @@ local function is_secret(v)
   return issecretvalue and issecretvalue(v)
 end
 
-local row = CreateFrame("Frame", nil, readout)
+local part = ns.readout_part("totems", "totems.enabled")
+local row = CreateFrame("Frame", nil, part)
 local point = t.point or "BOTTOMLEFT"
 row:SetSize(1, size)
 row:SetPoint(point, readout, "CENTER", t.x or 62, t.y or 96)
@@ -49,7 +50,7 @@ row:EnableMouse(false)
 ns.attend(row) -- info: dims while the mouse moves (PadKeys Attention.lua)
 
 -- The buffs' icons: over the row, following it, never dimmed.
-local buff_row = CreateFrame("Frame", nil, readout)
+local buff_row = CreateFrame("Frame", nil, part)
 buff_row:SetAllPoints(row)
 buff_row:EnableMouse(false)
 

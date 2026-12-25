@@ -27,7 +27,8 @@ end
 local MEDIA = "Interface\\AddOns\\PadKeys_Readout\\Media\\"
 local size = p.size or 30
 
-local frame = CreateFrame("Frame", "PadKeysReadoutPet", readout)
+local frame = CreateFrame("Frame", "PadKeysReadoutPet",
+                          ns.readout_part("pet", "pet.enabled"))
 frame:SetSize(size, size)
 frame:SetPoint("TOPRIGHT", readout, "CENTER", p.x or 15, p.y or -88)
 frame:EnableMouse(false)
