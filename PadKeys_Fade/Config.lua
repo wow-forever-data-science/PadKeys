@@ -1,4 +1,6 @@
--- PadKeys_Fade settings. Edit, then /reload.
+-- PadKeys_Fade settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -154,3 +156,6 @@ ns.config.fade = {
     announce = true,     -- a chat line when it switches
   },
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("fade", ns.config.fade)

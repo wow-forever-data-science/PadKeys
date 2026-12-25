@@ -44,3 +44,6 @@ ns.config.auras = {
   linger = 2,
   fade_time = 1,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("auras", ns.config.auras)

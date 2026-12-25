@@ -1,4 +1,6 @@
--- PadKeys_Cooldowns settings. Edit, then /reload. Which spells show, the
+-- PadKeys_Cooldowns settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file. Which spells show, the
 -- layout, size and the timer are Blizzard's Cooldown Manager settings
 -- (Edit Mode, and the Cooldown Manager's own options).
 
@@ -33,3 +35,6 @@ ns.config.cooldowns = {
   -- Blizzard's size, outlined as all text on icons.
   buff_text_scale = 2,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("cooldowns", ns.config.cooldowns)

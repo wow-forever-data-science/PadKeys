@@ -16,3 +16,4 @@ QuestItems.lua
 Lights.lua
 Ghost.lua
 Place.lua
+Options.lua

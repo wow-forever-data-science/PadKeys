@@ -9,3 +9,4 @@
 Config.lua
 Fade.lua
 Roles.lua
+Options.lua

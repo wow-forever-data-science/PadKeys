@@ -1,4 +1,6 @@
--- PadKeys_Totems settings. Edit, then /reload. Move or resize the totem
+-- PadKeys_Totems settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file. Move or resize the totem
 -- bar in Blizzard's Edit Mode, as before.
 
 local ns = PadKeys
@@ -16,3 +18,6 @@ ns.config.totems = {
   count_size = 10,
   countdown_size = 13,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("totems_bar", ns.config.totems)

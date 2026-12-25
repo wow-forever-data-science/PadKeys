@@ -1,4 +1,6 @@
--- PadKeys_Combo settings. Edit, then /reload.
+-- PadKeys_Combo settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -26,3 +28,6 @@ ns.config.combo = {
   -- the count secret (addons can show it but not count it).
   number_size = 14,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("combo", ns.config.combo)

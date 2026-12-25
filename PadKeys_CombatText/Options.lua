@@ -1,0 +1,16 @@
+-- The Combat text page in Options > AddOns > PadKeys (PadKeys Options.lua).
+-- Settings marked live apply at once; the rest after Reload UI.
+
+local ns = PadKeys
+if not ns.options_page then
+  return
+end
+
+ns.options_page("Combat text", "combattext", ns.config.combattext, {
+  { key = "target.enabled", label = "Your hits at the target's nameplate" },
+  { key = "target.show_misses", label = "Misses at the nameplate" },
+  { key = "target.fallback", label = "Beside the target frame without a nameplate" },
+  { key = "misses.enabled", label = "Misses at the mouse" },
+  { key = "incoming.enabled", label = "Hits you take" },
+  { key = "incoming.show_misses", label = "Misses on you" },
+})

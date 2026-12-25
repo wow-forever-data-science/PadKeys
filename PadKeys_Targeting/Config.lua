@@ -69,3 +69,6 @@ ns.config.interact = {
 --   SoftTargetFriendRange 40  about your healing range
 --   SoftTargetIconFriend  1   an icon over the ally a heal will land on
 --   autoSelfCast          1   a helpful spell with no ally lands on you
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("interact", ns.config.interact)

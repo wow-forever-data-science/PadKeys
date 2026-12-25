@@ -1,4 +1,6 @@
--- PadKeys_Combat settings. Edit, then /reload.
+-- PadKeys_Combat settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -184,3 +186,6 @@ ns.config.combat.buffs = {
     },
   },
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("combat", ns.config.combat)

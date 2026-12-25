@@ -1,4 +1,6 @@
--- PadKeys_Ready settings. Edit, then /reload.
+-- PadKeys_Ready settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -44,3 +46,6 @@ ns.config.ready = {
   -- Only in combat, or with an enemy targeted. false flashes them always.
   only_when_fighting = true,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("ready", ns.config.ready)

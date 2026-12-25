@@ -11,3 +11,4 @@ Combat.lua
 Meter.lua
 Buffs.lua
 LongBuffs.lua
+Options.lua

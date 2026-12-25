@@ -1,4 +1,6 @@
--- PadKeys_NotReady settings. Edit, then /reload.
+-- PadKeys_NotReady settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -41,3 +43,6 @@ ns.config.not_ready = {
   -- leaves the debuff out at the mouse (debuffs_hide).
   bandage = true,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("not_ready", ns.config.not_ready)

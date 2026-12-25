@@ -8,3 +8,4 @@
 
 Config.lua
 Look.lua
+Options.lua
