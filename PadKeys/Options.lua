@@ -130,7 +130,7 @@ end
 -- One setting on a page. item: key (dotted path), label, tooltip, and
 -- min/max/step for a number or choices ({ value, text } pairs) for a
 -- string; live as above.
-local function add_item(category, section, config, item)
+local function add_item(category, section, config, item, on_change)
   local default = get_path(defaults[section], item.key)
   local kind = type(default)
   if kind ~= "boolean" and kind ~= "number" and kind ~= "string" then
@@ -182,6 +182,9 @@ local function add_item(category, section, config, item)
     if not applied then
       hint_reload(item.label)
     end
+    if on_change then
+      on_change(item.key, value)
+    end
   end
 
   local var_type = ({ boolean = Settings.VarType.Boolean,
@@ -213,8 +216,9 @@ end
 
 -- A page under PadKeys for `section` (as given to ns.load_options), its
 -- settings changing `config`. items: settings as add_item takes them, and
--- { header = "text" } to start a group.
-function ns.options_page(title, section, config, items)
+-- { header = "text" } to start a group. on_change(key, value), optional,
+-- runs after any of them changes (a preview). Returns the page's category.
+function ns.options_page(title, section, config, items, on_change)
   if not (ensure_root() and defaults[section]) then
     return
   end
@@ -225,9 +229,10 @@ function ns.options_page(title, section, config, items)
     if item.header then
       add_header(layout, item.header)
     else
-      add_item(category, section, config, item)
+      add_item(category, section, config, item, on_change)
     end
   end
+  return category
 end
 
 local events = CreateFrame("Frame")
