@@ -810,11 +810,14 @@ Four kinds of things show at the mouse:
 | Kind | What | Dims |
 |---|---|---|
 | Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
-| Info | totems, ready big cooldowns, debuffs, health and mana arcs | to 5% |
+| Info | totems, ready big cooldowns, debuffs, health and mana arcs | to 5% (debuffs not while you cast) |
 | Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
 | Self buffs | tracked buffs, timed own buffs (`totems.casts`: Lightning Mastery, Elune's Light) | never |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
+- Debuffs skip the cast: they stay while you cast
+  (`debuffs_dim_on_cast` in Readout's `Config.lua`, or "Debuffs dim
+  while casting" on the Readout page)
 - It comes back 0.5 s after the last of them (a still mouse, no cast, no warning)
 - Only plain warnings dim it: a missing or running-out buff, heavy damage
   (3 s), a boss ability. Low health or mana is secret in combat, so it
@@ -1845,6 +1848,10 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+108. **Debuffs while casting**: with a debuff on you, cast a long spell
+    with the mouse still: the debuffs stay; totems and the big cooldowns
+    dim. Move the mouse: the debuffs dim too. Tick "Debuffs dim while
+    casting" on the Readout page: they dim on the next cast.
 107. **Power ring**: as a warrior, hit a mob: a thin red ring between
     the swing hairline and the health arc fills clockwise from the top as
     rage builds. Leave combat: it stays while rage decays, gone at 0. As

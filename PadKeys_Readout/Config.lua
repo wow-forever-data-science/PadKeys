@@ -281,6 +281,9 @@ ns.config.readout = {
   debuffs_x = -40,
   debuffs_y = 0,
   debuffs_scale = 0.92,
+  -- Debuffs dim while the mouse moves or a warning is up (PadKeys
+  -- attention); true dims them while you cast too.
+  debuffs_dim_on_cast = false,
   -- Debuffs never shown there (spell IDs, or names as the tooltip shows
   -- them, in your client's language): invisible, their slot stays.
   -- Pressing a bandage under Recently Bandaged flashes it above the
