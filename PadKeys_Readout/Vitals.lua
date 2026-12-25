@@ -75,8 +75,10 @@ end
 -- One arc: pieces from `from` to `to` degrees (counter-clockwise from
 -- east), filling in that order. Each piece is the whole ring's square,
 -- turned so its piece sits at its angle.
+local part = ns.readout_part("vitals", "vitals.enabled")
+
 local function make_arc(arc, color)
-  local frame = CreateFrame("Frame", nil, readout)
+  local frame = CreateFrame("Frame", nil, part)
   frame:SetSize(v.size or 85, v.size or 85)
   frame:SetPoint("CENTER", readout, "CENTER")
   ns.attend(frame) -- info: dims while the mouse moves (PadKeys Attention.lua)

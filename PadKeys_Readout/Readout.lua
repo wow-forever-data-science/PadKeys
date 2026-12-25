@@ -26,6 +26,36 @@ frame:SetFrameStrata("DIALOG")
 frame:SetSize(1, 1)
 frame:EnableMouse(false)
 
+-- Each part (ring, swing, big cooldowns, ...) builds its frames in a
+-- holder of its own, so the in-game options can show or hide it at once
+-- (Options.lua). path: its on/off setting in the readout config.
+local parts = {}
+
+function ns.readout_part(key, path)
+  local holder = CreateFrame("Frame", nil, frame)
+  holder:SetAllPoints(frame)
+  holder:EnableMouse(false)
+  parts[key] = holder
+  local tbl, last = c, path
+  if path:find("%.") then
+    local first
+    first, last = path:match("^([^.]+)%.(.+)$")
+    tbl = c[first]
+  end
+  holder:SetShown(tbl[last] and true or false)
+  return holder
+end
+
+-- Shows or hides a part now; false if it was never built (off at login).
+function ns.show_readout_part(key, shown)
+  local holder = parts[key]
+  if not holder then
+    return false
+  end
+  holder:SetShown(shown)
+  return true
+end
+
 local function is_secret(v)
   return issecretvalue and issecretvalue(v)
 end
@@ -52,9 +82,9 @@ end
 -- --- Rows (target cast, boss abilities) ---------------------------------------
 
 -- side "left": the label left of the icon, for rows left of the pointer.
-local function make_row(side)
+local function make_row(side, parent)
   local size = c.icon_size or 28
-  local row = CreateFrame("Frame", nil, frame)
+  local row = CreateFrame("Frame", nil, parent)
   row:SetSize(size, size)
   ns.box(row, 0, c.rounded)
   row.icon = row:CreateTexture(nil, "ARTWORK")
@@ -88,7 +118,7 @@ local function make_row(side)
   return row
 end
 
-local cast_row = make_row()
+local cast_row = make_row(nil, ns.readout_part("target_cast", "target_cast"))
 cast_row:SetPoint("TOPLEFT", frame, "CENTER", c.x or 92, (c.y or -80) + (c.icon_size or 28) + 4)
 cast_row.cooldown:SetReverse(true)
 cast_row.cooldown:SetHideCountdownNumbers(true)
@@ -122,8 +152,9 @@ end
 -- Boss rows, upper left of the pointer, stacking upwards:
 -- rows[i].event = the timeline event ID.
 local boss_rows = {}
+local boss_part = ns.readout_part("boss", "boss")
 for i = 1, c.boss_rows or 3 do
-  local row = make_row("left")
+  local row = make_row("left", boss_part)
   row:SetPoint("BOTTOMRIGHT", frame, "CENTER", c.boss_x or -72,
                (c.boss_y or 44) + (i - 1) * ((c.icon_size or 28) + 4))
   row.cooldown:SetHideCountdownNumbers(false)

@@ -1,4 +1,6 @@
--- PadKeys_Readout settings. Edit, then /reload.
+-- PadKeys_Readout settings. Edit, then /reload. Most can also be changed in
+-- game: Options > AddOns > PadKeys > Readout (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -381,3 +383,6 @@ ns.config.readout = {
   -- the ring's centre (PadKeys/Config.lua cursor_offset at 0, 0).
   hide_pointer_ui = true,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("readout", ns.config.readout)

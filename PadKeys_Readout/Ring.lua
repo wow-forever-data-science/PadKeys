@@ -68,7 +68,8 @@ local function rgb(t)
   return t[1], t[2], t[3]
 end
 
-local frame = CreateFrame("Frame", "PadKeysReadoutRing", readout)
+local frame = CreateFrame("Frame", "PadKeysReadoutRing",
+                          ns.readout_part("ring", "ring.enabled"))
 frame:SetSize(size, size)
 frame:SetPoint("CENTER")
 frame:EnableMouse(false)

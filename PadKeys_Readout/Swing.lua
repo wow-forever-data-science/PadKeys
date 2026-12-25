@@ -37,7 +37,8 @@ local texture = MEDIA .. (s.size and (s.texture or "Hair")
 local types = Enum and Enum.PlayerSwingType or {}
 local MAIN, OFF, RANGED = types.MainHand or 0, types.OffHand or 1, types.Ranged or 2
 
-local frame = CreateFrame("Frame", "PadKeysReadoutSwing", readout)
+local frame = CreateFrame("Frame", "PadKeysReadoutSwing",
+                          ns.readout_part("swing", "swing.enabled"))
 frame:SetSize(size, size)
 frame:SetPoint("CENTER")
 frame:EnableMouse(false)
