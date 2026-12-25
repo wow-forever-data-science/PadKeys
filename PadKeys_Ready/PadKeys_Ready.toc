@@ -8,3 +8,4 @@
 
 Config.lua
 Ready.lua
+Options.lua

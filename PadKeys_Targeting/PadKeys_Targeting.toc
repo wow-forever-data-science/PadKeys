@@ -10,3 +10,4 @@ Config.lua
 Targeting.lua
 Raid.lua
 Tank.lua
+Options.lua

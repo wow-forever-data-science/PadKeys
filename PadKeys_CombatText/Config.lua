@@ -1,4 +1,6 @@
--- PadKeys_CombatText settings. Edit, then /reload.
+-- PadKeys_CombatText settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 --
 -- Blizzard's own floating combat text is switched by CVars, which belong to
 -- wow-settings, not here (CLAUDE.md): turn it off there.
@@ -106,3 +108,6 @@ ns.config.combattext.incoming = {
   tank = "auto",
   show_misses = false,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("combattext", ns.config.combattext)

@@ -11,9 +11,10 @@
 -- in Config.lua.
 --
 -- Most settings are read once at load: they apply after a reload (the
--- page's Reload UI button). A setting with `live` applies at once; live
--- returns false when it can't (a part that was off at login and was never
--- built), and a reload is suggested.
+-- page's Reload UI button). A setting with `live` applies at once: live =
+-- true when the addon reads it as it runs, or a function that applies it
+-- and returns false when it can't (a part that was off at login and was
+-- never built), and a reload is suggested.
 --
 -- Pages are added as each addon loads; the category is handed to the
 -- Settings panel at login, once all of them are in. Nothing here opens
@@ -128,7 +129,7 @@ end
 
 -- One setting on a page. item: key (dotted path), label, tooltip, and
 -- min/max/step for a number or choices ({ value, text } pairs) for a
--- string; live(value) applies it at once.
+-- string; live as above.
 local function add_item(category, section, config, item)
   local default = get_path(defaults[section], item.key)
   local kind = type(default)
@@ -176,7 +177,9 @@ local function add_item(category, section, config, item)
     else
       store[item.key] = value
     end
-    if not (item.live and item.live(value) ~= false) then
+    local applied = item.live == true or
+                    (item.live and item.live(value) ~= false)
+    if not applied then
       hint_reload(item.label)
     end
   end

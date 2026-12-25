@@ -8,3 +8,4 @@
 
 Config.lua
 Bar.lua
+Options.lua

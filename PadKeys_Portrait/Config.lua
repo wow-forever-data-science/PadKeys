@@ -1,4 +1,6 @@
--- PadKeys_Portrait settings. Edit, then /reload.
+-- PadKeys_Portrait settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file.
 
 local ns = PadKeys
 
@@ -17,3 +19,6 @@ ns.config.portrait = {
   seal_timer = true,
   seal_countdown_size = 28,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("portrait", ns.config.portrait)

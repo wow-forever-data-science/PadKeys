@@ -337,3 +337,6 @@ ns.config.radial = {
     },
   },
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("radial", ns.config.radial)

@@ -13,3 +13,4 @@ Services.lua
 Professions.lua
 Auctions.lua
 Quests.lua
+Options.lua

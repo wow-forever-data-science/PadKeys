@@ -779,6 +779,11 @@ wins over `Config.lua`; Blizzard's Defaults button on the page puts the
 `Config.lua` values back. A part that was off at login needs a reload to
 turn on.
 
+Every other PadKeys addon has a page there too, with its main switches
+(the combat banner, the buff bar, combat text scrolls, the flashes, the
+radials' rings and more). Those marked (reload) apply after Reload UI;
+the rest at once.
+
 ### Less at the mouse while your eyes are busy
 
 Four kinds of things show at the mouse:
@@ -1821,6 +1826,13 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+104. **Options for every addon**: after a client restart (new files),
+    Options > AddOns > PadKeys lists a page per loaded addon (Bar,
+    Combat, Combat text, Combo points, Cooldown Manager, Cursor, Fading
+    bars, Look, Not ready flash, Portrait, Radials, Ready flash,
+    Targeting, Totem bar, Auras). Untick Combat banner, enter combat: no
+    banner, no reload. Untick Buff bar, press Reload UI: the buff bar is
+    gone. Defaults, Reload UI: back.
 
 Known risks:
 - The buff reminder reads auras by name out of combat. If a list stays

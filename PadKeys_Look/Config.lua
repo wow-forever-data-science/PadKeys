@@ -1,4 +1,6 @@
--- PadKeys_Look settings. Edit, then /reload. The font itself is
+-- PadKeys_Look settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file. The font itself is
 -- ns.config.theme.font in PadKeys/Config.lua.
 
 local ns = PadKeys
@@ -12,3 +14,6 @@ ns.config.look = {
   -- Blizzard's own default is 0.25.
   chat_alpha = 0.6,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("look", ns.config.look)

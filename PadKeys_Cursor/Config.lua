@@ -147,3 +147,7 @@ ns.config.quest = {
   -- you track yourself (shift-click in the quest log) always stay.
   progress_for = 30,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("cursor", ns.config.cursor)
+ns.load_options("quest", ns.config.quest)

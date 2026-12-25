@@ -1,4 +1,6 @@
--- PadKeys_Bar settings. Edit, then /reload. Move the bar in game with
+-- PadKeys_Bar settings. Edit, then /reload. Many can also be
+-- changed in game: Options > AddOns > PadKeys (Options.lua); what you set
+-- there is saved and wins over this file. Move the bar in game with
 -- /padkeys bar (drag it, then /padkeys bar again to lock it).
 
 local ns = PadKeys
@@ -49,3 +51,6 @@ ns.config.bar = {
   -- or on cooldown with the time left.
   pings = true,
 }
+
+-- Your changes from the in-game options, over the values above.
+ns.load_options("bar", ns.config.bar)
