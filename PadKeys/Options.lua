@@ -78,10 +78,257 @@ function ns.load_options(section, config)
   defaults[section] = copy(config)
   for path, value in pairs(saved_section(section)) do
     local current = get_path(config, path)
+    -- false over a table: a list you emptied that may be left out (your
+    -- class's entry in a per-class table).
+    if value == false and type(current) ~= "boolean" then
+      set_path(config, path, nil)
     -- A setting whose type changed in Config.lua keeps the new default.
-    if current == nil or type(current) == type(value) then
+    elseif current == nil or type(current) == type(value) then
       set_path(config, path, value)
     end
+  end
+end
+
+-- --- List editor ------------------------------------------------------------
+
+-- Lists and tables (spells to ignore, per-class spells) are edited as text
+-- in a window of ours, one entry per line, opened from a button on the
+-- page. edit = "list": each line a value (a number is a spell ID, else a
+-- name). edit = "map": each line "key = value"; a value with commas is a
+-- list, true and false are flags. Text after "--" is a comment: spell IDs
+-- get their name there, to read. Saved as the other settings, after a
+-- reload.
+
+local function deep_equal(a, b)
+  if type(a) ~= "table" or type(b) ~= "table" then
+    return a == b
+  end
+  for k, v in pairs(a) do
+    if not deep_equal(v, b[k]) then
+      return false
+    end
+  end
+  for k in pairs(b) do
+    if a[k] == nil then
+      return false
+    end
+  end
+  return true
+end
+
+local function spell_name(id)
+  local ok, name = pcall(C_Spell.GetSpellName, id)
+  if ok and type(name) == "string" and not (issecretvalue and
+     issecretvalue(name)) then
+    return name
+  end
+end
+
+local function parse_value(text, as_list)
+  text = strtrim(text)
+  if text:find(",") or as_list then
+    local out = {}
+    for part in text:gmatch("[^,]+") do
+      out[#out + 1] = parse_value(part)
+    end
+    return out
+  end
+  if text == "true" then
+    return true
+  elseif text == "false" then
+    return false
+  end
+  return tonumber(text) or text
+end
+
+local function show_value(v)
+  if type(v) == "table" then
+    local parts = {}
+    for _, x in ipairs(v) do
+      parts[#parts + 1] = tostring(x)
+    end
+    return table.concat(parts, ", ")
+  end
+  return tostring(v)
+end
+
+local function with_name(text, v)
+  local name = type(v) == "number" and v > 0 and spell_name(v)
+  return name and (text .. "  -- " .. name) or text
+end
+
+local function to_text(value, kind)
+  local lines = {}
+  if type(value) ~= "table" then
+    return ""
+  end
+  if kind == "list" then
+    for _, v in ipairs(value) do
+      lines[#lines + 1] = with_name(tostring(v), v)
+    end
+  else
+    local keys = {}
+    for k in pairs(value) do
+      keys[#keys + 1] = k
+    end
+    table.sort(keys, function(a, b)
+      return tostring(a) < tostring(b)
+    end)
+    for _, k in ipairs(keys) do
+      local v = value[k]
+      lines[#lines + 1] = with_name(("%s = %s"):format(tostring(k),
+                                                        show_value(v)), v)
+    end
+  end
+  return table.concat(lines, "\n")
+end
+
+-- The table the text stands for, or nil and what is wrong.
+local function from_text(text, item)
+  local out = {}
+  local n = 0
+  for line in (text .. "\n"):gmatch("([^\n]*)\n") do
+    line = strtrim((line:gsub("%-%-.*$", "")))
+    if line ~= "" then
+      n = n + 1
+      if item.edit == "list" then
+        out[#out + 1] = parse_value(line)
+      else
+        local k, v = line:match("^([^=]-)%s*=%s*(.-)$")
+        if not k or k == "" or v == "" then
+          return nil, ("Line \"%s\" needs key = value."):format(line)
+        end
+        k = strtrim(k)
+        k = tonumber(k) or k
+        out[k] = parse_value(v, item.lists and item.lists[k])
+      end
+    end
+  end
+  if n > 0 then
+    for _, need in ipairs(item.require or {}) do
+      if out[need] == nil then
+        return nil, ("Needs a line \"%s = ...\"."):format(need)
+      end
+    end
+  end
+  return out, n
+end
+
+local editor
+local function make_editor()
+  local f = CreateFrame("Frame", "PadKeysListEditor", UIParent,
+                        "BackdropTemplate")
+  f:SetSize(380, 360)
+  f:SetPoint("CENTER")
+  f:SetFrameStrata("FULLSCREEN_DIALOG")
+  f:SetToplevel(true)
+  f:EnableMouse(true)
+  f:SetMovable(true)
+  f:RegisterForDrag("LeftButton")
+  f:SetScript("OnDragStart", f.StartMoving)
+  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  local back = f:CreateTexture(nil, "BACKGROUND")
+  back:SetAllPoints()
+  back:SetColorTexture(0.05, 0.05, 0.05, 0.95)
+  f.title = ns.text(f, 14, "white")
+  f.title:SetPoint("TOPLEFT", 12, -10)
+  f.help = ns.text(f, 11, "light")
+  f.help:SetPoint("TOPLEFT", 12, -30)
+  f.help:SetPoint("RIGHT", -12, 0)
+  f.help:SetJustifyH("LEFT")
+  f.error = ns.text(f, 11, "white")
+  f.error:SetTextColor(1, 0.3, 0.3)
+  f.error:SetPoint("BOTTOMLEFT", 12, 42)
+  f.error:SetPoint("RIGHT", -12, 0)
+  f.error:SetJustifyH("LEFT")
+
+  local scroll = CreateFrame("ScrollFrame", nil, f,
+                             "UIPanelScrollFrameTemplate")
+  scroll:SetPoint("TOPLEFT", 12, -70)
+  scroll:SetPoint("BOTTOMRIGHT", -32, 60)
+  local field = CreateFrame("EditBox", nil, scroll)
+  field:SetMultiLine(true)
+  field:SetAutoFocus(false)
+  field:SetFontObject(ChatFontNormal)
+  field:SetWidth(330)
+  field:SetHeight(220)
+  field:SetScript("OnEscapePressed", field.ClearFocus)
+  scroll:SetScrollChild(field)
+  f.field = field
+  local field_back = f:CreateTexture(nil, "BORDER")
+  field_back:SetPoint("TOPLEFT", scroll, -4, 4)
+  field_back:SetPoint("BOTTOMRIGHT", scroll, 4, -4)
+  field_back:SetColorTexture(0.15, 0.15, 0.15, 1)
+  scroll:EnableMouse(true)
+  scroll:SetScript("OnMouseDown", function()
+    field:SetFocus()
+  end)
+
+  local function button(text, x, on_click)
+    local b = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    b:SetSize(100, 24)
+    b:SetPoint("BOTTOMLEFT", x, 12)
+    b:SetText(text)
+    b:SetScript("OnClick", on_click)
+    return b
+  end
+  button("Save", 12, function()
+    f.save()
+  end)
+  button("Default", 140, function()
+    f.field:SetText(to_text(f.default, f.item.edit))
+  end)
+  button("Cancel", 268, function()
+    f:Hide()
+  end)
+  f:Hide()
+  -- Esc closes it (never RegisterGameMenuEscHandler: it taints).
+  tinsert(UISpecialFrames, "PadKeysListEditor")
+  return f
+end
+
+local function open_editor(section, config, item)
+  editor = editor or make_editor()
+  local f = editor
+  local default = get_path(defaults[section], item.key)
+  f.item, f.default = item, default
+  f.title:SetText(item.label)
+  f.help:SetText((item.tooltip and (item.tooltip .. "\n") or "") ..
+    (item.edit == "list" and "One per line." or "One \"key = value\" per line.") ..
+    " Applies after a reload.")
+  f.error:SetText("")
+  f.field:SetText(to_text(get_path(config, item.key), item.edit))
+  f.save = function()
+    local value, n = from_text(f.field:GetText(), item)
+    if not value then
+      f.error:SetText(n)
+      return
+    end
+    -- Your class's entry emptied: left out, as for classes not listed.
+    if n == 0 and item.optional then
+      value = false
+    end
+    local store = saved_section(section)
+    if deep_equal(value, default) or (value == false and default == nil) then
+      store[item.key] = nil
+    else
+      store[item.key] = value
+    end
+    -- Shown again as saved when the editor reopens.
+    set_path(config, item.key, value or nil)
+    hint_reload(item.label)
+    f:Hide()
+  end
+  f:Show()
+  f.field:SetFocus()
+end
+
+local function add_edit_button(layout, section, config, item)
+  if CreateSettingsButtonInitializer then
+    layout:AddInitializer(CreateSettingsButtonInitializer(
+      item.label .. " (reload)", "Edit", function()
+        open_editor(section, config, item)
+      end, item.tooltip, true))
   end
 end
 
@@ -216,7 +463,10 @@ end
 
 -- A page under PadKeys for `section` (as given to ns.load_options), its
 -- settings changing `config`. items: settings as add_item takes them, and
--- { header = "text" } to start a group. on_change(key, value), optional,
+-- { header = "text" } to start a group, and { edit = "list" or "map",
+-- key, label, tooltip } for a list edited as text (lists: keys whose value
+-- is always a list; require: keys a filled map must have; optional: an
+-- empty one is left out). on_change(key, value), optional,
 -- runs after any of them changes (a preview). Returns the page's category.
 function ns.options_page(title, section, config, items, on_change)
   if not (ensure_root() and defaults[section]) then
@@ -228,6 +478,8 @@ function ns.options_page(title, section, config, items, on_change)
   for _, item in ipairs(items) do
     if item.header then
       add_header(layout, item.header)
+    elseif item.edit then
+      add_edit_button(layout, section, config, item)
     else
       add_item(category, section, config, item, on_change)
     end
