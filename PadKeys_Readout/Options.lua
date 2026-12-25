@@ -19,6 +19,8 @@ local function live(key)
 end
 
 local preview = ns.readout_preview
+local _, class = UnitClass("player")
+local class_name = UnitClass("player") or class
 
 local category = ns.options_page("Readout", "readout", c, {
   { header = "Cast ring and pointer" },
@@ -108,6 +110,35 @@ local category = ns.options_page("Readout", "readout", c, {
     tooltip = "From Blizzard's encounter timeline, upper left." },
   { key = "boss_rows", label = "Boss rows at most", min = 1, max = 6 },
   { key = "target_cast", label = "Target's cast", live = live("target_cast") },
+
+  { header = "Lists" },
+  { edit = "list", key = "big.ignore", label = "Big cooldowns never shown",
+    tooltip = "Spell or item names (full name, any case), racials too." },
+  { edit = "list", key = "big.names", label = "Big cooldowns before first use",
+    tooltip = "Names shown as big cooldowns before you ever used them." },
+  { edit = "map", key = "totems.casts", label = "Timed own buffs",
+    tooltip = "Name = seconds, timed from your cast (Elune's Light = 15)." },
+  { edit = "list", key = "debuffs_hide", label = "Debuffs never shown",
+    tooltip = "Spell IDs, or names as the tooltip shows them." },
+  { edit = "list", key = "ring.buffs", label = "Buffs that turn the cast yellow",
+    tooltip = "Spell IDs of procs a cast should land under (Clearcasting)." },
+
+  { header = "Your class: " .. class_name },
+  { edit = "map", key = "ring.range_spells." .. class, optional = true,
+    label = "Range spells for the red dot",
+    tooltip = "harm = spell ID for enemies, help = spell ID for friends." },
+  { edit = "map", key = "ring.pointer_icons." .. class, optional = true,
+    label = "Spell icon as the pointer",
+    tooltip = "Talent tab = spell ID (1 = 403: Lightning Bolt on tab 1), " ..
+              "or last: your last ranged harmful cast." },
+  { edit = "list", key = "swing.range.melee." .. class, optional = true,
+    label = "Melee spells for swing range",
+    tooltip = "Names; the first you know decides melee reach." },
+  { edit = "map", key = "missing.buffs." .. class, optional = true,
+    lists = { group = true, ends_on = true }, require = { "spell" },
+    label = "Missing buff",
+    tooltip = "spell = ID, group = IDs that replace it, any = true, " ..
+              "lasts = seconds, expiring = seconds, ends_on = IDs." },
 }, preview and preview.refresh)
 
 if preview and category then

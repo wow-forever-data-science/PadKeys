@@ -783,6 +783,15 @@ change (sizes and places too), so you see the result without a reload
 and without the mouse. It is a sketch: grey icons, sample fills, and
 Blizzard's tracked buffs and debuffs at their usual size.
 
+The page's **Lists** buttons open an editor for the lists: big cooldowns
+never shown (`big.ignore`) or shown before first use (`big.names`), timed
+own buffs (`totems.casts`), debuffs never shown (`debuffs_hide`) and the
+buffs that turn a cast yellow (`ring.buffs`). Under **Your class**: the
+range spells for the red dot, the spell icon as the pointer, the melee
+spells for swing range and the missing buff, for the class you play. One
+entry per line, or `key = value`; a spell ID gets its name after `--`
+to read. Save, then Reload UI; Default puts back `Config.lua`'s list.
+
 Every other PadKeys addon has a page there too, with its main switches
 (the combat banner, the buff bar, combat text scrolls, the flashes, the
 radials' rings and more). Those marked (reload) apply after Reload UI;
@@ -1830,6 +1839,13 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+106. **List editor**: Readout page > Lists > Big cooldowns never shown >
+    Edit: a window with one name per line (Hearthstone, ..., Bash).
+    Delete Bash, Save, Reload UI: Bash shows as a big cooldown again.
+    Edit again: Default, Save, Reload UI: gone again. As a shaman, Your
+    class > Spell icon as the pointer: `1 = 403  -- Lightning Bolt`.
+    Missing buff without a `spell` line: Save says it needs one. Esc
+    closes the window.
 105. **Readout preview**: open the Readout page: a dark box right of the
     options window shows the ring half full, the swing hairline, health
     and mana at 70% and grey icons where the rows go. Drag Pointer dot
