@@ -197,6 +197,8 @@ ns.config.readout = {
       "Track Treasure", "Find Treasure",  -- dwarf
       "Read Leyline", "Walk on Air",      -- sky elf
       "Escape Artist",                    -- gnome: for a root, not an opener
+      "Shadowmeld",                       -- night elf: out of combat
+      "Enrage", "Bash",                   -- druid: on the bar, no reminder
     },
   },
 
