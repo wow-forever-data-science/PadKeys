@@ -14,6 +14,9 @@
 #                                                   ring, centred east, for
 #                                                   the health and mana arcs
 #                                                   (rotated in the game)
+#   python3 make_ring.py Power.tga 0.86 0.97 wedge 5
+#                                                   a thin 5 degree piece for
+#                                                   the power ring
 import math, struct, sys
 N, SS = 128, 4
 inner, outer = float(sys.argv[2]), float(sys.argv[3])

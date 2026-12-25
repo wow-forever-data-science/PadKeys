@@ -13,6 +13,7 @@ Swing.lua
 Big.lua
 Pet.lua
 Vitals.lua
+Power.lua
 Dock.lua
 Totems.lua
 Missing.lua

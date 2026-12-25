@@ -6,7 +6,7 @@
 --
 -- It draws with the readout's own images and the same sizes and places
 -- as each part, in a sample state: the cast ring half full, the swing
--- hairline at 60%, health and mana at 70%, grey question-mark icons for
+-- hairline at 60%, health and mana at 70%, the power ring at 70%, grey question-mark icons for
 -- the rows (big cooldowns, totems, tracked buffs, debuffs, missing buff,
 -- pet, boss abilities, target's cast). Blizzard's tracked buffs and
 -- debuffs are guessed at their default icon sizes (40 and 30 pixels)
@@ -184,6 +184,27 @@ local function draw_vitals(v)
   end
 end
 
+-- The power ring at 70%, in the colour of the power you use now.
+local function draw_power(pw)
+  local size = pw.size or 68
+  local f = frame_piece("power", 1)
+  f:SetSize(size, size)
+  f:ClearAllPoints()
+  f:SetPoint("CENTER", centre)
+  local ok, _, token = pcall(UnitPowerType, "player")
+  local colors = pw.colors or {}
+  local color = ok and colors[token] or colors.MANA or { 0.25, 0.5, 1 }
+  for i = 1, 72 do
+    local t = texture_piece("power." .. i, f)
+    t:SetAllPoints()
+    t:SetTexture(MEDIA .. "Power")
+    t:SetRotation(math.rad(90 - (i - 0.5) * 5))
+    t:SetVertexColor(color[1], color[2], color[3])
+    t:SetAlpha((i - 0.5) / 72 <= 0.7 and (pw.alpha or 0.85)
+               or (pw.track_alpha or 0.15))
+  end
+end
+
 local function draw_ring(r)
   local size = r.size or 48
   local texture = MEDIA .. (r.texture or "Ring")
@@ -275,6 +296,9 @@ local function draw()
   end
   if c.swing.enabled then
     draw_swing(c.swing, c.ring)
+  end
+  if c.power and c.power.enabled then
+    draw_power(c.power)
   end
   if c.ring.enabled then
     draw_ring(c.ring)
