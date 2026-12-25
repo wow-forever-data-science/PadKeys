@@ -89,6 +89,15 @@ function ns.load_options(section, config)
   end
 end
 
+local reload_hint_shown = false
+local function hint_reload(label)
+  if not reload_hint_shown then
+    reload_hint_shown = true
+    print(("|cff33ff99PadKeys|r: %s and other changes apply after a reload" ..
+           " (Reload UI on the page)."):format(label))
+  end
+end
+
 -- --- List editor ------------------------------------------------------------
 
 -- Lists and tables (spells to ignore, per-class spells) are edited as text
@@ -339,15 +348,6 @@ local root, root_layout
 local function have_settings()
   return Settings and Settings.RegisterVerticalLayoutCategory and
          Settings.RegisterProxySetting and true or false
-end
-
-local reload_hint_shown = false
-local function hint_reload(label)
-  if not reload_hint_shown then
-    reload_hint_shown = true
-    print(("|cff33ff99PadKeys|r: %s and other changes apply after a reload" ..
-           " (Reload UI on the page)."):format(label))
-  end
 end
 
 local function add_reload_button(layout)
