@@ -17,4 +17,5 @@ Dock.lua
 Totems.lua
 Missing.lua
 Pointer.lua
+Preview.lua
 Options.lua

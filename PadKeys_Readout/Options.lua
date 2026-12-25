@@ -2,7 +2,9 @@
 -- Showing or hiding a part applies at once: each part sits in a holder of
 -- its own (Readout.lua, ns.readout_part). A part that was off at login was
 -- never built, so turning it on needs a reload, as do every size, place
--- and the docked Blizzard frames (tracked buffs, debuffs).
+-- and the docked Blizzard frames (tracked buffs, debuffs). While this
+-- page is open, a sketch beside the options window shows every change at
+-- once (Preview.lua).
 
 local ns = PadKeys
 local c = ns.config.readout
@@ -16,7 +18,9 @@ local function live(key)
   end
 end
 
-ns.options_page("Readout", "readout", c, {
+local preview = ns.readout_preview
+
+local category = ns.options_page("Readout", "readout", c, {
   { header = "Cast ring and pointer" },
   { key = "ring.enabled", label = "Cast ring", live = live("ring"),
     tooltip = "The ring at the pointer: your cast, the global cooldown and " ..
@@ -104,4 +108,8 @@ ns.options_page("Readout", "readout", c, {
     tooltip = "From Blizzard's encounter timeline, upper left." },
   { key = "boss_rows", label = "Boss rows at most", min = 1, max = 6 },
   { key = "target_cast", label = "Target's cast", live = live("target_cast") },
-})
+}, preview and preview.refresh)
+
+if preview and category then
+  preview.attach(category)
+end

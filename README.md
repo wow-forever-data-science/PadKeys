@@ -777,7 +777,11 @@ applies at once; settings marked (reload) apply after the page's Reload
 UI button. What you set is saved for the whole account (`PadKeysDB`) and
 wins over `Config.lua`; Blizzard's Defaults button on the page puts the
 `Config.lua` values back. A part that was off at login needs a reload to
-turn on.
+turn on. While the Readout page is open, a preview beside the options
+window sketches the readout from your settings and redraws on every
+change (sizes and places too), so you see the result without a reload
+and without the mouse. It is a sketch: grey icons, sample fills, and
+Blizzard's tracked buffs and debuffs at their usual size.
 
 Every other PadKeys addon has a page there too, with its main switches
 (the combat banner, the buff bar, combat text scrolls, the flashes, the
@@ -1826,6 +1830,13 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+105. **Readout preview**: open the Readout page: a dark box right of the
+    options window shows the ring half full, the swing hairline, health
+    and mana at 70% and grey icons where the rows go. Drag Pointer dot
+    size: the dot in the box grows at once. Untick Big cooldowns: their
+    icons go from the box. Another page: the box goes. It doesn't show:
+    send `/run print(SettingsPanel:GetCurrentCategory():GetName())` with
+    the Readout page open.
 104. **Options for every addon**: after a client restart (new files),
     Options > AddOns > PadKeys lists a page per loaded addon (Bar,
     Combat, Combat text, Combo points, Cooldown Manager, Cursor, Fading
