@@ -108,6 +108,10 @@ local category = ns.options_page("Readout", "readout", c, {
   { key = "debuffs_y", label = "Debuffs, y", min = -300, max = 300 },
   { key = "debuffs_scale", label = "Debuffs, scale",
     min = 0.3, max = 2, step = 0.05 },
+  { key = "debuffs_dim_on_cast", label = "Debuffs dim while casting",
+    tooltip = "Off: they stay while you cast, and dim only while the " ..
+              "mouse moves or a warning is up.",
+    live = true },
 
   { header = "Warnings" },
   { key = "missing.enabled", label = "Missing buff (aspect, seal)",

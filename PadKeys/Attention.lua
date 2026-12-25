@@ -10,7 +10,9 @@
 --
 -- Info dims to `dimmed` while the mouse moves or you cast, and while a
 -- warning is up; it comes back `still` seconds after the last of them.
--- Warnings, flashes and buffs never dim.
+-- Warnings, flashes and buffs never dim. A frame attended with
+-- `keep` (the debuffs, Readout `debuffs_dim_on_cast = false`)
+-- skips the cast: it dims only for the mouse and warnings.
 --
 -- An info piece hands its frame to ns.attend. Only that frame's alpha is
 -- set, a plain number; a secret alpha on a frame inside it (a health
@@ -55,24 +57,36 @@ end
 
 -- frames[frame] = Blizzard's own alpha for it, or 1 for one of ours;
 -- set_alpha[frame] = the widget's own SetAlpha (Blizzard may replace the
--- frame's method, and nothing is stored on Blizzard's frames).
-local frames, set_alpha = {}, {}
-local level = 1
+-- frame's method, and nothing is stored on Blizzard's frames);
+-- keep_on_cast[frame] = a function, true while the frame skips the cast.
+local frames, set_alpha, keep_on_cast = {}, {}, {}
+-- level: all reasons dim; level_no_cast: the mouse and warnings only.
+local level, level_no_cast = 1, 1
 local applying = false
+
+local function level_of(frame)
+  local keep = keep_on_cast[frame]
+  return keep and keep() and level_no_cast or level
+end
+
+local applied = {} -- applied[frame] = the level last set on it
 
 local function apply(frame)
   local base = frames[frame]
+  applied[frame] = level_of(frame)
   applying = true
-  pcall(set_alpha[frame], frame, base * level)
+  pcall(set_alpha[frame], frame, base * applied[frame])
   applying = false
 end
 
 -- An info frame, dimmed with the rest. blizzard: a Blizzard frame, whose
--- own SetAlpha calls are kept as its base.
-function ns.attend(frame, blizzard)
+-- own SetAlpha calls are kept as its base. keep: a function, true while
+-- the frame stays up during a cast (read every frame, so live).
+function ns.attend(frame, blizzard, keep)
   if not frame or frames[frame] then
     return
   end
+  keep_on_cast[frame] = keep
   set_alpha[frame] = getmetatable(frame).__index.SetAlpha
   frames[frame] = blizzard and frame:GetAlpha() or 1
   if blizzard then
@@ -90,7 +104,7 @@ end
 -- --- Driver -----------------------------------------------------------------
 
 local casting = false
-local busy_until = 0
+local cast_until, moved_until = 0, 0
 local last_x, last_y
 
 local driver = CreateFrame("Frame")
@@ -114,25 +128,34 @@ driver:SetScript("OnUpdate", function(_, elapsed)
     local scale = UIParent:GetEffectiveScale()
     local speed = math.sqrt((x - last_x) ^ 2 + (y - last_y) ^ 2) / scale / elapsed
     if speed > (c.moving_speed or 60) then
-      busy_until = now + (c.still or 0.5)
+      moved_until = now + (c.still or 0.5)
     end
   end
   last_x, last_y = x, y
   if casting then
-    busy_until = now + (c.still or 0.5)
+    cast_until = now + (c.still or 0.5)
   end
 
-  local target = 1
-  if not editing() and (busy_until > now or warning_up(now)) then
-    target = c.dimmed or 0.05
-  end
-  if level == target then
-    return
+  local dimmed = c.dimmed or 0.05
+  local target, target_no_cast = 1, 1
+  if not editing() then
+    if moved_until > now or warning_up(now) then
+      target, target_no_cast = dimmed, dimmed
+    elseif cast_until > now then
+      target = dimmed
+    end
   end
   local step = elapsed * fade_speed
-  level = target > level and math.min(target, level + step) or
-          math.max(target, level - step)
+  local function toward(from, to)
+    return to > from and math.min(to, from + step) or math.max(to, from - step)
+  end
+  level = toward(level, target)
+  level_no_cast = toward(level_no_cast, target_no_cast)
+  -- Only frames whose level changed (a keep switch flips live too).
   for frame in pairs(frames) do
-    apply(frame)
+    local now_level = level_of(frame)
+    if applied[frame] ~= now_level then
+      apply(frame)
+    end
   end
 end)
