@@ -5,7 +5,7 @@
 -- empty part a faint track, with its percent just outside. Each shows
 -- at vitals.low (60%) or less, also in combat (with or without potions
 -- in your bags); being dead or a ghost hides both. No mana (a warrior, a rogue):
--- no mana arc.
+-- no mana arc. Nor while the power ring (Power.lua) shows your mana.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
 -- compare them. So each arc is a row of 2.5 degree pieces of ring
@@ -159,7 +159,9 @@ local function update_health()
 end
 
 local function update_mana()
-  local shown = has_mana()
+  -- The power ring (Power.lua) shows your mana: not twice.
+  local shown = has_mana() and not (ns.power_ring_shows_mana and
+                                    ns.power_ring_shows_mana())
   mana.frame:SetShown(shown)
   if shown then
     fill(mana, read_mana)

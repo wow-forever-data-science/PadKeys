@@ -58,6 +58,17 @@ local category = ns.options_page("Readout", "readout", c, {
     min = 0.1, max = 1, step = 0.05 },
   { key = "vitals.text_size", label = "Percent text size", min = 6, max = 30 },
 
+  { header = "Rage, energy or mana ring" },
+  { key = "power.enabled", label = "Power ring", live = live("power"),
+    tooltip = "A full ring around the pointer for your rage, energy or " ..
+              "mana, in its colour." },
+  { key = "power.in_combat", label = "Always in combat",
+    tooltip = "Off: only while it matters, also in combat (rage while you " ..
+              "have any, energy not full, mana low)." },
+  { key = "power.size", label = "Power ring size", min = 40, max = 140 },
+  { key = "power.mana_low", label = "Mana out of combat at or below",
+    min = 0.1, max = 1, step = 0.05 },
+
   { header = "Big cooldowns" },
   { key = "big.enabled", label = "Big cooldowns that are ready",
     live = live("big") },

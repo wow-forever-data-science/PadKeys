@@ -228,6 +228,27 @@ ns.config.readout = {
                          -- while dead or a ghost
   },
 
+  -- Your rage, energy or mana as a full ring (Power.lua): a thin line
+  -- between the swing hairline (58) and the health and mana arcs (85),
+  -- filling clockwise from the top in the power's colour; a druid's
+  -- follows the form. In combat always (in_combat); out of combat rage
+  -- while you have any, energy while not full, mana at mana_low or less.
+  -- While it shows mana, the mana arc above stays away.
+  power = {
+    enabled = true,
+    size = 68,           -- pixels across; the line is its outer 7%
+    in_combat = true,
+    mana_low = 0.6,
+    alpha = 0.85,
+    track_alpha = 0.15,
+    colors = {
+      MANA = { 0.25, 0.5, 1 },
+      RAGE = { 0.95, 0.3, 0.15 },
+      ENERGY = { 1, 0.85, 0.2 },
+      FOCUS = { 1, 0.55, 0.25 },
+    },
+  },
+
   -- Your pet in trouble (Pet.lua), lower left of the pointer (the bottom
   -- of the wheel is health: yours lower right, your pet's lower left): its
   -- portrait with a pulsing red ring while its health is under `low`.

@@ -7,6 +7,7 @@ addons. Only those folders go into the release zip (release.yaml).
 
 - Syntax, as CI runs it: `for f in PadKeys*/*.lua; do luac5.1 -p "$f"; done`
 - Lint: `luacheck .` (config in `.luacheckrc`)
+  - Global warnings are off: a local function called above its `local function` line is a nil global, and luacheck says nothing (the list editor's Save errored so) - check the order
 - Cloud sessions get both from `.claude/hooks/session-start.sh`. Elsewhere:
   `apt-get install -y lua5.1 luarocks && luarocks install luacheck`
 

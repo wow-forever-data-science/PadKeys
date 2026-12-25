@@ -725,6 +725,12 @@ of the size it had; holding G covers it while the wheel is open:
   south-east) and drink (mana, blue, south-west), each with its percent just
   outside; each at 60% or less (`vitals.low`), never while dead or a
   ghost;
+- your **rage, energy or mana** as a full thin ring between the swing
+  hairline and those arcs, filling clockwise from the top in the power's
+  colour (rage red, energy yellow, mana blue; a druid's follows the
+  form): always in combat, out of combat rage while you have any, energy
+  while not full, mana at 60% or less (`power`). While it shows mana,
+  the mana arc stays away;
 - your **totems**, above right over the tracked buffs (timers running on
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
@@ -1839,6 +1845,14 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+107. **Power ring**: as a warrior, hit a mob: a thin red ring between
+    the swing hairline and the health arc fills clockwise from the top as
+    rage builds. Leave combat: it stays while rage decays, gone at 0. As
+    a rogue: yellow, gone out of combat once energy is full. A druid in
+    Cat Form: yellow; caster form: blue, and no mana arc lower left. A
+    mage out of combat at full mana: nothing; drink after a fight: the
+    blue ring until 60%. Untick Power ring on the Readout page: gone at
+    once; the preview box shows it at 70%.
 106. **List editor**: Readout page > Lists > Big cooldowns never shown >
     Edit: a window with one name per line (Hearthstone, ..., Bash).
     Delete Bash, Save, Reload UI: Bash shows as a big cooldown again.
