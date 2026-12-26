@@ -735,8 +735,9 @@ of the size it had; holding G covers it while the wheel is open:
   you, like them): one small icon per totem that is down, draining
   with its time left and the seconds on it; gone when none are down.
   Your own buffs in `totems.casts` (**Elune's Light**, the Night Elf
-  racial, and a shaman's **Lightning Mastery**, which the Cooldown
-  Manager doesn't offer) join the row after them, timed from your cast;
+  racial, a shaman's **Lightning Mastery**, which the Cooldown
+  Manager doesn't offer, and a hunter's **Bestial Wrath** on the pet)
+  join the row after them, timed from your cast;
   their seconds are as big as on the tracked buffs (`totems.same_text`);
   They join the tracked buffs' line, right after the last one showing
   (or take the buffs' corner on the ring while none shows);
@@ -812,7 +813,7 @@ Four kinds of things show at the mouse:
 | Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
 | Info | totems, ready big cooldowns, debuffs, health and mana arcs | to 5% (debuffs not while you cast) |
 | Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
-| Self buffs | tracked buffs, timed own buffs (`totems.casts`: Lightning Mastery, Elune's Light) | never |
+| Self buffs | tracked buffs, timed own buffs (`totems.casts`: Lightning Mastery, Elune's Light, Bestial Wrath) | never |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
 - Debuffs skip the cast: they stay while you cast
@@ -1737,7 +1738,8 @@ is loaded.
     seconds on it. Die with it up: it goes. If it never shows, send
     `/run print(C_Spell.GetSpellName(SPELLID))` with the spell ID from its
     tooltip (or the name your client shows).
-    Same for Lightning Mastery as a shaman: 15 s after the cast.
+    Same for Lightning Mastery as a shaman: 15 s after the cast. And
+    Bestial Wrath as a hunter: 18 s after the cast.
 85. **Thorns on the buff bar**: as a druid who knows Thorns, out of
     combat and not resting, without Thorns: a red Thorns icon on the buff
     bar. Click it: your highest rank goes on you and the icon goes. Under
