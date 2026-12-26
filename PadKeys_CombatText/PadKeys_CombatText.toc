@@ -10,4 +10,5 @@ Config.lua
 Scroll.lua
 Target.lua
 Incoming.lua
+PlateTarget.lua
 Options.lua

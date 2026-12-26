@@ -61,6 +61,18 @@ ns.config.combattext.target = {
   miss_kinds = { "MISS", "DODGE", "PARRY" },
 }
 
+-- Who each enemy targets, as a small name at the bottom right of its
+-- nameplate's health bar (PlateTarget.lua): a mob on your pet shows your
+-- pet's name. Nothing while it targets nobody. Blizzard's nameplates
+-- don't show it.
+ns.config.combattext.plate_target = {
+  enabled = true,
+  size = 9,
+  x = 0,       -- pixels from the bar's bottom right corner
+  y = -1,
+  every = 0.25,  -- seconds between checks, besides the game's events
+}
+
 -- Your misses at the mouse: a miss, dodge, parry, block, resist, absorb
 -- or immune on your target shows as a short word above the rings at the
 -- mouse, x, y from their centre (PadKeys/Config.lua cursor_offset;

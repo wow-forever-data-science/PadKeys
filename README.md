@@ -44,7 +44,7 @@ error points at one part:
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
 | **PadKeys_Look** | Every font in the game in the theme font (Roboto Condensed), and chat windows on a black background | PadKeys |
 | **PadKeys_Combat** | "Combat" / "Out of Combat" fades in the middle of the screen as you enter and leave combat, in white; Blizzard's damage meter cleared for each fight; out of combat, a list of missing or expiring long buffs for your class and group | PadKeys |
-| **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage | PadKeys |
+| **PadKeys_CombatText** | Small combat text: your crits and misses scroll beside the target's nameplate with the spell's icon; the hits you take show lower right of the mouse, fading in as your health drops (earlier as a tank) and fully on heavy damage; under each enemy nameplate, who it targets | PadKeys |
 | **PadKeys_Ready** | A spell flashes above the mouse as it becomes ready: reactive abilities (Overpower, Revenge, Execute, Riposte, ...) as they light up, and long cooldowns (30 s or more) as they come back, in combat | PadKeys |
 | **PadKeys_Readout** | Beside the mouse: a white pointer dot, a ring around it that fills with your cast (blue, green for heals, or glowing yellow while a listed buff outlasts it) and the global cooldown, your swing timer as a hairline outside that, your health and mana out of combat, your big cooldowns that are ready, your debuffs, your totems, and boss abilities from Blizzard's encounter timeline as they come close | PadKeys |
 | **PadKeys_NotReady** | Pressing a key or using an item that is still on cooldown flashes its icon and the time left just above the mouse pointer, fading out over a second; a spell out of range flashes in grey | PadKeys |
@@ -568,6 +568,11 @@ a new line glides the older ones further up to make room.
   70%. **Heavy damage** (a crit, a crushing blow, or 4 hits within 1.5 s)
   shows it fully for 3 seconds whatever your health, and lights G's
   healing slices (not the healing potion). `anchor = "center"` puts it under your character.
+
+- **Who an enemy targets** shows as a small name at the bottom right of
+  its nameplate's health bar: a mob on your pet shows your pet's name,
+  one on you your name. Nothing while it targets nobody
+  (`plate_target`, or "Enemy's target under its nameplate" on the page).
 
 Damage amounts and health are secret in combat: they can be shown but not
 compared, so the alpha comes from Blizzard's health curve
@@ -1850,6 +1855,12 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+109. **Enemy's target on its nameplate**: after a client restart (new
+    file), with enemy nameplates on, send your pet at a mob: a small grey
+    name, your pet's, at the bottom right of the mob's health bar. Pull
+    it onto you: your name. Out of combat and untargeting: gone. Untick
+    "Enemy's target under its nameplate" on the Combat text page, Reload
+    UI: gone.
 108. **Debuffs while casting**: with a debuff on you, cast a long spell
     with the mouse still: the debuffs stay; totems and the big cooldowns
     dim. Move the mouse: the debuffs dim too. Tick "Debuffs dim while
