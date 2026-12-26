@@ -8,8 +8,9 @@
 -- - your buffs, always shown: the tracked buffs (PadKeys_Readout
 --   Dock.lua) and your timed own buffs (Totems.lua, totems.casts).
 --
--- Info dims to `dimmed` while the mouse moves or you cast, and while a
--- warning is up; it comes back `still` seconds after the last of them.
+-- Info dims to `dimmed` while the mouse moves or you cast (not a wand or
+-- auto shot), and while a warning is up; it comes back `still` seconds
+-- after the last of them.
 -- Warnings, flashes and buffs never dim. A frame attended with
 -- `keep` (the debuffs, Readout `debuffs_dim_on_cast = false`)
 -- skips the cast: it dims only for the mouse and warnings.
@@ -114,9 +115,24 @@ for _, event in ipairs({
 }) do
   driver:RegisterUnitEvent(event, "player")
 end
-driver:SetScript("OnEvent", function(_, event)
-  casting = event == "UNIT_SPELLCAST_START" or
-            event == "UNIT_SPELLCAST_CHANNEL_START"
+-- Wand and ranged auto shots start a cast each shot: not your eyes
+-- being busy, so they don't count.
+local AUTO = {
+  [75] = true,    -- Auto Shot
+  [5019] = true,  -- Shoot (wand)
+  [2480] = true,  -- Shoot Bow
+  [7918] = true,  -- Shoot Gun
+  [7919] = true,  -- Shoot Crossbow
+  [2764] = true,  -- Throw
+}
+
+driver:SetScript("OnEvent", function(_, event, _, _, spell)
+  local start = event == "UNIT_SPELLCAST_START" or
+                event == "UNIT_SPELLCAST_CHANNEL_START"
+  if start and spell and not is_secret(spell) and AUTO[spell] then
+    return
+  end
+  casting = start
 end)
 
 local fade_speed = 1 / (c.fade or 0.15)
