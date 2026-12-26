@@ -322,6 +322,7 @@ ns.config.readout = {
       ["Elune's Light"] = 15,  -- Night Elf racial, 10% crit
       ["Lightning Mastery"] = 15,  -- shaman, 16166: faster Lightning Bolt,
                                    -- no Chain Lightning cooldown
+      ["Bestial Wrath"] = 18,  -- hunter: on the pet, cast by you
     },
   },
 
