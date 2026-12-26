@@ -69,7 +69,7 @@ local function add(unit)
   if not bar then
     return
   end
-  local label = table.remove(spare) or ns.text(holder, p.size or 9, "light")
+  local label = table.remove(spare) or ns.text(holder, p.size or 13, "light")
   label:ClearAllPoints()
   label:SetPoint("TOPRIGHT", bar, "BOTTOMRIGHT", p.x or 0, p.y or -1)
   labels[unit] = label

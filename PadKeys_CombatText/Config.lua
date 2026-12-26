@@ -67,7 +67,7 @@ ns.config.combattext.target = {
 -- don't show it.
 ns.config.combattext.plate_target = {
   enabled = true,
-  size = 9,
+  size = 13,
   x = 0,       -- pixels from the bar's bottom right corner
   y = -1,
   every = 0.25,  -- seconds between checks, besides the game's events
