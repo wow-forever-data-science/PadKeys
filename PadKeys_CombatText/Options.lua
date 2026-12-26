@@ -16,4 +16,6 @@ ns.options_page("Combat text", "combattext", ns.config.combattext, {
   { key = "plate_target.enabled", label = "Enemy's target under its nameplate",
     tooltip = "A small name at the bottom right of each enemy nameplate: " ..
               "who it targets, your pet for example." },
+  { key = "plate_target.size", label = "Enemy's target, text size",
+    min = 8, max = 24 },
 })
