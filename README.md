@@ -821,6 +821,7 @@ Four kinds of things show at the mouse:
 | Self buffs | tracked buffs, timed own buffs (`totems.casts`: Lightning Mastery, Elune's Light, Bestial Wrath) | never |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
+- Wand and ranged auto shots don't count as casting
 - Debuffs skip the cast: they stay while you cast
   (`debuffs_dim_on_cast` in Readout's `Config.lua`, or "Debuffs dim
   while casting" on the Readout page)

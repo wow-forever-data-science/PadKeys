@@ -122,7 +122,8 @@ ns.config.cursor_offset = { x = 0, y = 0 }
 
 -- Less at the mouse while your eyes are busy (Attention.lua). The info
 -- there (totems, ready big cooldowns, debuffs, the health and mana arcs)
--- dims while the mouse moves or you cast, and while a warning is up (a
+-- dims while the mouse moves or you cast (wand and auto shots don't
+-- count), and while a warning is up (a
 -- missing or running-out buff, heavy damage, a boss ability); `still`
 -- seconds after the last of them it comes back. Warnings, the ready /
 -- not ready flashes and your buffs (tracked, and timed ones like
