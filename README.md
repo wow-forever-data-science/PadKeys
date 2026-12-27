@@ -91,7 +91,7 @@ keyboard with each layer's keys. It's also published at
 
 | Context | Keys |
 |---|---|
-| UI cursor | WASD / arrows move · F / Space click (uses a bag item) · Shift+F right-click · Ctrl+F pick up · Cmd+F buy a stack / create all / open all mail / apply talents or Legacy tree / create auction / search the auction house · Tab / Shift+Tab next / previous window · Esc leave |
+| UI cursor | WASD / arrows move · F / Space click (uses a bag item) · Shift+F right-click · Ctrl+F pick up · Cmd+F buy a stack / create all / open all mail / apply talents or Legacy tree / create auction / buy at the auction house / search the auction house · Tab / Shift+Tab next / previous window · Esc leave |
 | Radials | point with the mouse (further out for G's consumables) · release G: run · Ctrl+G only: mouse wheel pages |
 | NPC dialog | W / S move to an option or reward · F choose, accept, continue, complete · Esc close |
 | Auras | Cmd+wheel: target's auras · Ctrl+wheel: your debuffs · down: next, up: previous |
@@ -1100,10 +1100,10 @@ the bags aren't tainted.
 | Key | Does |
 |---|---|
 | W A S D / arrows | Move between buttons |
-| F / Space | Click: cast from the spellbook, pick a gossip line, use a bag item (eat, drink, equip, sell to an open vendor); on a text field (search box), type in it, and Escape or Enter goes back to moving; in the auction house the cursor then lands on Search, so F searches; on its sell tab an item put up lands the cursor on Max, so F sells the whole stack and the cursor moves to Create Auction |
+| F / Space | Click: cast from the spellbook, pick a gossip line, use a bag item (eat, drink, equip, sell to an open vendor); on a text field (search box), type in it, and Escape or Enter goes back to moving; in the auction house the cursor then lands on Search, so F searches; on its sell tab an item put up lands the cursor on Max, so F sells the whole stack and the cursor moves to Create Auction; a search result opened with F puts the caret in the quantity box of a stackable good (type, Enter: the cursor is on Buy, F opens the confirm dialog, F on Buy Now buys) or the cursor on the cheapest auction of any other item (F picks it, F on Buyout, F on Accept) |
 | Shift+F | Right-click: use or sell an item, cancel a buff (takes over Assist while the cursor is on) |
 | Ctrl+F | Pick up a spell or item; move to an action bar slot or bag slot and click to place it (takes over Last target while the cursor is on) |
-| Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab; in the auction house create the auction, or search while typing in its search box |
+| Cmd+F | Most at once: open all mail, apply talents, create all of a recipe, buy a full stack of a vendor item (or what you can afford), buy back on the Buyback tab; in the auction house create the auction, press Buy (also while typing the quantity), Buy Now or Buyout, or search while typing in its search box |
 | Tab / Shift+Tab | Jump to the next / previous open window (the gamepad's "Next Frame") |
 | / | With the bags, auction house or Options open: type in its search box; Escape or Enter moves again |
 | Esc / Backspace | Close the window the cursor is in (the gamepad's B). Where there's nothing to close (unit frames, auras, popups), leave the cursor. |
@@ -1856,6 +1856,14 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+110. **Auction buy**: at the auction house search `linen`, press F on
+    Linen Cloth. A stackable good: the caret is in the quantity box with
+    1 selected; type 5, Enter: the cursor is on Buy. F: Blizzard's
+    dialog opens and the cursor lands on Buy Now once the price shows;
+    F buys 5, the cursor is back on the quantity box. Again with Cmd+F
+    while typing: the dialog opens straight away. A gear item instead:
+    the cursor lands on the cheapest auction; F picks it, the cursor is
+    on Buyout; F asks to confirm, the cursor is on Accept; F buys.
 109. **Enemy's target on its nameplate**: after a client restart (new
     file), with enemy nameplates on, send your pet at a mob: a small grey
     name, your pet's, at the bottom right of the mob's health bar. Pull
