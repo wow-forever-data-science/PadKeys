@@ -33,8 +33,8 @@ ns.config.cursor = {
     -- afford), a recipe or the Create button creates all, the mailbox
     -- opens all mail (or the Send Mail tab when empty) or sends the letter
     -- (cursor on or off), the talents or Legacy tree apply, the auction
-    -- house creates the auction, or searches while you type in its search
-    -- box. Cmd+F on a Mac (the base MOD); takes over
+    -- house creates the auction, presses Buy, Buy Now or Buyout, or
+    -- searches while you type in its search box. Cmd+F on a Mac (the base MOD); takes over
     -- last hostile target while the cursor is on or the mailbox is open.
     all = { ns.config.mod .. "F" },
     -- gamepad B: close the window the cursor is in, or leave the cursor
@@ -76,8 +76,11 @@ ns.config.cursor = {
   -- stop typing (Enter searches, F searches again), and its
   -- sell tab on Max (F sells the whole stack, then the cursor moves to
   -- Create Auction), on Create Auction when Max is greyed out, or on the
-  -- item slot while there is nothing to post (Auctions.lua). A greyed-out
-  -- button is skipped.
+  -- item slot while there is nothing to post (Auctions.lua). Buying: F on
+  -- a search result; a stackable good puts the caret in its quantity box
+  -- (type, Enter: the cursor is on Buy, F, then F on Buy Now), any other
+  -- item puts the cursor on its cheapest auction (F, F on Buyout, F on
+  -- Accept). A greyed-out button is skipped.
   -- Popups the game raises on its own never take the cursor, as it would
   -- land on Accept (or Release Spirit) and Space or F, pressed to jump or
   -- interact, would click it. Names are Blizzard's StaticPopup keys.
