@@ -48,10 +48,15 @@ local function type_quantity()
   end
 end
 
--- The cheapest auction of an item: the list's first row.
+-- The cheapest auction of an item: the list's first row, nil while the
+-- list is empty (Blizzard's FindElementData errors before it has data).
 local function first_auction()
   local list = AuctionHouseFrame.ItemBuyFrame.ItemList.ScrollBox
-  local data = list and list:FindElementData(1)
+  if not (list and list:HasDataProvider() and
+          list:GetDataProviderSize() > 0) then
+    return nil
+  end
+  local data = list:FindElementData(1)
   return data and list:FindFrame(data)
 end
 
