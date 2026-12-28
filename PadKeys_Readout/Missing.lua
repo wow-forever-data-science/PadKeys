@@ -1,7 +1,8 @@
 -- A buff you need that is missing, in combat, just above the pointer
 -- (Config.lua, readout.missing): its icon with a red frame, e.g. Aspect
--- of the Hawk for a hunter, or a seal for a paladin with none on (any
--- seal will do; the icon is the seal you cast last). Out of combat the
+-- of the Hawk for a hunter, Battle Shout for a warrior, or a seal for a
+-- paladin with none on (any seal will do; the icon is the seal you cast
+-- last). Out of combat the
 -- buff bar (PadKeys_Combat) shows the hawk, with a click to cast it.
 --
 -- Buffs are secret in combat and addon code can't read them, so which

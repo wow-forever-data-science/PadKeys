@@ -356,6 +356,11 @@ ns.config.readout = {
         expiring = 5,    -- an amber frame for its last 5 seconds
         ends_on = { 20271 },  -- Judgement
       },
+      WARRIOR = {
+        spell = 6673,    -- Battle Shout (any rank)
+        lasts = 120,
+        expiring = 5,    -- an amber frame for its last 5 seconds
+      },
     },
   },
 
