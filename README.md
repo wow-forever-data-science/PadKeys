@@ -748,12 +748,14 @@ of the size it had; holding G covers it while the wheel is open:
   (or take the buffs' corner on the ring while none shows);
 - a **buff you need that is missing**, in combat, just above the
   pointer: its icon with a red frame, e.g. Aspect of the Hawk for a
-  hunter, or for a paladin with no seal on, the seal you cast last
+  hunter, Battle Shout for a warrior, or for a paladin with no seal on,
+  the seal you cast last
   (`missing`). Buffs are secret in combat, so what is on you is read as
   combat starts and followed by your own casts (casting another aspect
-  replaces the hawk; Judgement or 30 s ends a seal); out of combat the
-  buff bar shows the hawk, click to cast. A seal's last 5 seconds show
-  too, with a pulsing amber frame (`expiring`). An aspect has no time, so
+  replaces the hawk; Judgement or 30 s ends a seal, 2 min Battle
+  Shout); out of combat the buff bar shows the hawk, click to cast. The
+  last 5 seconds of a seal or Battle Shout show too, with a pulsing
+  amber frame (`expiring`). An aspect has no time, so
   it is only ever missing;
 - your **tracked buffs**, above right: Blizzard's Cooldown Manager buff
   icons ("Tracked Buffs") follow the pointer, each while the buff is on
@@ -1856,6 +1858,11 @@ is loaded.
     after a relog. Press Blizzard's Defaults on the page, then Reload UI:
     all as in `Config.lua`. A part off at login and ticked: chat says to
     reload. Lua error on opening the page: send it (PadKeys_Debug).
+111. **Battle Shout missing**: as a warrior without Battle Shout, pull
+    a mob: a red Battle Shout icon just above the pointer, and the info
+    at the mouse dims. Shout: gone. Shout out of combat, wait until
+    about 1 min 55 s have passed, then fight: its frame pulses amber,
+    then turns red as it runs out. Out of combat: nothing.
 110. **Auction buy**: at the auction house search `linen`, press F on
     Linen Cloth. A stackable good: the caret is in the quantity box with
     1 selected; type 5, Enter: the cursor is on Buy. F: Blizzard's
