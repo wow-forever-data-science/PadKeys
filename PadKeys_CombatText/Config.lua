@@ -93,6 +93,10 @@ ns.config.combattext.misses = {
 -- shows from full health, so you see the damage coming in earlier.
 ns.config.combattext.incoming = {
   enabled = true,
+  -- "crits": a number only for a crit or crushing blow (they show at full
+  -- strength whatever your health); every hit is the health arc's loss
+  -- trail (PadKeys_Readout). "all": every hit.
+  hits = "crits",
   size = 13,
   lines = 5,
   direction = "down",

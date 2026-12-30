@@ -9,6 +9,9 @@
 -- UnitHealthPercent takes a curve (health -> alpha) and returns the
 -- curve's value, still secret, and SetAlpha accepts secrets.
 --
+-- incoming.hits "crits": only crits and crushing blows get a line; the
+-- health arc's loss trail shows every hit. "all": every hit.
+--
 -- UNIT_COMBAT doesn't say which spell hit you, so these lines have no
 -- icon. Colours: crits and crushing blows red, non-physical hits yellow,
 -- the rest white.
@@ -181,6 +184,11 @@ local function on_hit(event, flags, amount, school)
   local kind = school == PHYSICAL and "normal" or "special"
   if flags == "CRITICAL" or flags == "CRUSHING" then
     kind = "crit"
+  end
+  -- incoming.hits "crits": the health arc's loss trail shows the rest
+  -- (PadKeys_Readout Vitals.lua).
+  if s.hits == "crits" and kind ~= "crit" then
+    return
   end
   scroll:add(M.amount_text(amount), kind)
 end
