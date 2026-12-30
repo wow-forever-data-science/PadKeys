@@ -62,6 +62,9 @@ local page = ns.options_page("Readout", "readout", c, {
     choices = { { "always", "All fight" }, { "hurt", "Hurt or tanking" },
                 { "low", "Only when low" } } },
   { key = "vitals.mana_in_form", label = "Mana arc in bear and cat form" },
+  { key = "vitals.mana_in_form_below",
+    label = "In form out of combat, at or below (0.8 = 80%)",
+    min = 0.1, max = 1, step = 0.05 },
   { key = "vitals.trail.enabled", label = "Loss trail on the health arc",
     tooltip = "What a hit just took flashes white, then fades. Reload to apply." },
 

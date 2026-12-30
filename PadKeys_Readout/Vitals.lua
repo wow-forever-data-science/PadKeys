@@ -6,7 +6,7 @@
 -- health shows while you are hurt (hit in the last vitals.hurt_for
 -- seconds) or tanking (vitals.health_in_combat), and mana all through
 -- while the power ring (Power.lua) shows rage or energy, stacked outside
--- it, and out of combat then while not full (vitals.mana_in_form). Otherwise each shows at vitals.low (60%) or
+-- it, and out of combat then at 80% or less (vitals.mana_in_form). Otherwise each shows at vitals.low (60%) or
 -- less; being dead or a ghost hides both. No mana (a warrior, a rogue):
 -- no mana arc. Nor while the power ring (Power.lua) shows your mana.
 --
@@ -101,15 +101,18 @@ local function health_wanted()
   return mode == "always" or mode == true
 end
 
--- 1 below full, else 0.
+-- 1 at vitals.mana_in_form_below or less, else 0.
 local not_full = (function()
+  local below = v.mana_in_form_below or 0.8
   local ok, curve = pcall(function()
     local curve = C_CurveUtil.CreateCurve()
     curve:AddPoint(0, 1)
-    curve:AddPoint(0.9999, 1)
+    curve:AddPoint(below, 1)
+    curve:AddPoint(below + 0.0001, 0)
     curve:AddPoint(1, 0)
     curve:AddPoint(1.0001, 1) -- the same again over 0-100
-    curve:AddPoint(99.99, 1)
+    curve:AddPoint(below * 100, 1)
+    curve:AddPoint(below * 100 + 0.01, 0)
     curve:AddPoint(100, 0)
     return curve
   end)
@@ -118,7 +121,7 @@ end)()
 
 -- Mana in a form (the power ring shows rage or energy), so you know when
 -- to drink (vitals.mana_in_form): all through combat, and out of combat
--- while it isn't full.
+-- at vitals.mana_in_form_below (80%) or less.
 local function mana_wanted()
   return v.mana_in_form ~= false
 end

@@ -731,7 +731,7 @@ of the size it had; holding G covers it while the wheel is open:
   south-east) and drink (mana, blue, south-west), each with its percent just
   outside; in combat health while you were hit in the last 5 s or tank
   (`vitals.health_in_combat`), and in bear or cat form mana all fight
-  and out of combat while not full, stacked outside the rage or energy
+  and out of combat at 80% or less, stacked outside the rage or energy
   ring (`vitals.mana_in_form`);
   otherwise each at 60% or less (`vitals.low`), never while dead or a
   ghost; what a hit just took flashes white on the health arc and fades
@@ -1879,8 +1879,8 @@ is loaded.
     other tracked buffs close up. Renew yourself too: it shows again.
 118. **Mana in form**: as a druid, go bear or cat and pull a mob: the
     rage or energy ring and, outside it, the blue mana arc south-west,
-    all fight. After the fight, still in form: the mana arc stays until
-    mana is full. Caster form: the ring is mana, no arc.
+    all fight. After the fight, still in form: the mana arc stays while
+    mana is 80% or less. Caster form: the ring is mana, no arc.
 117. **Health in combat**: pull a mob at full health: no health arc
     until it hits you, then the red arc south-east of the mouse; 5 s
     after its last hit it goes. As a tank (bear, Righteous Fury, tank
