@@ -126,10 +126,38 @@ local AUTO = {
   [2764] = true,  -- Throw
 }
 
+-- In combat the spell ID of a cast event can be secret, so the list
+-- above can't be read then. Auto-repeat (a wand, Auto Shot) is a plain
+-- state: while it is on, a cast start whose spell can't be read counts
+-- as a shot. A hunter's Aimed Shot during Auto Shot then doesn't dim
+-- either.
+local auto_repeat = false
+driver:RegisterEvent("START_AUTOREPEAT_SPELL")
+driver:RegisterEvent("STOP_AUTOREPEAT_SPELL")
+driver:RegisterEvent("PLAYER_ENTERING_WORLD")
+
+local function is_shot(spell)
+  if spell == nil or is_secret(spell) then
+    return auto_repeat
+  end
+  return AUTO[spell] or false
+end
+
 driver:SetScript("OnEvent", function(_, event, _, _, spell)
+  if event == "START_AUTOREPEAT_SPELL" then
+    auto_repeat = true
+    return
+  elseif event == "STOP_AUTOREPEAT_SPELL" then
+    auto_repeat = false
+    return
+  elseif event == "PLAYER_ENTERING_WORLD" then
+    auto_repeat = false
+    casting = false
+    return
+  end
   local start = event == "UNIT_SPELLCAST_START" or
                 event == "UNIT_SPELLCAST_CHANNEL_START"
-  if start and spell and not is_secret(spell) and AUTO[spell] then
+  if start and is_shot(spell) then
     return
   end
   casting = start
