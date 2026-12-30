@@ -6,7 +6,7 @@
 -- health shows while you are hurt (hit in the last vitals.hurt_for
 -- seconds) or tanking (vitals.health_in_combat), and mana all through
 -- while the power ring (Power.lua) shows rage or energy, stacked outside
--- it (vitals.mana_in_form). Otherwise each shows at vitals.low (60%) or
+-- it, and out of combat then while not full (vitals.mana_in_form). Otherwise each shows at vitals.low (60%) or
 -- less; being dead or a ghost hides both. No mana (a warrior, a rogue):
 -- no mana arc. Nor while the power ring (Power.lua) shows your mana.
 --
@@ -101,17 +101,37 @@ local function health_wanted()
   return mode == "always" or mode == true
 end
 
--- Mana in a form (the power ring shows rage or energy): all through
--- combat (vitals.mana_in_form).
+-- 1 below full, else 0.
+local not_full = (function()
+  local ok, curve = pcall(function()
+    local curve = C_CurveUtil.CreateCurve()
+    curve:AddPoint(0, 1)
+    curve:AddPoint(0.9999, 1)
+    curve:AddPoint(1, 0)
+    curve:AddPoint(1.0001, 1) -- the same again over 0-100
+    curve:AddPoint(99.99, 1)
+    curve:AddPoint(100, 0)
+    return curve
+  end)
+  return ok and curve or nil
+end)()
+
+-- Mana in a form (the power ring shows rage or energy), so you know when
+-- to drink (vitals.mana_in_form): all through combat, and out of combat
+-- while it isn't full.
 local function mana_wanted()
   return v.mana_in_form ~= false
 end
 
 -- Shown or not: 1 in combat while `wanted()`, else the `low` curve's
--- alpha, maybe secret.
-local function show_alpha(read, wanted)
-  if wanted and fighting() and wanted() then
-    return true, 1
+-- alpha (or `not_full` with `calm_curve`), maybe secret.
+local function show_alpha(read, wanted, calm_curve)
+  if wanted and wanted() then
+    if fighting() then
+      return true, 1
+    elseif calm_curve then
+      return pcall(read, calm_curve)
+    end
   end
   return pcall(read, low)
 end
@@ -242,8 +262,8 @@ if trail then
 end
 
 -- read(curve): the percent through the curve, maybe secret.
-local function fill(arc, read, always)
-  local read_ok, shown = show_alpha(read, always)
+local function fill(arc, read, always, calm_curve)
+  local read_ok, shown = show_alpha(read, always, calm_curve)
   if dead() or not (low and read_ok and shown ~= nil and
                          pcall(arc.show.SetAlpha, arc.show, shown)) then
     arc.show:SetAlpha(0)
@@ -292,7 +312,8 @@ local function update_mana()
   mana.frame:SetShown(shown)
   if shown then
     local in_form = ns.power_ring_shown and ns.power_ring_shown()
-    fill(mana, read_mana, in_form and mana_wanted or nil)
+    fill(mana, read_mana, in_form and mana_wanted or nil,
+         in_form and not_full or nil)
   end
 end
 
