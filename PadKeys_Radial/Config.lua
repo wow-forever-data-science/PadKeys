@@ -10,6 +10,11 @@ local ns = PadKeys
 -- (potions in a fight, food and water out; none while resting). The other
 -- keys never change: Cmd+G Bar 8, Shift+G target markers, Ctrl+G the
 -- main menu.
+-- Bar 7 west on every class: the first tracking you know, gathering first.
+local TRACK = { "Find Herbs", "Find Minerals", "Find Treasure",
+                "Track Beasts", "Track Humanoids", "Sense Undead",
+                "Sense Demons" }
+
 ns.config.radial = {
   -- Size against Blizzard's gamepad radial (1 = the same size).
   scale = 0.35,
@@ -78,15 +83,260 @@ ns.config.radial = {
 
   -- Spells put on their bar slots at login and when you learn a spell or
   -- rank (Place.lua), per class (UnitClass's English name): bar number as
-  -- Edit Mode names it, then slot = spell name. Spells you don't know yet
-  -- are skipped; a slot that holds its spell is left alone; anything else
-  -- on a listed slot is replaced. Out of combat only. Unlisted slots are
-  -- yours to fill by hand. {} for a class (or no entry) places nothing.
+  -- Edit Mode names it, then slot = spell name, or a list of names where
+  -- the first you know goes there (a talent spell picks itself per talent
+  -- tree). Spells you don't know yet are skipped; a slot that holds its
+  -- spell is left alone; anything else on a listed slot is replaced. Out
+  -- of combat only. Unlisted slots are yours to fill by hand (a mount
+  -- from your collection, say). {} for a class places nothing.
   -- To change a listed slot in game: drag your spell onto it (or clear
   -- it), then /padkeys save; kept per class and talent tree, and
   -- /padkeys reset drops it.
+  --
+  -- Every class follows one map, so a direction means the same thing on
+  -- every character. Slots go 1 E, 2 NE, 3 N, 4 NW, 5 W, 6 SW, 7 S, 8 SE.
+  -- The wheels hold what your regular bars don't: answers to what the
+  -- readouts show, and the between-fights kit.
+  --
+  --   Dir  G in combat (Bar 6)          G out of combat (Bar 7)  Cmd+G (Bar 8)
+  --   E    big offensive cooldown       mount                    mode 1
+  --   NE   big self-buff                long self-buff           mode 2
+  --   N    escape or move (lit: boss)   group buff               mode 3
+  --   NW   interrupt (lit: casting)     second buff or enchant   mode 4
+  --   W    clear a debuff, break CC     tracking                 mode 5
+  --   SW   mana spell (lit: mana)       make things (water ...)  tool 1
+  --   S    pet heal or 2nd defensive    pet                      tool 2
+  --   SE   self-heal or defensive       resurrect                tool 3
+  --
+  -- Modes are what you switch between (stances, forms, aspects, auras,
+  -- demons); tools are what you put down or use now and then (traps,
+  -- seals, teleports). The shaman's Bar 8 is all totems.
   place = {
+    WARRIOR = {
+      [6] = {
+        { "Death Wish", "Sweeping Strikes", "Recklessness" }, -- E
+        "Battle Shout",                                       -- NE
+        { "Intercept", "Charge" },                            -- N
+        { "Pummel", "Shield Bash" },                          -- NW
+        "Berserker Rage",                                     -- W: breaks fear
+        "Bloodrage",                                          -- SW: rage
+        { "Shield Wall", "Retaliation" },                     -- S
+        { "Last Stand", "Shield Block" },                     -- SE
+      },
+      [7] = { [5] = TRACK },
+      [8] = {
+        "Battle Stance", "Defensive Stance", "Berserker Stance", -- E NE N
+        [6] = "Demoralizing Shout",                              -- SW
+        [7] = "Thunder Clap",                                    -- S
+        [8] = "Challenging Shout",                               -- SE
+      },
+    },
+    PALADIN = {
+      [6] = {
+        { "Repentance", "Holy Shield", "Divine Favor" },      -- E: by tree
+        nil,                                                  -- NE
+        "Blessing of Freedom",                                -- N
+        "Hammer of Justice",                                  -- NW
+        { "Cleanse", "Purify" },                              -- W
+        nil,                                                  -- SW
+        { "Divine Shield", "Divine Protection" },             -- S
+        "Lay on Hands",                                       -- SE
+      },
+      [7] = {
+        { "Summon Charger", "Summon Warhorse" },              -- E
+        "Righteous Fury",                                     -- NE
+        { "Blessing of Kings", "Blessing of Might", "Blessing of Wisdom" }, -- N
+        { "Blessing of Sanctuary", "Blessing of Salvation",
+          "Blessing of Light" },                              -- NW
+        TRACK,                                                -- W
+        [8] = "Redemption",                                   -- SE
+      },
+      [8] = {
+        "Devotion Aura", "Retribution Aura", "Concentration Aura", -- E NE N
+        { "Fire Resistance Aura", "Frost Resistance Aura",
+          "Shadow Resistance Aura" },                         -- NW
+        "Sanctity Aura",                                      -- W
+        "Seal of Righteousness",                              -- SW
+        { "Seal of Command", "Seal of the Crusader" },        -- S
+        { "Seal of Wisdom", "Seal of Light" },                -- SE
+      },
+    },
+    HUNTER = {
+      [6] = {
+        "Rapid Fire",                                         -- E
+        { "Bestial Wrath", "Intimidation" },                  -- NE
+        "Feign Death",                                        -- N
+        { "Scatter Shot", "Wyvern Sting" },                   -- NW
+        nil, nil,                                             -- W SW
+        "Mend Pet",                                           -- S
+        "Deterrence",                                         -- SE
+      },
+      [7] = {
+        nil, "Trueshot Aura", nil, nil,                       -- E NE N NW
+        TRACK,                                                -- W
+        nil,                                                  -- SW
+        "Call Pet",                                           -- S
+        "Revive Pet",                                         -- SE
+      },
+      [8] = {
+        "Aspect of the Hawk", "Aspect of the Monkey",
+        "Aspect of the Cheetah", "Aspect of the Pack",        -- E NE N NW
+        { "Aspect of the Wild", "Aspect of the Beast" },      -- W
+        "Freezing Trap", "Frost Trap",                        -- SW S
+        { "Explosive Trap", "Immolation Trap" },              -- SE
+      },
+    },
+    ROGUE = {
+      [6] = {
+        { "Adrenaline Rush", "Cold Blood", "Preparation" },   -- E: by tree
+        "Slice and Dice",                                     -- NE
+        "Sprint",                                             -- N
+        "Kick",                                               -- NW
+        "Blind",                                              -- W
+        nil,                                                  -- SW
+        "Vanish",                                             -- S
+        "Evasion",                                            -- SE
+      },
+      [7] = { [5] = TRACK, [6] = "Poisons" },                 -- W, SW
+      [8] = {
+        "Stealth", "Pick Pocket", "Distract", "Sap", "Detect Traps",
+        "Disarm Trap", "Pick Lock",                           -- SW S
+      },
+    },
+    PRIEST = {
+      [6] = {
+        "Inner Focus",                                        -- E
+        "Power Infusion",                                     -- NE
+        "Fade",                                               -- N
+        { "Silence", "Psychic Scream" },                      -- NW
+        "Dispel Magic",                                       -- W
+        nil,                                                  -- SW
+        "Power Word: Shield",                                 -- S
+        { "Desperate Prayer", "Flash Heal" },                 -- SE
+      },
+      [7] = {
+        nil,                                                  -- E
+        "Inner Fire",                                         -- NE
+        "Power Word: Fortitude",                              -- N
+        { "Divine Spirit", "Shadow Protection" },             -- NW
+        TRACK,                                                -- W
+        [8] = "Resurrection",                                 -- SE
+      },
+      [8] = {
+        "Shadowform", "Fear Ward", "Shackle Undead", "Mind Control",
+        "Mind Soothe",                                        -- E to W
+        "Lightwell", "Holy Nova", "Mana Burn",                -- SW S SE
+      },
+    },
+    MAGE = {
+      [6] = {
+        { "Arcane Power", "Combustion", "Cold Snap" },        -- E: by tree
+        { "Presence of Mind", "Ice Barrier" },                -- NE
+        "Blink",                                              -- N
+        "Counterspell",                                       -- NW
+        "Remove Lesser Curse",                                -- W
+        "Evocation",                                          -- SW
+        "Mana Shield",                                        -- S
+        "Ice Block",                                          -- SE
+      },
+      [7] = {
+        nil,                                                  -- E
+        { "Mage Armor", "Ice Armor", "Frost Armor" },         -- NE
+        "Arcane Intellect",                                   -- N
+        { "Dampen Magic", "Amplify Magic" },                  -- NW
+        TRACK,                                                -- W
+        "Conjure Water",                                      -- SW
+        "Conjure Food",                                       -- S: no pet
+      },
+      -- No modes: teleports top, portals left, then Slow Fall and gems.
+      [8] = {
+        { "Teleport: Stormwind", "Teleport: Orgrimmar" },     -- E
+        { "Teleport: Ironforge", "Teleport: Undercity" },     -- NE
+        { "Teleport: Darnassus", "Teleport: Thunder Bluff" }, -- N
+        { "Portal: Stormwind", "Portal: Orgrimmar" },         -- NW
+        { "Portal: Ironforge", "Portal: Undercity" },         -- W
+        { "Portal: Darnassus", "Portal: Thunder Bluff" },     -- SW
+        "Slow Fall",                                          -- S
+        { "Conjure Mana Ruby", "Conjure Mana Citrine",
+          "Conjure Mana Jade", "Conjure Mana Agate" },        -- SE
+      },
+    },
+    WARLOCK = {
+      [6] = {
+        { "Amplify Curse", "Fel Domination" },                -- E
+        { "Demonic Sacrifice", "Shadow Ward" },               -- NE
+        "Death Coil",                                         -- N
+        "Fear",                                               -- NW
+        nil,                                                  -- W
+        { "Dark Pact", "Life Tap" },                          -- SW
+        "Health Funnel",                                      -- S
+        "Drain Life",                                         -- SE
+      },
+      [7] = {
+        { "Summon Dreadsteed", "Summon Felsteed" },           -- E
+        { "Demon Armor", "Demon Skin" },                      -- NE
+        "Unending Breath",                                    -- N
+        "Detect Invisibility",                                -- NW
+        TRACK,                                                -- W
+        { "Create Healthstone (Major)", "Create Healthstone (Greater)",
+          "Create Healthstone", "Create Healthstone (Lesser)",
+          "Create Healthstone (Minor)" },                     -- SW
+        nil,                                                  -- S
+        { "Create Soulstone (Major)", "Create Soulstone (Greater)",
+          "Create Soulstone", "Create Soulstone (Lesser)",
+          "Create Soulstone (Minor)" },                       -- SE
+      },
+      [8] = {
+        "Summon Imp", "Summon Voidwalker", "Summon Succubus",
+        "Summon Felhunter", "Eye of Kilrogg",                 -- E to W
+        "Ritual of Summoning", "Enslave Demon",               -- SW S
+        { "Inferno", "Ritual of Doom" },                      -- SE
+      },
+    },
+    DRUID = {
+      [6] = {
+        { "Nature's Swiftness", "Tiger's Fury" },             -- E
+        "Barkskin",                                           -- NE
+        "Dash",                                               -- N
+        { "Bash", "Feral Charge" },                           -- NW
+        { "Remove Curse", "Abolish Poison", "Cure Poison" },  -- W
+        "Innervate",                                          -- SW
+        { "Frenzied Regeneration", "Rejuvenation" },          -- S
+        { "Swiftmend", "Regrowth" },                          -- SE
+      },
+      [7] = {
+        "Travel Form",                                        -- E
+        "Thorns",                                             -- NE
+        "Mark of the Wild",                                   -- N
+        "Omen of Clarity",                                    -- NW
+        TRACK,                                                -- W
+        [8] = "Rebirth",                                      -- SE
+      },
+      [8] = {
+        { "Dire Bear Form", "Bear Form" }, "Cat Form",        -- E NE
+        "Moonkin Form", "Aquatic Form", "Prowl",              -- N NW W
+        "Entangling Roots", "Hibernate", "Soothe Animal",     -- SW S SE
+      },
+    },
     SHAMAN = {
+      [6] = {
+        { "Elemental Mastery", "Nature's Swiftness" },        -- E
+        "Lightning Shield",                                   -- NE
+        "Ghost Wolf",                                         -- N
+        "Earth Shock",                                        -- NW
+        { "Cure Poison", "Cure Disease" },                    -- W
+        "Mana Tide Totem",                                    -- SW
+        { "Chain Heal", "Healing Wave" },                     -- S
+        { "Lesser Healing Wave", "Healing Wave" },            -- SE
+      },
+      [7] = {
+        nil, nil,                                             -- E NE
+        "Water Walking",                                      -- N
+        { "Windfury Weapon", "Flametongue Weapon", "Frostbrand Weapon",
+          "Rockbiter Weapon" },                               -- NW
+        TRACK,                                                -- W
+        [8] = "Ancestral Spirit",                             -- SE
+      },
       -- Cmd+G (Action Bar 8). Slots 1-8 go E, NE, N, NW, W, SW, S, SE;
       -- 9-11 are the small icons outside SE, S, SW (ring.third_outer).
       [8] = {
@@ -269,25 +519,22 @@ ns.config.radial = {
   -- lighting up points at the slice that answers it. Each side of the
   -- wheel has one theme: the top is timing (boss abilities, cooldowns
   -- back, buffs and totems running), the right your power, the bottom
-  -- health, the left debuffs. Put on Action Bar 6:
-  --   slot 1 (east) and its neighbours: your big cooldowns (they show
-  --     ready right of the mouse);
-  --   slot 2 (north-east): your big self-buff (tracked buffs upper right);
-  --   slot 6 (south-west): a mana spell (Evocation, Innervate, Life Tap),
-  --     lit under 25% mana, beside the mana potion. Anything else there
-  --     stays unlit;
-  --   slot 7 (south): heal your pet (Mend Pet, Health Funnel; the pet
-  --     warning shows below the mouse). No pet: a second heal or
-  --     defensive for you, lit by your own health instead;
-  --   slot 8 (south-east): a heal or defensive for you (your incoming
-  --     damage shows lower right); the healing potion and healthstone sit
-  --     outside it on the consumables ring.
+  -- health, the left debuffs. Action Bar 6 follows the map under `place`
+  -- (above): slot 1 (east) your big cooldown, ready right of the mouse;
+  -- slot 3 (north) your escape, lit as a boss ability comes; slot 4
+  -- (north-west) your interrupt, lit while your target casts; slot 6
+  -- (south-west) a mana spell, lit under 25% mana; slot 7 (south) heal
+  -- your pet, or with no pet a second defensive lit by your own health;
+  -- slot 8 (south-east) your heal or defensive, beside the healing potion
+  -- and healthstone on the consumables ring.
   -- Ready cooldowns aren't lit: the column right of the mouse shows them.
   lights = {
     actions = {
+      [3] = "boss",                         -- escape, north
+      [4] = "casting",                      -- interrupt, north-west
       [6] = { mana = 0.25,                  -- mana spell, south-west
               spells = { "Evocation", "Innervate", "Life Tap",
-                         "Mana Tide Totem" } },
+                         "Dark Pact", "Mana Tide Totem" } },
       [7] = { pet = 0.35, health = 0.5, hits = true, -- heal pet, south:
               color = { 1, 0.1, 0.1 }, pulse = true },  -- a red frame, pulsing
       [8] = { health = 0.35, hits = true }, -- your heal, south-east
