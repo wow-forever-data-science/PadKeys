@@ -1,7 +1,7 @@
 -- The golden glow (Config.lua, readout.glow): Blizzard's own spell alert,
 -- the shine an action button gets when a spell procs, around a buff's icon
--- at the mouse as the buff starts. For glow.seconds, or until the icon
--- goes.
+-- at the mouse as the buff starts, while its icon shows (glow.seconds 0;
+-- a number stops it sooner).
 -- - your tracked buffs (the Cooldown Manager's icons, Dock.lua): as an
 --   icon shows;
 -- - your timed own buffs (Totems.lua, totems.casts): as you cast one.
@@ -48,14 +48,16 @@ local function make()
   f:EnableMouse(false)
   f:SetScript("OnUpdate", function(self)
     local target = self.target
-    if not target or GetTime() >= self.ends or not target:IsVisible() then
+    if not target or (self.ends and GetTime() >= self.ends) or
+        not target:IsVisible() then
       stop(self)
     end
   end)
   return f
 end
 
--- Glows around `target` for `seconds` (glow.seconds by default).
+-- Glows around `target` while it shows, or `seconds` (glow.seconds;
+-- 0: while it shows).
 function ns.glow(target, seconds)
   if not target or editing() then
     return
@@ -80,7 +82,8 @@ function ns.glow(target, seconds)
   f:ClearAllPoints()
   f:SetPoint("CENTER", target, "CENTER")
   f.target = target
-  f.ends = GetTime() + (seconds or g.seconds or 3)
+  local hold = seconds or g.seconds or 0
+  f.ends = hold > 0 and GetTime() + hold or nil
   f.ProcStartAnim:Stop()
   f.ProcLoop:Stop()
   f:Show()

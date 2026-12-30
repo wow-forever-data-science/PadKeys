@@ -405,11 +405,12 @@ ns.config.readout = {
   -- cooldowns. buffs_scale shrinks it against its Edit Mode size while
   -- docked.
   -- The golden glow (Glow.lua): Blizzard's proc shine around a buff's
-  -- icon as it starts, for `seconds`: a tracked buff as its icon shows
-  -- (tracked), a timed own buff (totems.casts) as you cast it.
+  -- icon from when it starts while it shows (seconds 0; a number stops
+  -- it sooner): a tracked buff as its icon shows (tracked), a timed own
+  -- buff (totems.casts) as you cast it.
   glow = {
     enabled = true,
-    seconds = 3,
+    seconds = 0,
     tracked = true,
   },
 
