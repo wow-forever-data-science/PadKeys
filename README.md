@@ -910,24 +910,28 @@ about a third of its size. The modifier you press with G picks the radial:
   fill, e.g. "Actions · Action Bar 6", "More actions · Action Bar 7",
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
 - **One wheel map for every class**: PadKeys fills Bars 6, 7 and 8
-  itself (`place` in `PadKeys_Radial/Config.lua`, at login and when you
-  learn a spell or rank, out of combat), so a direction means the same on
-  every character. A slot can list several spells: the first you know
-  goes there, so talent spells pick themselves per tree.
+  itself (`place` in `PadKeys_Radial/Config.lua`, at login and when your
+  spells, bags or gear change, out of combat), so a direction means the
+  same on every character. G holds items, no class spells (`place.ALL`):
+  the best one you carry goes on each slot, and with none of it at hand
+  a spell left there is taken off. Cmd+G holds your class's modes and
+  tools; a slot there can list several spells, the first you know goes
+  there, so talent spells pick themselves per tree.
 
   | Dir | G in combat (Bar 6) | G out of combat (Bar 7) | Cmd+G (Bar 8) |
   |---|---|---|---|
-  | E | Big offensive cooldown | Mount | Mode 1 (stance, form, aspect, aura, demon) |
-  | NE | Big self-buff | Long self-buff | Mode 2 |
-  | N | Escape or move, lit as a boss ability comes | Group buff | Mode 3 |
-  | NW | Interrupt, lit while your target casts | Second buff or weapon enchant | Mode 4 |
-  | W | Clear a debuff, break CC | Tracking (gathering first) | Mode 5 |
-  | SW | Mana spell, lit under 25% mana | Make things (water, healthstones, poisons) | Tool 1 (trap, seal, teleport) |
-  | S | Pet heal or second defensive | Pet | Tool 2 |
-  | SE | Self-heal or defensive | Resurrect | Tool 3 |
+  | E | Bombs and grenades | Mount (yours, by hand) | Mode 1 (stance, form, aspect, aura, demon) |
+  | NE | Trinket 1 | Food | Mode 2 |
+  | N | Escape (Free Action Potion, net), lit as a boss ability comes | Hearthstone | Mode 3 |
+  | NW | Trinket 2 | Drink | Mode 4 |
+  | W | Bandage | Tracking (gathering first) | Mode 5 |
+  | SW | Mana potion or rune, lit under 25% mana | - | Tool 1 (trap, seal, teleport) |
+  | S | Healthstone, lit red at 50% health or a heavy hit | - | Tool 2 |
+  | SE | Healing potion, lit at 35% health or a heavy hit | - | Tool 3 |
 
-  The wheels hold what the regular bars don't. A mount from your
-  collection isn't a spell PadKeys can place: drag it to Bar 7 slot 1.
+  Your class spells are on your regular bars and Cmd+G. A mount from
+  your collection isn't something PadKeys can place: drag it to Bar 7
+  slot 1. The consumables ring around G still shows too, for now.
 - **Cmd+G for a shaman is all totems**: Action Bar 8: slot 1 (E) Magma,
   2 (NE) Searing, 3 (N) Totemic Projection, 4 (NW) Call of the Elements, 5
   (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Strength of
@@ -1925,6 +1929,13 @@ is loaded.
     same. Still dims: type `/padkeys why` and wand again; chat names
     each reason the info dims (the mouse moves, a warning, a heavy hit,
     a cast). `/padkeys why` again stops it.
+123. **G holds items**: log in with a healing potion, bandages and a
+    trinket on. Chat says "placed ..." with them on Bar 6; the class
+    spells that were there are gone. Pull a mob: G shows the trinket
+    north-east, the bandage west, the potion south-east; at 35% health
+    the potion is lit. Out of combat with no target: food north-east,
+    Hearthstone north, drink north-west, tracking west. Use up the last
+    potion, leave combat: the slot empties.
 113. **One wheel map**: log in on each class. Chat says "placed ..." with
     spells on Bars 6, 7 and 8. Hold G out of combat: tracking west
     (Find Herbs for an herbalist). Target a mob: G shows your big
