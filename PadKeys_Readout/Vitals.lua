@@ -2,9 +2,9 @@
 -- swing ring (Config.lua, readout.vitals), drawn as that ring is, towards
 -- the G wheel's food and drink: health red south-east (the
 -- food), mana blue south-west (the drink). Each fills counter-clockwise, the
--- empty part a faint track, with its percent just outside. Each shows
--- at vitals.low (60%) or less, also in combat (with or without potions
--- in your bags); being dead or a ghost hides both. No mana (a warrior, a rogue):
+-- empty part a faint track, with its percent just outside. Health shows
+-- all through combat (vitals.health_in_combat), else each shows at
+-- vitals.low (60%) or less; being dead or a ghost hides both. No mana (a warrior, a rogue):
 -- no mana arc. Nor while the power ring (Power.lua) shows your mana.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
@@ -70,6 +70,19 @@ local to_100 = CurveConstants and CurveConstants.ScaleTo100
 
 local function dead()
   return UnitIsDeadOrGhost("player")
+end
+
+local function fighting()
+  return InCombatLockdown() or UnitAffectingCombat("player")
+end
+
+-- Shown or not: 1 in combat for the health arc (vitals.health_in_combat),
+-- else the `low` curve's alpha, maybe secret.
+local function show_alpha(read, always)
+  if always and fighting() then
+    return true, 1
+  end
+  return pcall(read, low)
 end
 
 -- One arc: pieces from `from` to `to` degrees (counter-clockwise from
@@ -165,7 +178,7 @@ local function update_trail(read)
   if not trail then
     return
   end
-  local ok, shown = pcall(read, low)
+  local ok, shown = show_alpha(read, v.health_in_combat ~= false)
   if dead() or not (low and ok and shown ~= nil and
                          pcall(trail.show.SetAlpha, trail.show, shown)) then
     trail.show:SetAlpha(0)
@@ -198,8 +211,8 @@ if trail then
 end
 
 -- read(curve): the percent through the curve, maybe secret.
-local function fill(arc, read)
-  local read_ok, shown = pcall(read, low)
+local function fill(arc, read, always)
+  local read_ok, shown = show_alpha(read, always)
   if dead() or not (low and read_ok and shown ~= nil and
                          pcall(arc.show.SetAlpha, arc.show, shown)) then
     arc.show:SetAlpha(0)
@@ -236,7 +249,7 @@ local function has_mana()
 end
 
 local function update_health()
-  fill(health, read_health)
+  fill(health, read_health, v.health_in_combat ~= false)
   update_trail(read_health)
 end
 
@@ -260,6 +273,8 @@ events:RegisterEvent("PLAYER_ENTERING_WORLD")
 events:RegisterEvent("PLAYER_DEAD")
 events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
+events:RegisterEvent("PLAYER_REGEN_DISABLED")
+events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:SetScript("OnEvent", function(_, event)
   if event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" then
     update_health()
