@@ -168,7 +168,7 @@ local function scan()
           state[key] = s
         end
         local cd = ab.GetActionCooldown(action)
-        local cooling = ns.cooling(cd, on_gcd[action])
+        local cooling = ns.cooling(cd, on_gcd[action], action)
         local lname = name:lower()
         -- A cooldown past the global cooldown's length: a global cooldown
         -- seen as a cooldown for a moment (spamming another spell) never

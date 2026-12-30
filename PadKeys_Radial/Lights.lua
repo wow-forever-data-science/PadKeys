@@ -155,7 +155,7 @@ local function ready(slot)
   end
   local usable = ab.IsUsableAction(slot)
   local cd = ab.GetActionCooldown(slot)
-  return usable and not ns.cooling(cd, cd and cd.isOnGCD) and true or false
+  return usable and not ns.cooling(cd, cd and cd.isOnGCD, slot) and true or false
 end
 
 -- Whether action slot `slot` holds one of `names` (a set of lower-case

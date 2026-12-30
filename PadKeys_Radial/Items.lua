@@ -237,7 +237,7 @@ local function item_cooldown(id)
   local slot = action_slot(id)
   if slot then
     local cd = ab.GetActionCooldown(slot)
-    local cooling = ns.cooling(cd) and true or false
+    local cooling = ns.cooling(cd, nil, slot) and true or false
     return cooling and ab.GetActionCooldownDuration(slot, true) or nil, cooling
   end
   local start, duration = C_Container.GetItemCooldown(id)
