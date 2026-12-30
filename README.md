@@ -730,7 +730,8 @@ of the size it had; holding G covers it while the wheel is open:
   ring, drawn like it, towards the G wheel's food (health, red,
   south-east) and drink (mana, blue, south-west), each with its percent just
   outside; each at 60% or less (`vitals.low`), never while dead or a
-  ghost;
+  ghost; what a hit just took flashes white on the health arc and fades
+  (the loss trail, `vitals.trail`), a heal shows nothing;
 - your **rage, energy or mana** as a full thin ring between the swing
   hairline and those arcs, filling clockwise from the top in the power's
   colour (rage red, energy yellow, mana blue; a druid's follows the
@@ -823,7 +824,7 @@ Four kinds of things show at the mouse:
 |---|---|---|
 | Warning | missing or running-out buff, heavy damage, boss ability, lit potions and pet heal (G's faint wheel), pet in trouble | never |
 | Info | totems, ready big cooldowns, debuffs, health and mana arcs | to 5% (debuffs not while you cast) |
-| Flash | ready and not ready flashes, combat text | never (they fade by themselves) |
+| Flash | ready and not ready flashes, combat text, the health arc's loss trail | never (they fade by themselves) |
 | Self buffs | tracked buffs, timed own buffs (`totems.casts`: Lightning Mastery, Elune's Light, Bestial Wrath) | never |
 
 - Info dims while the mouse moves or you cast, and while a warning is up
@@ -1872,6 +1873,11 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+116. **Loss trail**: get below 60% health against a mob. Each hit: the
+    stretch of the health arc it took flashes white for a moment, then
+    fades; several quick hits make one longer trail. Move the mouse: the
+    arc dims, the trail doesn't. Drink or get healed: the arc grows, no
+    white. Off: Options > AddOns > PadKeys, Readout box, "Loss trail".
 115. **Wand keeps the icons**: wand a mob in combat. The ready big
     cooldowns right of the mouse stay put between shots (no vanish and
     pop back), the PadKeys bar doesn't dim each shot, and nothing flashes
