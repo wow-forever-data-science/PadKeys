@@ -1872,6 +1872,10 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+115. **Wand keeps the icons**: wand a mob in combat. The ready big
+    cooldowns right of the mouse stay put between shots (no vanish and
+    pop back), the PadKeys bar doesn't dim each shot, and nothing flashes
+    ready. Use a big cooldown while wanding: its icon goes within 1.5 s.
 114. **Wand doesn't dim**: as a priest, mage or warlock with a wand, hold
     the mouse still and wand a mob in combat: totems, big cooldowns and
     debuffs at the mouse stay up through every shot. Cast a spell: they
