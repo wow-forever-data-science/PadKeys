@@ -774,7 +774,10 @@ of the size it had; holding G covers it while the wheel is open:
   buffs, so this works in combat; PadKeys only moves the icons, and Edit
   Mode still shows them where Blizzard keeps them. As a buff starts its
   icon gets Blizzard's golden proc glow while the buff is on (`glow`,
-  Glow.lua), as do the timed own buffs as you cast them;
+  Glow.lua), as do the timed own buffs as you cast them. Blizzard keeps
+  each buff in its slot of the Cooldown Manager's order, so one ending
+  left a gap; the ones showing close up from the left
+  (`buffs_close_gaps`);
 
 Over the 3D world the game's **arrow is hidden** (`hide_pointer`), so
 the ring and the G wheel's copy are your pointer. Over the interface
@@ -1881,6 +1884,10 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+122. **Tracked buffs close up**: get two tracked buffs, then let the
+    first one end: the other moves left into its place, no gap. Cast a
+    third: it joins right of the last one in the Cooldown Manager's
+    order. Nothing flickers or dances.
 121. **Cooldowns through a wand or a cast**: use Inner Focus or Eureka,
     then cast spells and wand while it cools down: no ready flash and no
     ready big cooldown icon for it until its cooldown really ends.
