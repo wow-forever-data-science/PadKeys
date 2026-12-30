@@ -230,7 +230,8 @@ ns.config.readout = {
     -- the last hurt_for seconds or tanking, "low" only at `low`.
     health_in_combat = "hurt",
     hurt_for = 5,
-    -- In a form (the power ring shows rage or energy), mana all fight.
+    -- In a form (the power ring shows rage or energy), mana all fight
+    -- and out of combat while not full: when to drink.
     mana_in_form = true,
     -- The loss trail: the stretch of the health arc a hit just took
     -- flashes white, holds, then fades; a heal shows nothing. Hits in a
