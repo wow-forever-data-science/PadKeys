@@ -562,7 +562,9 @@ a new line glides the older ones further up to make room.
   only (`miss_kinds` adds block, resist, absorb, immune). Off by default:
   the same words above the rings at the mouse (`combattext.misses`).
 - **Hits you take** show lower right of the mouse pointer, outside the G
-  radial, with no icon (the game doesn't name the spell). The whole
+  radial, with no icon (the game doesn't name the spell). Only crits and
+  crushing blows get a number (`incoming.hits`; "all" for every hit):
+  every hit shows as the health arc's loss trail. The whole
   scroll fades in as your health drops: hidden above 75%, fully shown at
   40% and below. As a tank (Defensive Stance, Bear Form, Righteous Fury
   or the tank role) it is half shown at full health and fully shown at
@@ -1877,6 +1879,10 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+119. **Crit numbers only**: fight a mob at full health: ordinary hits
+    give no number at the mouse, only the white loss trail on the
+    health arc; a crit shows its number in red lower right of the mouse,
+    at full strength.
 118. **Mana in form**: as a druid, go bear or cat and pull a mob: the
     rage or energy ring and, outside it, the blue mana arc south-west,
     all fight. After the fight, still in form: the mana arc stays while

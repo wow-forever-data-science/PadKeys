@@ -13,6 +13,8 @@ ns.options_page("Combat text", "combattext", ns.config.combattext, {
   { key = "target.fallback", label = "Beside the target frame without a nameplate" },
   { key = "misses.enabled", label = "Misses at the mouse" },
   { key = "incoming.enabled", label = "Hits you take" },
+  { key = "incoming.hits", label = "Which hits on you",
+    choices = { { "crits", "Crits only" }, { "all", "All hits" } } },
   { key = "incoming.show_misses", label = "Misses on you" },
   { key = "plate_target.enabled", label = "Enemy's target under its nameplate",
     tooltip = "A small name at the bottom right of each enemy nameplate: " ..
