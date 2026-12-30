@@ -108,6 +108,8 @@ local page = ns.options_page("Readout", "readout", c, {
   { key = "buffs", label = "Tracked buffs at the pointer",
     tooltip = "Blizzard's Cooldown Manager tracked buffs. Which buffs: " ..
               "the Cooldown Manager's options." },
+  { key = "buffs_close_gaps", label = "Tracked buffs close up as one ends",
+    tooltip = "Reload to apply." },
   { key = "glow.enabled", label = "Golden glow as a buff starts",
     tooltip = "Blizzard's proc shine around a tracked or timed own buff's icon. Reload to apply." },
   { key = "glow.seconds", label = "Glow seconds (0: while the buff is on)",
