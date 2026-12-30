@@ -1872,6 +1872,13 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+114. **Wand doesn't dim**: as a priest, mage or warlock with a wand, hold
+    the mouse still and wand a mob in combat: totems, big cooldowns and
+    debuffs at the mouse stay up through every shot. Cast a spell: they
+    dim, and come back half a second after it. A hunter's Auto Shot: the
+    same. Still dims on every shot: send
+    `/run print(IsAutoRepeatSpell("Shoot"), IsAutoRepeatSpell("Auto Shot"))`
+    while wanding.
 113. **One wheel map**: log in on each class. Chat says "placed ..." with
     spells on Bars 6, 7 and 8. Hold G out of combat: tracking west
     (Find Herbs for an herbalist). Target a mob: G shows your big
