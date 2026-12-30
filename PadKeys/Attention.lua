@@ -130,11 +130,12 @@ local AUTO = {
   [2764] = true,  -- Throw
 }
 
--- In combat the spell ID of a cast event can be secret, so the list
--- above can't be read then. Auto-repeat (a wand, Auto Shot) is a plain
--- state: while it is on, a cast start whose spell can't be read counts
--- as a shot. A hunter's Aimed Shot during Auto Shot then doesn't dim
--- either.
+-- A wand shot sends no cast start at all (seen in game); this guards
+-- clients that do. In combat the spell ID of a cast event can be secret,
+-- so while auto-repeat (a plain state) is on, a cast start whose spell
+-- can't be read counts as a shot. A hunter's Aimed Shot during Auto
+-- Shot then doesn't dim either. The icons that vanished between wand
+-- shots were the global lock (PadKeys Core.lua, ns.cooling).
 local auto_repeat = false
 driver:RegisterEvent("START_AUTOREPEAT_SPELL")
 driver:RegisterEvent("STOP_AUTOREPEAT_SPELL")

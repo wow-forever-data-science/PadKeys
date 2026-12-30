@@ -28,14 +28,66 @@ function ns.on_hold(cd)
   return cd and cd.isEnabled == false or false
 end
 
+-- The global lock: every spell on your bars running at once. A wand
+-- shot (seen in game) starts it without Blizzard's isOnGCD flag, so
+-- each shot looked like all your cooldowns starting. Told from the
+-- spells with no cooldown of their own (GetSpellBaseCooldown 0): when
+-- half of them or more run, it is the lock, not their cooldowns. Read
+-- once a frame; isActive is plain, also in combat.
+local base_zero = {} -- spell ID -> no cooldown of its own (or false)
+local lock_at, lock = nil, false
+
+local function is_secret(v)
+  return issecretvalue and issecretvalue(v)
+end
+
+local function no_cooldown(id)
+  local known = base_zero[id]
+  if known == nil then
+    local ok, ms = pcall(GetSpellBaseCooldown, id)
+    known = ok and not is_secret(ms) and ms == 0 or false
+    base_zero[id] = known
+  end
+  return known
+end
+
+local function global_lock()
+  local now = GetTime()
+  if lock_at == now then
+    return lock
+  end
+  lock_at = now
+  local ab = C_ActionBar
+  local spells, running = 0, 0
+  for action = 1, 180 do
+    if ab.HasAction(action) then
+      local ok, kind, id = pcall(GetActionInfo, action)
+      if ok and kind == "spell" and id and not is_secret(id) and
+          no_cooldown(id) then
+        spells = spells + 1
+        local cd = ab.GetActionCooldown(action)
+        if cd and cd.isActive then
+          running = running + 1
+        end
+      end
+    end
+  end
+  lock = spells > 0 and running * 2 >= spells
+  return lock
+end
+
 -- Cooling down for the PadKeys addons: running (not just the global
--- cooldown; gcd is that slot's isOnGCD, kept from SPELL_UPDATE_COOLDOWN),
--- or on hold.
+-- cooldown; gcd is that slot's isOnGCD, kept from SPELL_UPDATE_COOLDOWN,
+-- or the global lock above), or on hold. A real cooldown started with
+-- the lock counts from the lock's end, up to 1.5 s late.
 function ns.cooling(cd, gcd)
   if not cd then
     return false
   end
-  return (cd.isActive and not gcd) or cd.isEnabled == false or false
+  if cd.isEnabled == false then
+    return true
+  end
+  return cd.isActive and not gcd and not global_lock() or false
 end
 
 local HELP = {
