@@ -2,7 +2,9 @@
 -- (a new spell or rank), each spell in `place` (Config.lua) for your class
 -- is put on its bar slot, so the wheels always show the same layout. Only
 -- spells you know are placed; a slot whose spell you don't know yet is
--- left as it is. A slot that already holds the spell is not touched.
+-- left as it is. A slot that already holds the spell is not touched. A
+-- slot can list several spells: the first one you know goes there, so a
+-- talent spell picks itself per talent tree.
 --
 -- Out of combat only (bar changes are blocked in combat): a change in a
 -- fight waits for its end. While you hold something on the cursor (a
@@ -52,6 +54,25 @@ local function known_id(name)
   return nil
 end
 
+-- A slot's spell: a name, or the first name you know of a list (nil when
+-- you know none of them). false stays false (leave the slot alone).
+local function resolve(entry)
+  if type(entry) ~= "table" then
+    return entry
+  end
+  for _, name in ipairs(entry) do
+    if known_id(name) then
+      return name
+    end
+  end
+  return nil
+end
+
+-- A slot's spell for messages: the one you know, else its first name.
+local function shown(entry)
+  return resolve(entry) or (type(entry) == "table" and entry[1]) or entry
+end
+
 local function holds(slot, id)
   local kind, action = GetActionInfo(slot)
   return kind == "spell" and action == id
@@ -77,7 +98,7 @@ local function place_all()
     local first = FIRST_SLOT[bar]
     for i, name in pairs(first and slots or {}) do
       local slot = first + i - 1
-      name = spell_for(bar, i, name)
+      name = resolve(spell_for(bar, i, name))
       local id = name and known_id(name)
       if id and not holds(slot, id) then
         C_Spell.PickupSpell(id)
@@ -109,12 +130,14 @@ local function save(id)
   local bars, own, lines = wanted() or {}, {}, {}
   for bar, slots in pairs(bars) do
     local first = FIRST_SLOT[bar]
-    for i, name in pairs(first and slots or {}) do
+    for i, entry in pairs(first and slots or {}) do
       local now = spell_on(first + i - 1)
+      local want = resolve(entry)
+      local name = shown(entry)
       local mine
-      if now and now ~= name then
+      if now and now ~= want then
         mine = now
-      elseif not now and known_id(name) then
+      elseif not now and want and known_id(want) then
         mine = false
       end
       if mine ~= nil then

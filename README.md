@@ -897,17 +897,33 @@ about a third of its size. The modifier you press with G picks the radial:
   With `title = true`, an action page's title says which bar to
   fill, e.g. "Actions · Action Bar 6", "More actions · Action Bar 7",
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
-- **Cmd+G for a shaman's totems**: PadKeys puts them on their slots
+- **One wheel map for every class**: PadKeys fills Bars 6, 7 and 8
   itself (`place` in `PadKeys_Radial/Config.lua`, at login and when you
-  learn a spell or rank, out of combat). Action Bar 8: slot 1 (E) Magma,
+  learn a spell or rank, out of combat), so a direction means the same on
+  every character. A slot can list several spells: the first you know
+  goes there, so talent spells pick themselves per tree.
+
+  | Dir | G in combat (Bar 6) | G out of combat (Bar 7) | Cmd+G (Bar 8) |
+  |---|---|---|---|
+  | E | Big offensive cooldown | Mount | Mode 1 (stance, form, aspect, aura, demon) |
+  | NE | Big self-buff | Long self-buff | Mode 2 |
+  | N | Escape or move, lit as a boss ability comes | Group buff | Mode 3 |
+  | NW | Interrupt, lit while your target casts | Second buff or weapon enchant | Mode 4 |
+  | W | Clear a debuff, break CC | Tracking (gathering first) | Mode 5 |
+  | SW | Mana spell, lit under 25% mana | Make things (water, healthstones, poisons) | Tool 1 (trap, seal, teleport) |
+  | S | Pet heal or second defensive | Pet | Tool 2 |
+  | SE | Self-heal or defensive | Resurrect | Tool 3 |
+
+  The wheels hold what the regular bars don't. A mount from your
+  collection isn't a spell PadKeys can place: drag it to Bar 7 slot 1.
+- **Cmd+G for a shaman is all totems**: Action Bar 8: slot 1 (E) Magma,
   2 (NE) Searing, 3 (N) Totemic Projection, 4 (NW) Call of the Elements, 5
   (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Strength of
   Earth, 8 (SE) Windfury; outside, 9 (SE) Grace of Air, 10 (S)
   Stoneskin, 11 (SW) Mana Spring. Action Bar 4 slots 1-4 (Ctrl+Q E R T):
   Earthbind, Grounding, Tremor, Totemic Recall. Spells you don't know
   yet are skipped; anything else on a listed slot is replaced, so change
-  the list there rather than dragging. Other classes get a `place` entry
-  the same way.
+  the list there, or drag and `/padkeys save`.
 - **G follows the fight**: which page it opens is a macro condition,
   read on press (`main_pick = "[combat][harm,nodead] actions; [resting]
   town; extra"` under `ring` in `PadKeys_Radial/Config.lua`). Any page
@@ -1006,13 +1022,15 @@ open wheel its slice glows. By default:
 up points at the slice that answers it. Each side has one theme: the top
 is timing (boss abilities, cooldowns back, buffs and totems running), the
 right your power, the bottom health (yours and your pet's, with the mana,
-healthstone and healing potion outside), the left debuffs. Put on Action
-Bar 6: your big cooldowns on slot 1 (east; they show ready right of the
-mouse), your big self-buff on slot 2 (north-east, where tracked buffs
-show), a mana spell on slot 6 (south-west: Evocation, Innervate, Life
-Tap), Mend Pet or Health Funnel on slot 7 (south, where the pet warning
-shows; without a pet a second heal or defensive) and a heal or defensive
-on slot 8 (south-east, where your incoming damage shows). Ready cooldowns aren't lit: the column at the mouse shows them.
+healthstone and healing potion outside), the left debuffs. Action Bar 6
+follows the wheel map: your big cooldown on slot 1 (east; ready ones
+show right of the mouse), your big self-buff on slot 2 (north-east,
+where tracked buffs show), your escape on slot 3 (north, lit as a boss
+ability comes), your interrupt on slot 4 (north-west, lit while your
+target casts), a mana spell on slot 6 (south-west), Mend Pet or Health
+Funnel on slot 7 (south, where the pet warning shows; without a pet a
+second defensive) and a heal or defensive on slot 8 (south-east, where
+your incoming damage shows). Ready cooldowns aren't lit: the column at the mouse shows them.
 `{ pull = 6 }` lights an opener if you want one back. On Action Bar 6
 only spells light: an item put on one of these slots (a Hearthstone)
 stays unlit, as the consumables ring lights the potions.
@@ -1854,6 +1872,14 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+113. **One wheel map**: log in on each class. Chat says "placed ..." with
+    spells on Bars 6, 7 and 8. Hold G out of combat: tracking west
+    (Find Herbs for an herbalist). Target a mob: G shows your big
+    cooldown east and your interrupt north-west; the mob casts: the
+    north-west slice lights. A warrior without Death Wish gets
+    Recklessness east. Drag another spell onto Bar 6 slot 1,
+    `/padkeys save`, relog: it stays. A spell name that never places:
+    send `/run print(C_Spell.GetSpellInfo("Name"))`.
 112. **Settings beside the sketch**: Esc > Options > AddOns > PadKeys:
     one page, the screen sketch, no pages under PadKeys on the left.
     Click the Bar box (bottom middle): a panel opens left or right of it
