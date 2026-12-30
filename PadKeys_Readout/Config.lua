@@ -231,8 +231,9 @@ ns.config.readout = {
     health_in_combat = "hurt",
     hurt_for = 5,
     -- In a form (the power ring shows rage or energy), mana all fight
-    -- and out of combat while not full: when to drink.
+    -- and out of combat at mana_in_form_below or less: when to drink.
     mana_in_form = true,
+    mana_in_form_below = 0.8,
     -- The loss trail: the stretch of the health arc a hit just took
     -- flashes white, holds, then fades; a heal shows nothing. Hits in a
     -- row add up. Shows with the arc; never dims at the mouse.
