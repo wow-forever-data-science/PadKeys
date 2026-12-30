@@ -1,4 +1,5 @@
--- The Totem bar page in Options > AddOns > PadKeys (PadKeys Options.lua).
+-- The Totem bar settings: its box in Options > AddOns > PadKeys
+-- (Options.lua).
 -- Settings marked live apply at once; the rest after Reload UI.
 
 local ns = PadKeys

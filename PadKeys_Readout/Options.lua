@@ -1,4 +1,5 @@
--- The Readout page in Options > AddOns > PadKeys (PadKeys Options.lua).
+-- The Readout settings: its box in Options > AddOns > PadKeys
+-- (Options.lua).
 -- Showing or hiding a part applies at once: each part sits in a holder of
 -- its own (Readout.lua, ns.readout_part). A part that was off at login was
 -- never built, so turning it on needs a reload, as do every size, place
@@ -22,7 +23,7 @@ local preview = ns.readout_preview
 local _, class = UnitClass("player")
 local class_name = UnitClass("player") or class
 
-local category = ns.options_page("Readout", "readout", c, {
+local page = ns.options_page("Readout", "readout", c, {
   { header = "Cast ring and pointer" },
   { key = "ring.enabled", label = "Cast ring", live = live("ring"),
     tooltip = "The ring at the pointer: your cast, the global cooldown and " ..
@@ -156,6 +157,6 @@ local category = ns.options_page("Readout", "readout", c, {
               "lasts = seconds, expiring = seconds, ends_on = IDs." },
 }, preview and preview.refresh)
 
-if preview and category then
-  preview.attach(category)
+if preview and page then
+  preview.attach(page)
 end
