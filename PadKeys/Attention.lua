@@ -110,6 +110,7 @@ end
 local casting = false
 local cast_until, moved_until = 0, 0
 local last_x, last_y
+local WINDOW, window, last_speed = 0.1, 0, 0
 
 local driver = CreateFrame("Frame")
 for _, event in ipairs({
@@ -178,7 +179,7 @@ local function reason(now)
   end
   local parts = {}
   if moved_until > now then
-    parts[#parts + 1] = "the mouse moves"
+    parts[#parts + 1] = format("the mouse moves (%d px/s)", math.floor(last_speed))
   end
   for name in pairs(warnings) do
     parts[#parts + 1] = "warning " .. name
@@ -212,15 +213,22 @@ end
 
 driver:SetScript("OnUpdate", function(_, elapsed)
   local now = GetTime()
+  -- The speed over a short window, not one frame: a one-pixel twitch
+  -- in a single frame reads as 60+ pixels a second at high frame rates.
   local x, y = GetCursorPosition()
-  if last_x and elapsed > 0 then
+  if not last_x then
+    last_x, last_y, window = x, y, 0
+  end
+  window = window + elapsed
+  if window >= WINDOW then
     local scale = UIParent:GetEffectiveScale()
-    local speed = math.sqrt((x - last_x) ^ 2 + (y - last_y) ^ 2) / scale / elapsed
+    local speed = math.sqrt((x - last_x) ^ 2 + (y - last_y) ^ 2) / scale / window
     if speed > (c.moving_speed or 60) then
       moved_until = now + (c.still or 0.5)
+      last_speed = speed
     end
+    last_x, last_y, window = x, y, 0
   end
-  last_x, last_y = x, y
   if casting then
     cast_until = now + (c.still or 0.5)
   end
