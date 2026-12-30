@@ -772,7 +772,9 @@ of the size it had; holding G covers it while the wheel is open:
   right, set Tracked Buffs to horizontal with enough icons per row in
   Edit Mode (the layout belongs to `wow-settings`). Blizzard reads the
   buffs, so this works in combat; PadKeys only moves the icons, and Edit
-  Mode still shows them where Blizzard keeps them.
+  Mode still shows them where Blizzard keeps them. As a buff starts its
+  icon gets Blizzard's golden proc glow for 3 s (`glow`, Glow.lua), as do
+  the timed own buffs as you cast them; it stops early if the icon goes;
 
 Over the 3D world the game's **arrow is hidden** (`hide_pointer`), so
 the ring and the G wheel's copy are your pointer. Over the interface
@@ -1879,6 +1881,11 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+120. **Golden glow** (new file: restart the client once): cast a buff you
+    track in the Cooldown Manager (Power Word: Shield): its icon at the
+    mouse opens with Blizzard's golden proc burst, then shines for 3 s.
+    A timed own buff (Lightning Mastery, Elune's Light): the same as you
+    cast it. No glows right after a loading screen.
 119. **Crit numbers only**: fight a mob at full health: ordinary hits
     give no number at the mouse, only the white loss trail on the
     health arc; a crit shows its number in red lower right of the mouse,
