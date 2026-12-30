@@ -773,8 +773,8 @@ of the size it had; holding G covers it while the wheel is open:
   Edit Mode (the layout belongs to `wow-settings`). Blizzard reads the
   buffs, so this works in combat; PadKeys only moves the icons, and Edit
   Mode still shows them where Blizzard keeps them. As a buff starts its
-  icon gets Blizzard's golden proc glow for 3 s (`glow`, Glow.lua), as do
-  the timed own buffs as you cast them; it stops early if the icon goes;
+  icon gets Blizzard's golden proc glow while the buff is on (`glow`,
+  Glow.lua), as do the timed own buffs as you cast them;
 
 Over the 3D world the game's **arrow is hidden** (`hide_pointer`), so
 the ring and the G wheel's copy are your pointer. Over the interface
@@ -1886,7 +1886,8 @@ is loaded.
     ready big cooldown icon for it until its cooldown really ends.
 120. **Golden glow** (new file: restart the client once): cast a buff you
     track in the Cooldown Manager (Power Word: Shield): its icon at the
-    mouse opens with Blizzard's golden proc burst, then shines for 3 s.
+    mouse opens with Blizzard's golden proc burst, then shines until the
+    buff ends.
     A timed own buff (Lightning Mastery, Elune's Light): the same as you
     cast it. No glows right after a loading screen.
 119. **Crit numbers only**: fight a mob at full health: ordinary hits
