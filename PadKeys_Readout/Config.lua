@@ -415,9 +415,6 @@ ns.config.readout = {
   },
 
   buffs = true,
-  -- Close the gap a tracked buff leaves as it ends: the ones showing
-  -- move left, in the Cooldown Manager's order (Dock.lua).
-  buffs_close_gaps = true,
   buffs_point = "BOTTOMLEFT",
   buffs_x = 30,
   -- Clear of the big cooldowns' row (34 px icons, at the centre).

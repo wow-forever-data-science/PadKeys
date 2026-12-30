@@ -8,7 +8,9 @@
 --
 -- The glow is a frame of our own from Blizzard's template
 -- (ActionButtonSpellAlertTemplate), parented to UIParent and anchored on
--- the icon, so no Blizzard frame gets a child or a changed script. The
+-- the icon, so no Blizzard frame gets a child or a changed script. An
+-- icon made invisible (alpha 0: your buff on a party member,
+-- PadKeys_Cooldowns own_buffs_only) shows no glow. The
 -- tracked buffs' icons are only watched: a post-hook on their OnShow.
 -- Nothing secret is read.
 
@@ -51,7 +53,11 @@ local function make()
     if not target or (self.ends and GetTime() >= self.ends) or
         not target:IsVisible() then
       stop(self)
+      return
     end
+    -- A buff on someone else (Renew on a party member): PadKeys_Cooldowns
+    -- gives its icon alpha 0, and the glow keeps away with it.
+    self:SetAlpha(target:GetAlpha() > 0.01 and 1 or 0)
   end)
   return f
 end
