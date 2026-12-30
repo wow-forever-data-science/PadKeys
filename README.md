@@ -1881,6 +1881,10 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+121. **Tracked buffs stay put**: get three tracked buffs (Power Word:
+    Shield, Inner Fire, a trinket) and let the first one run out: the
+    others close up from the left and the first icon stays where it was,
+    above right of the mouse. Nothing jumps sideways.
 120. **Golden glow** (new file: restart the client once): cast a buff you
     track in the Cooldown Manager (Power Word: Shield): its icon at the
     mouse opens with Blizzard's golden proc burst, then shines for 3 s.
