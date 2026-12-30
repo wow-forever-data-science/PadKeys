@@ -98,32 +98,60 @@ ns.config.radial = {
   -- The wheels hold what your regular bars don't: answers to what the
   -- readouts show, and the between-fights kit.
   --
+  -- G holds items (ALL), the same on every class, plus tracking; your
+  -- class spells are on your regular bars and Cmd+G.
+  --
   --   Dir  G in combat (Bar 6)          G out of combat (Bar 7)  Cmd+G (Bar 8)
-  --   E    big offensive cooldown       mount                    mode 1
-  --   NE   big self-buff                long self-buff           mode 2
-  --   N    escape or move (lit: boss)   group buff               mode 3
-  --   NW   interrupt (lit: casting)     second buff or enchant   mode 4
-  --   W    clear a debuff, break CC     tracking                 mode 5
-  --   SW   mana spell (lit: mana)       make things (water ...)  tool 1
-  --   S    pet heal or 2nd defensive    pet                      tool 2
-  --   SE   self-heal or defensive       resurrect                tool 3
+  --   E    bombs, grenades              your mount (by hand)     mode 1
+  --   NE   trinket 1                    food                     mode 2
+  --   N    escape (lit: boss)           Hearthstone              mode 3
+  --   NW   trinket 2                    drink                    mode 4
+  --   W    bandage                      tracking                 mode 5
+  --   SW   mana potion (lit: mana)      -                        tool 1
+  --   S    healthstone (lit: health)    -                        tool 2
+  --   SE   healing potion (lit: health) -                        tool 3
   --
   -- Modes are what you switch between (stances, forms, aspects, auras,
   -- demons); tools are what you put down or use now and then (traps,
   -- seals, teleports). The shaman's Bar 8 is all totems.
   place = {
-    WARRIOR = {
+    -- G for every class: items, no class spells (those are on your
+    -- regular bars and Cmd+G). In combat Bar 6, out of combat Bar 7.
+    ALL = {
       [6] = {
-        { "Death Wish", "Sweeping Strikes", "Recklessness" }, -- E
-        "Battle Shout",                                       -- NE
-        { "Intercept", "Charge" },                            -- N
-        { "Pummel", "Shield Bash" },                          -- NW
-        "Berserker Rage",                                     -- W: breaks fear
-        "Bloodrage",                                          -- SW: rage
-        { "Shield Wall", "Retaliation" },                     -- S
-        { "Last Stand", "Shield Block" },                     -- SE
+        { items = { "Super Sapper Charge", "Goblin Sapper Charge",
+                    "Adamantite Grenade", "Fel Iron Bomb", "Dark Iron Bomb",
+                    "Thorium Grenade", "Dense Dynamite", "Hi-Explosive Bomb",
+                    "Mithril Frag Bomb", "Big Iron Bomb", "Iron Grenade",
+                    "Solid Dynamite", "Big Bronze Bomb", "Heavy Dynamite",
+                    "Small Bronze Bomb", "Large Copper Bomb", "Coarse Dynamite",
+                    "Rough Copper Bomb", "Rough Dynamite" } },  -- E: bombs
+        { equipped = 13 },                                    -- NE: trinket 1
+        { items = { "Living Action Potion", "Free Action Potion",
+                    "Gnomish Net-o-Matic Projector" } },      -- N: escape
+        { equipped = 14 },                                    -- NW: trinket 2
+        { use = "First Aid" },                                -- W: bandage
+        { items = { "Super Mana Potion", "Major Mana Potion",
+                    "Superior Mana Potion", "Greater Mana Potion",
+                    "Mana Potion", "Lesser Mana Potion", "Minor Mana Potion",
+                    "Demonic Rune", "Dark Rune" } },          -- SW: mana
+        { items = { "Master Healthstone", "Major Healthstone",
+                    "Greater Healthstone", "Healthstone",
+                    "Lesser Healthstone", "Minor Healthstone" } }, -- S
+        { items = { "Super Healing Potion", "Major Healing Potion",
+                    "Superior Healing Potion", "Greater Healing Potion",
+                    "Healing Potion", "Lesser Healing Potion",
+                    "Minor Healing Potion" } },               -- SE: healing
       },
-      [7] = { [5] = TRACK },
+      [7] = {
+        nil,                                                  -- E: your mount
+        { use = "Food" },                                     -- NE
+        { items = { "Hearthstone" } },                        -- N
+        { use = "Drink" },                                    -- NW
+        TRACK,                                                -- W
+      },
+    },
+    WARRIOR = {
       [8] = {
         "Battle Stance", "Defensive Stance", "Berserker Stance", -- E NE N
         [6] = "Demoralizing Shout",                              -- SW
@@ -132,25 +160,6 @@ ns.config.radial = {
       },
     },
     PALADIN = {
-      [6] = {
-        { "Repentance", "Holy Shield", "Divine Favor" },      -- E: by tree
-        nil,                                                  -- NE
-        "Blessing of Freedom",                                -- N
-        "Hammer of Justice",                                  -- NW
-        { "Cleanse", "Purify" },                              -- W
-        nil,                                                  -- SW
-        { "Divine Shield", "Divine Protection" },             -- S
-        "Lay on Hands",                                       -- SE
-      },
-      [7] = {
-        { "Summon Charger", "Summon Warhorse" },              -- E
-        "Righteous Fury",                                     -- NE
-        { "Blessing of Kings", "Blessing of Might", "Blessing of Wisdom" }, -- N
-        { "Blessing of Sanctuary", "Blessing of Salvation",
-          "Blessing of Light" },                              -- NW
-        TRACK,                                                -- W
-        [8] = "Redemption",                                   -- SE
-      },
       [8] = {
         "Devotion Aura", "Retribution Aura", "Concentration Aura", -- E NE N
         { "Fire Resistance Aura", "Frost Resistance Aura",
@@ -162,22 +171,6 @@ ns.config.radial = {
       },
     },
     HUNTER = {
-      [6] = {
-        "Rapid Fire",                                         -- E
-        { "Bestial Wrath", "Intimidation" },                  -- NE
-        "Feign Death",                                        -- N
-        { "Scatter Shot", "Wyvern Sting" },                   -- NW
-        nil, nil,                                             -- W SW
-        "Mend Pet",                                           -- S
-        "Deterrence",                                         -- SE
-      },
-      [7] = {
-        nil, "Trueshot Aura", nil, nil,                       -- E NE N NW
-        TRACK,                                                -- W
-        nil,                                                  -- SW
-        "Call Pet",                                           -- S
-        "Revive Pet",                                         -- SE
-      },
       [8] = {
         "Aspect of the Hawk", "Aspect of the Monkey",
         "Aspect of the Cheetah", "Aspect of the Pack",        -- E NE N NW
@@ -187,41 +180,12 @@ ns.config.radial = {
       },
     },
     ROGUE = {
-      [6] = {
-        { "Adrenaline Rush", "Cold Blood", "Preparation" },   -- E: by tree
-        "Slice and Dice",                                     -- NE
-        "Sprint",                                             -- N
-        "Kick",                                               -- NW
-        "Blind",                                              -- W
-        nil,                                                  -- SW
-        "Vanish",                                             -- S
-        "Evasion",                                            -- SE
-      },
-      [7] = { [5] = TRACK, [6] = "Poisons" },                 -- W, SW
       [8] = {
         "Stealth", "Pick Pocket", "Distract", "Sap", "Detect Traps",
         "Disarm Trap", "Pick Lock",                           -- SW S
       },
     },
     PRIEST = {
-      [6] = {
-        "Inner Focus",                                        -- E
-        "Power Infusion",                                     -- NE
-        "Fade",                                               -- N
-        { "Silence", "Psychic Scream" },                      -- NW
-        "Dispel Magic",                                       -- W
-        nil,                                                  -- SW
-        "Power Word: Shield",                                 -- S
-        { "Desperate Prayer", "Flash Heal" },                 -- SE
-      },
-      [7] = {
-        nil,                                                  -- E
-        "Inner Fire",                                         -- NE
-        "Power Word: Fortitude",                              -- N
-        { "Divine Spirit", "Shadow Protection" },             -- NW
-        TRACK,                                                -- W
-        [8] = "Resurrection",                                 -- SE
-      },
       [8] = {
         "Shadowform", "Fear Ward", "Shackle Undead", "Mind Control",
         "Mind Soothe",                                        -- E to W
@@ -229,25 +193,6 @@ ns.config.radial = {
       },
     },
     MAGE = {
-      [6] = {
-        { "Arcane Power", "Combustion", "Cold Snap" },        -- E: by tree
-        { "Presence of Mind", "Ice Barrier" },                -- NE
-        "Blink",                                              -- N
-        "Counterspell",                                       -- NW
-        "Remove Lesser Curse",                                -- W
-        "Evocation",                                          -- SW
-        "Mana Shield",                                        -- S
-        "Ice Block",                                          -- SE
-      },
-      [7] = {
-        nil,                                                  -- E
-        { "Mage Armor", "Ice Armor", "Frost Armor" },         -- NE
-        "Arcane Intellect",                                   -- N
-        { "Dampen Magic", "Amplify Magic" },                  -- NW
-        TRACK,                                                -- W
-        "Conjure Water",                                      -- SW
-        "Conjure Food",                                       -- S: no pet
-      },
       -- No modes: teleports top, portals left, then Slow Fall and gems.
       [8] = {
         { "Teleport: Stormwind", "Teleport: Orgrimmar" },     -- E
@@ -262,30 +207,6 @@ ns.config.radial = {
       },
     },
     WARLOCK = {
-      [6] = {
-        { "Amplify Curse", "Fel Domination" },                -- E
-        { "Demonic Sacrifice", "Shadow Ward" },               -- NE
-        "Death Coil",                                         -- N
-        "Fear",                                               -- NW
-        nil,                                                  -- W
-        { "Dark Pact", "Life Tap" },                          -- SW
-        "Health Funnel",                                      -- S
-        "Drain Life",                                         -- SE
-      },
-      [7] = {
-        { "Summon Dreadsteed", "Summon Felsteed" },           -- E
-        { "Demon Armor", "Demon Skin" },                      -- NE
-        "Unending Breath",                                    -- N
-        "Detect Invisibility",                                -- NW
-        TRACK,                                                -- W
-        { "Create Healthstone (Major)", "Create Healthstone (Greater)",
-          "Create Healthstone", "Create Healthstone (Lesser)",
-          "Create Healthstone (Minor)" },                     -- SW
-        nil,                                                  -- S
-        { "Create Soulstone (Major)", "Create Soulstone (Greater)",
-          "Create Soulstone", "Create Soulstone (Lesser)",
-          "Create Soulstone (Minor)" },                       -- SE
-      },
       [8] = {
         "Summon Imp", "Summon Voidwalker", "Summon Succubus",
         "Summon Felhunter", "Eye of Kilrogg",                 -- E to W
@@ -294,24 +215,6 @@ ns.config.radial = {
       },
     },
     DRUID = {
-      [6] = {
-        { "Nature's Swiftness", "Tiger's Fury" },             -- E
-        "Barkskin",                                           -- NE
-        "Dash",                                               -- N
-        { "Bash", "Feral Charge" },                           -- NW
-        { "Remove Curse", "Abolish Poison", "Cure Poison" },  -- W
-        "Innervate",                                          -- SW
-        { "Frenzied Regeneration", "Rejuvenation" },          -- S
-        { "Swiftmend", "Regrowth" },                          -- SE
-      },
-      [7] = {
-        "Travel Form",                                        -- E
-        "Thorns",                                             -- NE
-        "Mark of the Wild",                                   -- N
-        "Omen of Clarity",                                    -- NW
-        TRACK,                                                -- W
-        [8] = "Rebirth",                                      -- SE
-      },
       [8] = {
         { "Dire Bear Form", "Bear Form" }, "Cat Form",        -- E NE
         "Moonkin Form", "Aquatic Form", "Prowl",              -- N NW W
@@ -319,24 +222,6 @@ ns.config.radial = {
       },
     },
     SHAMAN = {
-      [6] = {
-        { "Elemental Mastery", "Nature's Swiftness" },        -- E
-        "Lightning Shield",                                   -- NE
-        "Ghost Wolf",                                         -- N
-        "Earth Shock",                                        -- NW
-        { "Cure Poison", "Cure Disease" },                    -- W
-        "Mana Tide Totem",                                    -- SW
-        { "Chain Heal", "Healing Wave" },                     -- S
-        { "Lesser Healing Wave", "Healing Wave" },            -- SE
-      },
-      [7] = {
-        nil, nil,                                             -- E NE
-        "Water Walking",                                      -- N
-        { "Windfury Weapon", "Flametongue Weapon", "Frostbrand Weapon",
-          "Rockbiter Weapon" },                               -- NW
-        TRACK,                                                -- W
-        [8] = "Ancestral Spirit",                             -- SE
-      },
       -- Cmd+G (Action Bar 8). Slots 1-8 go E, NE, N, NW, W, SW, S, SE;
       -- 9-11 are the small icons outside SE, S, SW (ring.third_outer).
       [8] = {
@@ -531,13 +416,10 @@ ns.config.radial = {
   lights = {
     actions = {
       [3] = "boss",                         -- escape, north
-      [4] = "casting",                      -- interrupt, north-west
-      [6] = { mana = 0.25,                  -- mana spell, south-west
-              spells = { "Evocation", "Innervate", "Life Tap",
-                         "Dark Pact", "Mana Tide Totem" } },
-      [7] = { pet = 0.35, health = 0.5, hits = true, -- heal pet, south:
+      [6] = { mana = 0.25 },                -- mana potion, south-west
+      [7] = { health = 0.5, hits = true,    -- healthstone, south:
               color = { 1, 0.1, 0.1 }, pulse = true },  -- a red frame, pulsing
-      [8] = { health = 0.35, hits = true }, -- your heal, south-east
+      [8] = { health = 0.35, hits = true }, -- healing potion, south-east
     },
     items = {
       fight = {

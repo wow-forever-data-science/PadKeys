@@ -1,6 +1,14 @@
--- Spells on their radial slots: at login, and whenever your spells change
--- (a new spell or rank), each spell in `place` (Config.lua) for your class
--- is put on its bar slot, so the wheels always show the same layout. Only
+-- Spells and items on their radial slots: at login, and whenever your
+-- spells, bags or gear change, each entry in `place` (Config.lua) for
+-- every class (ALL) and for yours is put on its bar slot, so the wheels
+-- always show the same layout. An item entry:
+--   { items = { name, ... } }  the first of these in your bags
+--   { use = "First Aid" }      the bag item whose use is that spell, the
+--                              highest level your level allows
+--   { equipped = 13 }          what you wear in that slot (13, 14: the
+--                              trinkets)
+-- With none of it at hand, a spell on the slot is taken off (the G wheel
+-- holds no class spells); an item or macro there stays. Only
 -- spells you know are placed; a slot whose spell you don't know yet is
 -- left as it is. A slot that already holds the spell is not touched. A
 -- slot can list several spells: the first one you know goes there, so a
@@ -20,10 +28,75 @@ local ns = PadKeys
 -- First action slot of each bar, as Edit Mode numbers them.
 local FIRST_SLOT = { 1, 61, 49, 25, 37, 145, 157, 169 }
 
+-- ALL's bars, with your class's bars over them.
 local function wanted()
   local place = ns.config.radial.place or {}
   local _, class = UnitClass("player")
-  return place[class]
+  local bars = {}
+  for bar, slots in pairs(place.ALL or {}) do
+    bars[bar] = slots
+  end
+  for bar, slots in pairs(place[class] or {}) do
+    bars[bar] = slots
+  end
+  return next(bars) and bars or nil
+end
+
+local GetItemInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
+local GetItemSpell = C_Item and C_Item.GetItemSpell or GetItemSpell
+local PickupItem = C_Item and C_Item.PickupItem or PickupItem
+local NUM_BAGS = NUM_BAG_SLOTS or 4
+
+local function is_item_entry(entry)
+  return type(entry) == "table" and
+         (entry.items or entry.use or entry.equipped) ~= nil
+end
+
+-- Your bag items: name -> item ID, and each item ID once.
+local function bag_items()
+  local by_name, ids, seen = {}, {}, {}
+  for bag = 0, NUM_BAGS do
+    for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
+      local id = C_Container.GetContainerItemID(bag, slot)
+      if id and not seen[id] then
+        seen[id] = true
+        ids[#ids + 1] = id
+        local name = GetItemInfo(id)
+        if name then
+          by_name[name] = id
+        end
+      end
+    end
+  end
+  return by_name, ids
+end
+
+-- The item ID an item entry stands for now, or nil.
+local function item_for(entry, by_name, ids)
+  if entry.equipped then
+    return GetInventoryItemID("player", entry.equipped)
+  elseif entry.items then
+    for _, name in ipairs(entry.items) do
+      if by_name[name] then
+        return by_name[name]
+      end
+    end
+  elseif entry.use then
+    local level = UnitLevel("player")
+    local best, best_level
+    for _, id in ipairs(ids) do
+      local spell = GetItemSpell(id)
+      if spell == entry.use then
+        local _, _, _, item_level, min_level = GetItemInfo(id)
+        if (min_level or 0) <= level and
+            (not best_level or (item_level or 0) > best_level) then
+          best, best_level = id, item_level or 0
+        end
+      end
+    end
+    return best
+  end
+  return nil
 end
 
 -- Your saved changes for this class and talent tree: bar -> slot ->
@@ -73,9 +146,31 @@ local function shown(entry)
   return resolve(entry) or (type(entry) == "table" and entry[1]) or entry
 end
 
-local function holds(slot, id)
+local function holds(slot, id, kind_wanted)
   local kind, action = GetActionInfo(slot)
-  return kind == "spell" and action == id
+  return kind == (kind_wanted or "spell") and action == id
+end
+
+-- An item entry on `slot`: the item you have, else no spell there.
+local function place_item(slot, entry, by_name, ids, placed, bar, i)
+  local id = item_for(entry, by_name, ids)
+  if id then
+    if holds(slot, id, "item") then
+      return
+    end
+    if entry.equipped then
+      PickupInventoryItem(entry.equipped)
+    else
+      PickupItem(id)
+    end
+    PlaceAction(slot)
+    ClearCursor()
+    placed[#placed + 1] = format("%s (Bar %d slot %d)",
+                                 GetItemInfo(id) or id, bar, i)
+  elseif GetActionInfo(slot) == "spell" then
+    PickupAction(slot)
+    ClearCursor()
+  end
 end
 
 local pending = false
@@ -94,11 +189,17 @@ local function place_all()
   end
   pending = false
   local placed = {}
+  local by_name, ids = bag_items()
   for bar, slots in pairs(bars) do
     local first = FIRST_SLOT[bar]
     for i, name in pairs(first and slots or {}) do
       local slot = first + i - 1
-      name = resolve(spell_for(bar, i, name))
+      if is_item_entry(name) then
+        place_item(slot, name, by_name, ids, placed, bar, i)
+        name = nil
+      else
+        name = resolve(spell_for(bar, i, name))
+      end
       local id = name and known_id(name)
       if id and not holds(slot, id) then
         C_Spell.PickupSpell(id)
@@ -131,7 +232,10 @@ local function save(id)
   for bar, slots in pairs(bars) do
     local first = FIRST_SLOT[bar]
     for i, entry in pairs(first and slots or {}) do
-      local now = spell_on(first + i - 1)
+      if is_item_entry(entry) then
+        entry = nil -- items aren't saved; they follow your bags
+      end
+      local now = entry and spell_on(first + i - 1)
       local want = resolve(entry)
       local name = shown(entry)
       local mine
@@ -170,6 +274,7 @@ local frame = CreateFrame("Frame")
 for _, event in ipairs({
   "PLAYER_ENTERING_WORLD", "SPELLS_CHANGED", "PLAYER_REGEN_ENABLED",
   "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED",
+  "BAG_UPDATE_DELAYED", "PLAYER_EQUIPMENT_CHANGED",
 }) do
   pcall(frame.RegisterEvent, frame, event)
 end
