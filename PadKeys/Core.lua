@@ -31,9 +31,12 @@ end
 -- The global lock: every spell on your bars running at once. A wand
 -- shot (seen in game) starts it without Blizzard's isOnGCD flag, so
 -- each shot looked like all your cooldowns starting. Told from the
--- spells with no cooldown of their own (GetSpellBaseCooldown 0): when
--- half of them or more run, it is the lock, not their cooldowns. Read
--- once a frame; isActive is plain, also in combat.
+-- spells with no cooldown of their own (GetSpellBaseCooldown 0; not
+-- the wand or Auto Shot themselves): when nine in ten of them or more
+-- run (two at least), it is the lock, not their cooldowns.
+-- Half was too loose: some real cooldowns report a base of 0, and with
+-- a few of them running a racial on cooldown showed as ready. Read once
+-- a frame; isActive is plain, also in combat.
 local base_zero = {} -- spell ID -> no cooldown of its own (or false)
 local lock_at, lock = nil, false
 
@@ -63,7 +66,7 @@ local function global_lock()
     if ab.HasAction(action) then
       local ok, kind, id = pcall(GetActionInfo, action)
       if ok and kind == "spell" and id and not is_secret(id) and
-          no_cooldown(id) then
+          no_cooldown(id) and not ab.IsAutoRepeatAction(action) then
         spells = spells + 1
         local cd = ab.GetActionCooldown(action)
         if cd and cd.isActive then
@@ -72,7 +75,7 @@ local function global_lock()
       end
     end
   end
-  lock = spells > 0 and running * 2 >= spells
+  lock = spells >= 2 and running >= spells - math.floor(spells / 10)
   return lock
 end
 

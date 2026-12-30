@@ -45,10 +45,8 @@ end
 local redocks = {}
 
 -- Docks `frame` with its `point` at x, y from the pointer, scaled by
--- `scale` against its Edit Mode size. `shift()`, if given, is how far
--- right of the frame's left edge its content starts, in the frame's
--- scale: the frame moves left by that much (the tracked buffs, below).
-local function dock_frame(frame, point, x, y, scale, shift)
+-- `scale` against its Edit Mode size.
+local function dock_frame(frame, point, x, y, scale)
   -- Blizzard's anchor, as GetPoint gave it before docking.
   local home = {}
   local docked = false
@@ -57,7 +55,6 @@ local function dock_frame(frame, point, x, y, scale, shift)
   local set_scale = getmetatable(frame).__index.SetScale
   local home_scale
   local waiting = false
-  local shifted = 0 -- kept here: no field written on Blizzard's frame
 
   local function blocked()
     return frame:IsProtected() and InCombatLockdown()
@@ -87,29 +84,7 @@ local function dock_frame(frame, point, x, y, scale, shift)
     set_scale(frame, s)
     -- Offsets count in the frame's own scale.
     frame:ClearAllPoints()
-    frame:SetPoint(point, readout, "CENTER", x / s - shifted,
-                   y / s)
-  end
-
-  -- The content moved inside the frame: dock again with the new shift.
-  if shift then
-    local since = 0
-    local watcher = CreateFrame("Frame")
-    watcher:SetScript("OnUpdate", function(_, elapsed)
-      since = since + elapsed
-      if since < 0.1 then
-        return
-      end
-      since = 0
-      if not docked or editing() or blocked() then
-        return
-      end
-      local now = shift()
-      if now and math.abs(now - shifted) > 0.5 then
-        shifted = now
-        dock()
-      end
-    end)
+    frame:SetPoint(point, readout, "CENTER", x / s, y / s)
   end
 
   local function undock()
@@ -170,32 +145,9 @@ end
 -- cast. Debuffs are info: they dim while the mouse moves (PadKeys
 -- Attention.lua), times the alpha Blizzard gives them; while you cast
 -- only with debuffs_dim_on_cast.
--- Blizzard centres the icons showing inside the viewer, so one running
--- out moved the rest; the viewer is shifted so the leftmost icon showing
--- always sits at buffs_x.
-local function buffs_shift()
-  local viewer = BuffIconCooldownViewer
-  local left = viewer:GetLeft()
-  if not left then
-    return nil
-  end
-  local es = viewer:GetEffectiveScale()
-  local first
-  for _, icon in ipairs({ viewer:GetChildren() }) do
-    -- Alpha 0: a buff on your target (PadKeys_Cooldowns own_buffs_only).
-    if icon:IsShown() and icon:GetAlpha() > 0 and icon:GetLeft() then
-      local l = icon:GetLeft() * icon:GetEffectiveScale() / es - left
-      first = math.min(first or l, l)
-    end
-  end
-  return first or 0
-end
-
 if c.buffs and BuffIconCooldownViewer then
   dock_frame(BuffIconCooldownViewer, c.buffs_point or "BOTTOMLEFT",
-             c.buffs_x or 62, c.buffs_y or 62, c.buffs_scale or 0.6,
-             (c.buffs_point or "BOTTOMLEFT"):find("LEFT") and buffs_shift or
-               nil)
+             c.buffs_x or 62, c.buffs_y or 62, c.buffs_scale or 0.6)
 end
 if c.debuffs and DebuffFrame then
   dock_frame(DebuffFrame, c.debuffs_point or "RIGHT",
