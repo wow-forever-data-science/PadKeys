@@ -205,7 +205,7 @@ local function read_cooldowns(with_gcd)
     if with_gcd then
       on_gcd[action] = cd and cd.isOnGCD or nil
     end
-    cooling[action] = ns.cooling(cd, c.ignore_gcd and on_gcd[action]) or nil
+    cooling[action] = ns.cooling(cd, c.ignore_gcd and on_gcd[action], action) or nil
   end
 end
 

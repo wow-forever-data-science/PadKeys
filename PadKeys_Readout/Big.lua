@@ -211,7 +211,7 @@ local function scan()
       if key and not seen[key] then
         seen[key] = true
         local cd = ab.GetActionCooldown(action)
-        local cooling = ns.cooling(cd, on_gcd[action])
+        local cooling = ns.cooling(cd, on_gcd[action], action)
         if cooling then
           since[key] = since[key] or now
           local d = cd.duration

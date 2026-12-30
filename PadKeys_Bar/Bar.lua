@@ -426,7 +426,7 @@ local function show_action(b, action)
   -- countdown until then.
   local cd = ab.GetActionCooldown(action)
   local charges = ab.GetActionCharges and ab.GetActionCharges(action)
-  local cooling = ns.cooling(cd, on_gcd[action])
+  local cooling = ns.cooling(cd, on_gcd[action], action)
   if cooling and not cd.isActive then
     set_cooldown(b, nil)
   elseif cooling then

@@ -33,12 +33,16 @@ end
 -- each shot looked like all your cooldowns starting. Told from the
 -- spells with no cooldown of their own (GetSpellBaseCooldown 0; not
 -- the wand or Auto Shot themselves): when nine in ten of them or more
--- run (two at least), it is the lock, not their cooldowns.
--- Half was too loose: some real cooldowns report a base of 0, and with
--- a few of them running a racial on cooldown showed as ready. Read once
--- a frame; isActive is plain, also in combat.
+-- run (two at least), the lock is on.
+-- Only a slot that started running with the lock is the lock: a real
+-- cooldown already running before it (Inner Focus, Eureka) stays a
+-- cooldown, which counting every slot during the lock got wrong (seen
+-- in game: they flashed ready). The slots are read every 0.05 s;
+-- isActive is plain, also in combat.
 local base_zero = {} -- spell ID -> no cooldown of its own (or false)
-local lock_at, lock = nil, false
+local active_since = {} -- action slot -> when its isActive turned on
+local lock, lock_since = false, 0
+local MAX_ACTION_SLOT = 180
 
 local function is_secret(v)
   return issecretvalue and issecretvalue(v)
@@ -54,43 +58,63 @@ local function no_cooldown(id)
   return known
 end
 
-local function global_lock()
-  local now = GetTime()
-  if lock_at == now then
-    return lock
-  end
-  lock_at = now
+local function read_lock()
   local ab = C_ActionBar
+  local now = GetTime()
   local spells, running = 0, 0
-  for action = 1, 180 do
-    if ab.HasAction(action) then
+  for action = 1, MAX_ACTION_SLOT do
+    local cd = ab.HasAction(action) and ab.GetActionCooldown(action)
+    local active = cd and cd.isActive and true or false
+    if active then
+      active_since[action] = active_since[action] or now
+    else
+      active_since[action] = nil
+    end
+    if cd then
       local ok, kind, id = pcall(GetActionInfo, action)
       if ok and kind == "spell" and id and not is_secret(id) and
           no_cooldown(id) and not ab.IsAutoRepeatAction(action) then
         spells = spells + 1
-        local cd = ab.GetActionCooldown(action)
-        if cd and cd.isActive then
-          running = running + 1
-        end
+        running = running + (active and 1 or 0)
       end
     end
   end
-  lock = spells >= 2 and running >= spells - math.floor(spells / 10)
-  return lock
+  local on = spells >= 2 and running >= spells - math.floor(spells / 10)
+  if on and not lock then
+    lock_since = now
+  end
+  lock = on
+end
+
+local lock_watch = CreateFrame("Frame")
+local lock_tick = 0
+lock_watch:SetScript("OnUpdate", function(_, elapsed)
+  lock_tick = lock_tick + elapsed
+  if lock_tick >= 0.05 then
+    lock_tick = 0
+    read_lock()
+  end
+end)
+
+-- This slot runs only for the lock: it started with it (within 0.1 s).
+local function in_lock(action)
+  local since = action and active_since[action]
+  return lock and since ~= nil and since >= lock_since - 0.1
 end
 
 -- Cooling down for the PadKeys addons: running (not just the global
 -- cooldown; gcd is that slot's isOnGCD, kept from SPELL_UPDATE_COOLDOWN,
--- or the global lock above), or on hold. A real cooldown started with
--- the lock counts from the lock's end, up to 1.5 s late.
-function ns.cooling(cd, gcd)
+-- or the slot runs only for the global lock above, given its `action`
+-- slot), or on hold. A real cooldown started with the lock (cast as it
+-- began) counts from the lock's end, up to 1.5 s late.
+function ns.cooling(cd, gcd, action)
   if not cd then
     return false
   end
   if cd.isEnabled == false then
     return true
   end
-  return cd.isActive and not gcd and not global_lock() or false
+  return cd.isActive and not gcd and not in_lock(action) or false
 end
 
 local HELP = {

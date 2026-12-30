@@ -1881,6 +1881,9 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+121. **Cooldowns through a wand or a cast**: use Inner Focus or Eureka,
+    then cast spells and wand while it cools down: no ready flash and no
+    ready big cooldown icon for it until its cooldown really ends.
 120. **Golden glow** (new file: restart the client once): cast a buff you
     track in the Cooldown Manager (Power Word: Shield): its icon at the
     mouse opens with Blizzard's golden proc burst, then shines for 3 s.
