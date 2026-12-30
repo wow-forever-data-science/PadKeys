@@ -28,6 +28,9 @@ local c = ns.config.attention
 if not (c and c.enabled) then
   ns.attend = function() end
   ns.warn = function() end
+  ns.toggle_attention_why = function()
+    ns.say("the info at the mouse never dims (attention is off).")
+  end
   return
 end
 
@@ -165,6 +168,48 @@ end)
 
 local fade_speed = 1 / (c.fade or 0.15)
 
+-- /padkeys why: says each change of the reason the info dims, to find
+-- what dims it when it shouldn't.
+local why_on, last_why = false, nil
+
+local function reason(now)
+  if editing() then
+    return nil
+  end
+  local parts = {}
+  if moved_until > now then
+    parts[#parts + 1] = "the mouse moves"
+  end
+  for name in pairs(warnings) do
+    parts[#parts + 1] = "warning " .. name
+  end
+  if (ns.player_hit_until or 0) > now then
+    parts[#parts + 1] = "a heavy hit on you"
+  end
+  if (ns.pet_hit_until or 0) > now then
+    parts[#parts + 1] = "a heavy hit on your pet"
+  end
+  if cast_until > now then
+    parts[#parts + 1] = "a cast"
+  end
+  return #parts > 0 and table.concat(parts, ", ") or nil
+end
+
+local function tell_why(now)
+  local why = reason(now)
+  if why ~= last_why then
+    ns.say(why and ("dims: " .. why) or "no longer dims.")
+    last_why = why
+  end
+end
+
+function ns.toggle_attention_why()
+  why_on = not why_on
+  last_why = nil
+  ns.say(why_on and "saying why the info at the mouse dims; /padkeys why to stop." or
+         "stopped saying why the info dims.")
+end
+
 driver:SetScript("OnUpdate", function(_, elapsed)
   local now = GetTime()
   local x, y = GetCursorPosition()
@@ -188,6 +233,9 @@ driver:SetScript("OnUpdate", function(_, elapsed)
     elseif cast_until > now then
       target = dimmed
     end
+  end
+  if why_on then
+    tell_why(now)
   end
   local step = elapsed * fade_speed
   local function toward(from, to)

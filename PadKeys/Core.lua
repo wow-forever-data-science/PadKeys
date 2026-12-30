@@ -49,6 +49,7 @@ local HELP = {
   "/padkeys bar - unlock / lock the bar to drag it; bar reset (PadKeys_Bar)",
   "/padkeys fade - stop / start fading Blizzard's bars (PadKeys_Fade)",
   "/padkeys status - which PadKeys addons are loaded",
+  "/padkeys why - say why the info at the mouse dims, until you type it again",
 }
 
 local IsAddOnLoaded = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
@@ -97,6 +98,8 @@ SlashCmdList.PADKEYS = function(msg)
     end
   elseif cmd == "status" then
     status()
+  elseif cmd == "why" then
+    ns.toggle_attention_why()
   elseif cmd == "map" then
     ns.toggle_key_map()
   else
