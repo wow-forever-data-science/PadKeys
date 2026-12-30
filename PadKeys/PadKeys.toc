@@ -12,6 +12,7 @@ Skin.lua
 Role.lua
 Core.lua
 Options.lua
+Overview.lua
 Attention.lua
 Layout.lua
 KeyMap.lua

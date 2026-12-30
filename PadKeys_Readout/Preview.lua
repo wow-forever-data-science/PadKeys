@@ -1,5 +1,5 @@
--- A sketch of the readout beside the options window, while its Readout
--- page is open (Options.lua): drawn again from the readout config on
+-- A sketch of the readout beside the options window, while the Readout
+-- settings are open (Options.lua): drawn again from the readout config on
 -- every change, so a size or place shows at once, without a reload and
 -- without the mouse. The real readout at the mouse still changes after
 -- Reload UI.
@@ -306,12 +306,13 @@ local function draw()
   draw_rows()
 end
 
--- The Readout page's category, and whether it shows now.
+-- The Readout settings (Options.lua's page), and whether they show now:
+-- open beside the Readout box on the PadKeys page.
 local page
 local function on_page()
   local panel = SettingsPanel
-  return page and panel and panel:IsShown() and panel.GetCurrentCategory and
-         panel:GetCurrentCategory() == page or false
+  return page and page.shown and panel and panel:IsShown() and
+         ns.overview_frame and ns.overview_frame:IsVisible() or false
 end
 
 local function follow()
@@ -333,9 +334,9 @@ ns.readout_preview = {
       draw()
     end
   end,
-  -- Shows the sketch while `category` is the page on show.
-  attach = function(category)
-    page = category
+  -- Shows the sketch while `options` (the Readout settings) are open.
+  attach = function(options)
+    page = options
     local driver = CreateFrame("Frame")
     local since = 0
     driver:SetScript("OnUpdate", function(_, elapsed)

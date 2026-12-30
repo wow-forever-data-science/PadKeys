@@ -785,14 +785,17 @@ if Blizzard's own timeline never shows in a boss fight, the boss rows
 won't either. Sizes, places and switches are in
 `PadKeys_Readout/Config.lua`.
 
-Most of them can also be changed in game: **Options > AddOns > PadKeys >
-Readout**. Showing or hiding a part (ring, swing timer, health and mana,
-big cooldowns, totems, missing buff, pet, boss abilities, target's cast)
-applies at once; settings marked (reload) apply after the page's Reload
-UI button. What you set is saved for the whole account (`PadKeysDB`) and
-wins over `Config.lua`; Blizzard's Defaults button on the page puts the
-`Config.lua` values back. A part that was off at login needs a reload to
-turn on. While the Readout page is open, a preview beside the options
+Most of them can also be changed in game: **Options > AddOns > PadKeys**,
+then click the Readout box on the screen sketch; its settings open beside
+it. Every addon works this way: one page, a box where each addon draws,
+no pages per addon. Showing or hiding a part (ring, swing timer, health
+and mana, big cooldowns, totems, missing buff, pet, boss abilities,
+target's cast) applies at once; settings marked (reload) apply after the
+Reload UI button beside them. What you set is saved for the whole account
+(`PadKeysDB`) and wins over `Config.lua`; the Defaults button beside them
+puts the `Config.lua` values back (lists keep theirs: their editor has its
+own Default). A part that was off at login needs a reload to turn on.
+While the Readout settings are open, a preview beside the options
 window sketches the readout from your settings and redraws on every
 change (sizes and places too), so you see the result without a reload
 and without the mouse. It is a sketch: grey icons, sample fills, and
@@ -1851,6 +1854,18 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
+112. **Settings beside the sketch**: Esc > Options > AddOns > PadKeys:
+    one page, the screen sketch, no pages under PadKeys on the left.
+    Click the Bar box (bottom middle): a panel opens left or right of it
+    with the Bar settings, kept inside the window. Untick "Macro names on
+    buttons": the names go at once. Drag Scale: the number follows; press
+    Reload UI: the bar has the new scale. Defaults, Reload UI: back. A
+    setting with choices (Ready > place): click steps to the next,
+    right-click back. Readout > Lists > Edit: the list editor opens as
+    before. Click the Readout box: the preview box shows right of the
+    options window; click the empty screen: panel and preview go. An
+    addon that is off: its box is dimmed and opens nothing. Lua error or
+    a panel off screen: send `/run print(PadKeys.overview_frame:GetSize())`.
 103. **In-game options**: Esc > Options > AddOns > PadKeys > Readout.
     Untick Swing timer: the hairline goes at once. Tick it: it is back.
     Same for the cast ring, health and mana, big cooldowns, totems,
