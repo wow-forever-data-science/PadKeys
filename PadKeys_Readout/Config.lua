@@ -226,6 +226,7 @@ ns.config.readout = {
     text_gap = 12,       -- pixels from the arc's outer edge to the percent
     low = 0.6,           -- shown at this or less (0.6 = 60%); never
                          -- while dead or a ghost
+    health_in_combat = true,  -- health all through combat, whatever it is
     -- The loss trail: the stretch of the health arc a hit just took
     -- flashes white, holds, then fades; a heal shows nothing. Hits in a
     -- row add up. Shows with the arc; never dims at the mouse.

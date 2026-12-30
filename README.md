@@ -729,8 +729,8 @@ of the size it had; holding G covers it while the wheel is open:
 - your **health and mana**, in and out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
   south-east) and drink (mana, blue, south-west), each with its percent just
-  outside; each at 60% or less (`vitals.low`), never while dead or a
-  ghost; what a hit just took flashes white on the health arc and fades
+  outside; health all through combat (`vitals.health_in_combat`), else
+  each at 60% or less (`vitals.low`), never while dead or a ghost; what a hit just took flashes white on the health arc and fades
   (the loss trail, `vitals.trail`), a heal shows nothing;
 - your **rage, energy or mana** as a full thin ring between the swing
   hairline and those arcs, filling clockwise from the top in the power's
@@ -1873,7 +1873,10 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
-116. **Loss trail**: get below 60% health against a mob. Each hit: the
+117. **Health in combat**: pull a mob at full health: the red health arc
+    shows south-east of the mouse at 100% and stays all fight; it goes
+    when combat ends (above 60%).
+116. **Loss trail**: fight a mob. Each hit: the
     stretch of the health arc it took flashes white for a moment, then
     fades; several quick hits make one longer trail. Move the mouse: the
     arc dims, the trail doesn't. Drink or get healed: the arc grows, no
