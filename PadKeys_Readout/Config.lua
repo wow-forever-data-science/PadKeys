@@ -404,6 +404,15 @@ ns.config.readout = {
   -- above and to the right, on the swing ring and above the big
   -- cooldowns. buffs_scale shrinks it against its Edit Mode size while
   -- docked.
+  -- The golden glow (Glow.lua): Blizzard's proc shine around a buff's
+  -- icon as it starts, for `seconds`: a tracked buff as its icon shows
+  -- (tracked), a timed own buff (totems.casts) as you cast it.
+  glow = {
+    enabled = true,
+    seconds = 3,
+    tracked = true,
+  },
+
   buffs = true,
   buffs_point = "BOTTOMLEFT",
   buffs_x = 30,

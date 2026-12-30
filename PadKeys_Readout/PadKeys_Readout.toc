@@ -8,6 +8,7 @@
 
 Config.lua
 Readout.lua
+Glow.lua
 Ring.lua
 Swing.lua
 Big.lua

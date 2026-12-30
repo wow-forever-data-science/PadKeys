@@ -236,6 +236,7 @@ local function start_cast(id)
   f.cooldown:SetCooldown(GetTime(), cast.seconds)
   f:Show()
   update()
+  ns.glow(f) -- the golden glow as it starts (Glow.lua)
 end
 
 local function clear_casts()
