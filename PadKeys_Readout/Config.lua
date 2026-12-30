@@ -226,7 +226,12 @@ ns.config.readout = {
     text_gap = 12,       -- pixels from the arc's outer edge to the percent
     low = 0.6,           -- shown at this or less (0.6 = 60%); never
                          -- while dead or a ghost
-    health_in_combat = true,  -- health all through combat, whatever it is
+    -- In combat health shows: "always" all fight, "hurt" while hit in
+    -- the last hurt_for seconds or tanking, "low" only at `low`.
+    health_in_combat = "hurt",
+    hurt_for = 5,
+    -- In a form (the power ring shows rage or energy), mana all fight.
+    mana_in_form = true,
     -- The loss trail: the stretch of the health arc a hit just took
     -- flashes white, holds, then fades; a heal shows nothing. Hits in a
     -- row add up. Shows with the arc; never dims at the mouse.

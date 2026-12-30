@@ -92,6 +92,12 @@ local function power_now()
   return kind, token
 end
 
+-- Whether the ring is on (the part); Vitals.lua stacks the mana arc
+-- outside it in a form.
+function ns.power_ring_shown()
+  return part:IsShown()
+end
+
 -- Whether the ring shows mana now: the mana arc keeps away then.
 function ns.power_ring_shows_mana()
   return part:IsShown() and power_now() == MANA
