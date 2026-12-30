@@ -58,6 +58,8 @@ local page = ns.options_page("Readout", "readout", c, {
   { key = "vitals.low", label = "Show at or below (0.6 = 60%)",
     min = 0.1, max = 1, step = 0.05 },
   { key = "vitals.text_size", label = "Percent text size", min = 6, max = 30 },
+  { key = "vitals.trail.enabled", label = "Loss trail on the health arc",
+    tooltip = "What a hit just took flashes white, then fades. Reload to apply." },
 
   { header = "Rage, energy or mana ring" },
   { key = "power.enabled", label = "Power ring", live = live("power"),

@@ -116,6 +116,87 @@ end
 local health = make_arc(v.health, v.health_color or { 0.9, 0.2, 0.2 })
 local mana = make_arc(v.mana, v.mana_color or { 0.25, 0.5, 1 })
 
+-- The loss trail (vitals.trail): the stretch of the health arc a hit
+-- just took flashes white, then fades. Each white piece is "lit before
+-- the hit" (the curve's secret result, kept from the last update: the
+-- client lets it be used later) times "not lit now" (its holder frame's
+-- alpha), so only the lost stretch shows and a heal shows nothing. Hits
+-- in a row add up until the trail has faded. It shows with the arc (at
+-- vitals.low or less) and is a flash: it never dims at the mouse.
+local t = v.trail or {}
+local trail
+if t.enabled ~= false then
+  local frame = CreateFrame("Frame", nil, part)
+  frame:SetSize(v.size or 85, v.size or 85)
+  frame:SetPoint("CENTER", readout, "CENTER")
+  frame:SetFrameLevel(health.frame:GetFrameLevel() + 1)
+  local show = CreateFrame("Frame", nil, frame)
+  show:SetAllPoints()
+  show:SetAlpha(0)
+  local fade = CreateFrame("Frame", nil, show)
+  fade:SetAllPoints()
+  fade:SetAlpha(0)
+  local color = t.color or { 1, 1, 1 }
+  local arc = v.health
+  local count = #health.pieces
+  local step = (arc.to - arc.from) / count
+  local pieces = {}
+  for i = 1, count do
+    local holder = CreateFrame("Frame", nil, fade)
+    holder:SetAllPoints()
+    local piece = holder:CreateTexture(nil, "OVERLAY")
+    piece:SetAllPoints()
+    piece:SetTexture(PIECE)
+    piece:SetRotation(math.rad(arc.from + step * (i - 0.5)))
+    piece:SetVertexColor(color[1], color[2], color[3])
+    piece:SetAlpha(0)
+    local threshold = (i - 0.5) / count
+    pieces[i] = {
+      holder = holder,
+      texture = piece,
+      lit = step_curve(threshold, 0, t.alpha or 0.9),
+      unlit = step_curve(threshold, 1, 0),
+    }
+  end
+  trail = { show = show, fade = fade, pieces = pieces, left = 0 }
+end
+
+local function update_trail(read)
+  if not trail then
+    return
+  end
+  local ok, shown = pcall(read, low)
+  if dead() or not (low and ok and shown ~= nil and
+                         pcall(trail.show.SetAlpha, trail.show, shown)) then
+    trail.show:SetAlpha(0)
+  end
+  local fresh = trail.left <= 0
+  for _, p in ipairs(trail.pieces) do
+    if fresh and p.before ~= nil then
+      pcall(p.texture.SetAlpha, p.texture, p.before)
+    end
+    local ok_u, unlit = pcall(read, p.unlit)
+    if ok_u and unlit ~= nil then
+      pcall(p.holder.SetAlpha, p.holder, unlit)
+    end
+    local ok_l, lit = pcall(read, p.lit)
+    p.before = ok_l and lit or nil
+  end
+  trail.left = (t.hold or 0.2) + (t.fade or 0.5)
+  trail.fade:SetAlpha(1)
+end
+
+if trail then
+  trail.fade:SetScript("OnUpdate", function(self, elapsed)
+    if trail.left <= 0 then
+      return
+    end
+    trail.left = trail.left - elapsed
+    local fade_time = t.fade or 0.5
+    self:SetAlpha(math.max(0, math.min(1, trail.left / fade_time)))
+  end)
+end
+
 -- read(curve): the percent through the curve, maybe secret.
 local function fill(arc, read)
   local read_ok, shown = pcall(read, low)
@@ -156,6 +237,7 @@ end
 
 local function update_health()
   fill(health, read_health)
+  update_trail(read_health)
 end
 
 local function update_mana()
