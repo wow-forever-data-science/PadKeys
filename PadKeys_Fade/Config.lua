@@ -4,9 +4,9 @@
 
 local ns = PadKeys
 
--- Hold \ to show every group, with your experience written on the XP
--- bar (xp_text below); they fade again as you let go.
-ns.config.bindings["\\"] = "CLICK PadKeysFadeAll:LeftButton"
+-- Hold \ (its key is in PadKeys/Config.lua) to show every group, with
+-- your experience written on the XP bar (xp_text below); they fade again
+-- as you let go.
 
 ns.config.fade = {
   -- Frames that fade together: hovering one shows its whole group. Names
