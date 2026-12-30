@@ -32,13 +32,15 @@ end
 -- shot (seen in game) starts it without Blizzard's isOnGCD flag, so
 -- each shot looked like all your cooldowns starting. Told from the
 -- spells with no cooldown of their own (GetSpellBaseCooldown 0; not
--- the wand or Auto Shot themselves): when nine in ten of them or more
--- run (two at least), the lock is on.
+-- the wand or Auto Shot themselves): when half of them or more run (two
+-- at least), the lock is on. Half is what held for the wand in game; it
+-- can't hide a real cooldown, since only slots starting with the lock
+-- count (below).
 -- Only a slot that started running with the lock is the lock: a real
 -- cooldown already running before it (Inner Focus, Eureka) stays a
 -- cooldown, which counting every slot during the lock got wrong (seen
--- in game: they flashed ready). The slots are read every 0.05 s;
--- isActive is plain, also in combat.
+-- in game: they flashed ready). The slots are read once a frame when
+-- asked, and every 0.05 s; isActive is plain, also in combat.
 local base_zero = {} -- spell ID -> no cooldown of its own (or false)
 local active_since = {} -- action slot -> when its isActive turned on
 local lock, lock_since = false, 0
@@ -58,9 +60,15 @@ local function no_cooldown(id)
   return known
 end
 
+local read_at
+
 local function read_lock()
   local ab = C_ActionBar
   local now = GetTime()
+  if read_at == now then
+    return
+  end
+  read_at = now
   local spells, running = 0, 0
   for action = 1, MAX_ACTION_SLOT do
     local cd = ab.HasAction(action) and ab.GetActionCooldown(action)
@@ -79,7 +87,7 @@ local function read_lock()
       end
     end
   end
-  local on = spells >= 2 and running >= spells - math.floor(spells / 10)
+  local on = spells >= 2 and running * 2 >= spells
   if on and not lock then
     lock_since = now
   end
@@ -97,8 +105,14 @@ lock_watch:SetScript("OnUpdate", function(_, elapsed)
 end)
 
 -- This slot runs only for the lock: it started with it (within 0.1 s).
+-- Read fresh (once a frame): the 0.05 s ticker alone was late for a
+-- check right after a cooldown event, and the wand blink came back.
 local function in_lock(action)
-  local since = action and active_since[action]
+  if not action then
+    return false
+  end
+  read_lock()
+  local since = active_since[action]
   return lock and since ~= nil and since >= lock_since - 0.1
 end
 
