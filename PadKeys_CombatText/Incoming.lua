@@ -123,6 +123,7 @@ end
 
 local function update_tank()
   tank = is_tank()
+  ns.player_tank = tank -- the health arc shows all fight (Readout Vitals.lua)
   update_alpha()
 end
 

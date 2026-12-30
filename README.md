@@ -729,8 +729,11 @@ of the size it had; holding G covers it while the wheel is open:
 - your **health and mana**, in and out of combat: two arcs around the cast
   ring, drawn like it, towards the G wheel's food (health, red,
   south-east) and drink (mana, blue, south-west), each with its percent just
-  outside; health all through combat (`vitals.health_in_combat`), else
-  each at 60% or less (`vitals.low`), never while dead or a ghost; what a hit just took flashes white on the health arc and fades
+  outside; in combat health while you were hit in the last 5 s or tank
+  (`vitals.health_in_combat`), and mana all fight in bear or cat form,
+  stacked outside the rage or energy ring (`vitals.mana_in_form`);
+  otherwise each at 60% or less (`vitals.low`), never while dead or a
+  ghost; what a hit just took flashes white on the health arc and fades
   (the loss trail, `vitals.trail`), a heal shows nothing;
 - your **rage, energy or mana** as a full thin ring between the swing
   hairline and those arcs, filling clockwise from the top in the power's
@@ -1873,9 +1876,13 @@ is loaded.
 102. **Own buffs only**: track Renew. Renew yourself: its icon shows.
     Target a friend and Renew them, not yourself: no Renew icon, and the
     other tracked buffs close up. Renew yourself too: it shows again.
-117. **Health in combat**: pull a mob at full health: the red health arc
-    shows south-east of the mouse at 100% and stays all fight; it goes
-    when combat ends (above 60%).
+118. **Mana in form**: as a druid, go bear or cat and pull a mob: the
+    rage or energy ring and, outside it, the blue mana arc south-west,
+    all fight. Caster form: the ring is mana, no arc.
+117. **Health in combat**: pull a mob at full health: no health arc
+    until it hits you, then the red arc south-east of the mouse; 5 s
+    after its last hit it goes. As a tank (bear, Righteous Fury, tank
+    role): all fight.
 116. **Loss trail**: fight a mob. Each hit: the
     stretch of the health arc it took flashes white for a moment, then
     fades; several quick hits make one longer trail. Move the mouse: the

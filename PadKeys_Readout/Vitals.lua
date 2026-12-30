@@ -2,9 +2,12 @@
 -- swing ring (Config.lua, readout.vitals), drawn as that ring is, towards
 -- the G wheel's food and drink: health red south-east (the
 -- food), mana blue south-west (the drink). Each fills counter-clockwise, the
--- empty part a faint track, with its percent just outside. Health shows
--- all through combat (vitals.health_in_combat), else each shows at
--- vitals.low (60%) or less; being dead or a ghost hides both. No mana (a warrior, a rogue):
+-- empty part a faint track, with its percent just outside. In combat
+-- health shows while you are hurt (hit in the last vitals.hurt_for
+-- seconds) or tanking (vitals.health_in_combat), and mana all through
+-- while the power ring (Power.lua) shows rage or energy, stacked outside
+-- it (vitals.mana_in_form). Otherwise each shows at vitals.low (60%) or
+-- less; being dead or a ghost hides both. No mana (a warrior, a rogue):
 -- no mana arc. Nor while the power ring (Power.lua) shows your mana.
 --
 -- Health and mana are secret, also out of combat, and addon code may not
@@ -76,10 +79,38 @@ local function fighting()
   return InCombatLockdown() or UnitAffectingCombat("player")
 end
 
--- Shown or not: 1 in combat for the health arc (vitals.health_in_combat),
--- else the `low` curve's alpha, maybe secret.
-local function show_alpha(read, always)
-  if always and fighting() then
+-- Hurt: a hit on you (UNIT_COMBAT, plain) in the last vitals.hurt_for
+-- seconds. Tank: the role you hold in the group, or PadKeys_CombatText's
+-- read of it (a bear, Righteous Fury, Defensive Stance).
+local hurt_until = 0
+
+local function tanking()
+  if ns.player_tank ~= nil then
+    return ns.player_tank
+  end
+  return UnitGroupRolesAssigned and UnitGroupRolesAssigned("player") == "TANK"
+end
+
+-- In combat, health shows by vitals.health_in_combat: "always",
+-- "hurt" while hurt or tanking, "low" only at `low`.
+local function health_wanted()
+  local mode = v.health_in_combat or "hurt"
+  if mode == "hurt" then
+    return tanking() or GetTime() < hurt_until
+  end
+  return mode == "always" or mode == true
+end
+
+-- Mana in a form (the power ring shows rage or energy): all through
+-- combat (vitals.mana_in_form).
+local function mana_wanted()
+  return v.mana_in_form ~= false
+end
+
+-- Shown or not: 1 in combat while `wanted()`, else the `low` curve's
+-- alpha, maybe secret.
+local function show_alpha(read, wanted)
+  if wanted and fighting() and wanted() then
     return true, 1
   end
   return pcall(read, low)
@@ -178,7 +209,7 @@ local function update_trail(read)
   if not trail then
     return
   end
-  local ok, shown = show_alpha(read, v.health_in_combat ~= false)
+  local ok, shown = show_alpha(read, health_wanted)
   if dead() or not (low and ok and shown ~= nil and
                          pcall(trail.show.SetAlpha, trail.show, shown)) then
     trail.show:SetAlpha(0)
@@ -249,22 +280,26 @@ local function has_mana()
 end
 
 local function update_health()
-  fill(health, read_health, v.health_in_combat ~= false)
+  fill(health, read_health, health_wanted)
   update_trail(read_health)
 end
 
 local function update_mana()
-  -- The power ring (Power.lua) shows your mana: not twice.
-  local shown = has_mana() and not (ns.power_ring_shows_mana and
-                                    ns.power_ring_shows_mana())
+  -- The power ring (Power.lua) shows your mana: not twice. It shows
+  -- rage or energy (a form): mana here, stacked outside it.
+  local ring = ns.power_ring_shows_mana and ns.power_ring_shows_mana()
+  local shown = has_mana() and not ring
   mana.frame:SetShown(shown)
   if shown then
-    fill(mana, read_mana)
+    local in_form = ns.power_ring_shown and ns.power_ring_shown()
+    fill(mana, read_mana, in_form and mana_wanted or nil)
   end
 end
 
 local events = CreateFrame("Frame")
 events:RegisterUnitEvent("UNIT_HEALTH", "player")
+events:RegisterUnitEvent("UNIT_COMBAT", "player")
+events:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
 events:RegisterUnitEvent("UNIT_MAXHEALTH", "player")
 events:RegisterUnitEvent("UNIT_POWER_UPDATE", "player")
 events:RegisterUnitEvent("UNIT_MAXPOWER", "player")
@@ -275,9 +310,22 @@ events:RegisterEvent("PLAYER_ALIVE")
 events:RegisterEvent("PLAYER_UNGHOST")
 events:RegisterEvent("PLAYER_REGEN_DISABLED")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
-events:SetScript("OnEvent", function(_, event)
-  if event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" then
+events:SetScript("OnEvent", function(_, event, _, action)
+  if event == "UNIT_COMBAT" then
+    if action == "WOUND" then
+      local hold = v.hurt_for or 5
+      local was = GetTime() < hurt_until
+      hurt_until = GetTime() + hold
+      if not was then
+        update_health()
+      end
+      C_Timer.After(hold + 0.05, update_health)
+    end
+  elseif event == "UNIT_HEALTH" or event == "UNIT_MAXHEALTH" then
     update_health()
+  elseif event == "UPDATE_SHAPESHIFT_FORM" then
+    update_health()
+    update_mana()
   elseif event:find("^PLAYER_") then
     update_health()
     update_mana()
