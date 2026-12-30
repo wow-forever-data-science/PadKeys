@@ -12,6 +12,8 @@
 -- Blizzard hides a tracked buff that isn't on you but keeps its slot
 -- until the viewer's next layout, a gap in the row. With pack_buffs the
 -- shown buff icons move up into the gaps whenever one shows or hides,
+-- and again after each of Blizzard's layouts (which put the gaps back:
+-- seen in game as icons at 41 and 82 with the first slot empty),
 -- placed as Blizzard's grid layout places them (the viewer is its own
 -- container; GridLayoutFrameMixin:Layout). Only SetPoint on the icons,
 -- which aren't protected, so it works in combat too.
@@ -234,6 +236,9 @@ local function hook_viewers()
       hooksecurefunc(viewer, "OnAcquireItemFrame", function(_, item)
         skin(item, kind, name)
       end)
+      if c.pack_buffs and kind == "buff" and viewer.Layout then
+        hooksecurefunc(viewer, "Layout", pack)
+      end
       -- Icons already handed out before this loaded.
       if viewer.itemFramePool then
         for item in viewer.itemFramePool:EnumerateActive() do
