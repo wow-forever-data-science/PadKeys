@@ -1,22 +1,8 @@
--- PadKeys_Targeting settings. Edit, then /reload and /padkeys apply.
+-- PadKeys_Targeting settings. Edit, then /reload. The keys (` ally
+-- mode, Ctrl+Tab group cycling, C yourself, Cmd+C the tank, Shift+C focus)
+-- are in PadKeys/Config.lua.
 
 local ns = PadKeys
-
-local b = ns.config.bindings
--- ` toggles ally mode, in which F targets allies (2 and 3 below).
-b["`"] = "CLICK PadKeysAllyMode:LeftButton"
--- Ctrl+Tab / Ctrl+Shift+Tab: next / previous party or raid member, in raid
--- frame order. All of these work in combat.
-b["CTRL-TAB"] = "CLICK PadKeysGroupCycle:LeftButton"
-b["CTRL-SHIFT-TAB"] = "CLICK PadKeysGroupCycle:RightButton"
--- C is the targeting key next to F (auras moved to the mouse wheel):
--- C targets yourself (F1 in WoW's defaults, now the key map), Cmd+C (the
--- base MOD) your group's tank, in combat too (Tank.lua), and Shift+C makes
--- your target your focus (Blizzard's Focus Target; "TARGETFOCUS" would
--- target your focus instead). Ctrl+C is kept free for more targeting.
-b.C = "TARGETSELF"
-b[ns.config.mod .. "C"] = "CLICK PadKeysTargetTank:LeftButton"
-b["SHIFT-C"] = "FOCUSTARGET"
 
 -- The tank key, out of combat, first match wins: a member with the tank
 -- role or the raid's main tank; else a member of spec_level or more who

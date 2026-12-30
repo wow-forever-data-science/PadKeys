@@ -1,10 +1,10 @@
--- PadKeys base settings: the key layout. Console variables (soft
--- targeting, key-down casting, auto loot) are defaults in the wow-settings
--- repository, not set by this addon. Each
--- PadKeys_* addon has its own Config.lua for its keys. Edit, then /reload
--- and /padkeys apply. Key names are WoW binding strings:
--- "Q", "SHIFT-1", "CTRL-SPACE", "`", "BACKSPACE", "UP". On a Mac, Cmd is
--- "META" ("META-1").
+-- PadKeys base settings, and every key PadKeys binds (all PadKeys_*
+-- addons' keys are here too, one table per addon). Console variables
+-- (soft targeting, key-down casting, auto loot) are defaults in the
+-- wow-settings repository, not set by this addon; wow-settings binds no
+-- key listed here. Edit, then /reload and /padkeys apply. Key names are
+-- WoW binding strings: "Q", "SHIFT-1", "CTRL-SPACE", "`", "BACKSPACE",
+-- "UP". On a Mac, Cmd is "META" ("META-1").
 
 local _, ns = ...
 
@@ -53,10 +53,9 @@ local bindings = {
   ["SHIFT-TAB"] = "TARGETPREVIOUSENEMY",
   -- 5: Blizzard's ping key moved to the side mouse button (BUTTON5),
   -- which wow-settings binds. false keeps 5 off the client's default
-  -- (Action Bar 1, slot 5, already on Q); PadKeys_Radial puts its
-  -- consumables wheel there.
+  -- (Action Bar 1, slot 5, already on Q).
   ["5"] = false,
-  -- G is PadKeys_Radial's ring; without it, G stays free.
+  -- G is PadKeys_Radial's ring (below); without it, G stays free.
   G = false,
   -- Sheathe / draw your weapon, as in WoW's defaults.
   Z = "TOGGLESHEATH",
@@ -85,14 +84,86 @@ for _, key in ipairs({ "MOUSEWHEELUP", "MOUSEWHEELDOWN", "UP", "DOWN" }) do
   bindings["SHIFT-" .. key] = false
 end
 
+-- The keys of each PadKeys_* addon, bound only while it is loaded (a key
+-- here wins over the same key above). Turn an addon off and its keys get
+-- back what they had before the first /padkeys apply.
+local ADDON_KEYS = {
+  -- Hold to open, point with the mouse, release to run the pick
+  -- (PadKeys_Radial Config.lua has what each page holds).
+  PadKeys_Radial = {
+    G = "CLICK PadKeysRing:main",            -- Bar 6 in combat, Bar 7 out, town while resting; consumables outside
+    [MOD .. "G"] = "CLICK PadKeysRing:third", -- Action Bar 8
+    -- Not Shift + the side mouse button: Blizzard's ping key there takes
+    -- a held modifier too (to ping a bar layer's slots), so both would open.
+    ["SHIFT-G"] = "CLICK PadKeysRing:markers",
+    ["CTRL-G"] = "CLICK PadKeysRing:menu",   -- Blizzard's main menu entries
+    -- The consumables are G's outer ring, so 5 stays free. For them on a
+    -- key of their own as well: ["5"] = "CLICK PadKeysRing:items",
+  },
+  -- Step through auras, in combat too, wheel down the next, up the
+  -- previous. The plain wheel stays camera zoom. Ctrl+wheel also pages
+  -- the Ctrl+G menu while it is open. "Show highlighted aura (hold)" is
+  -- in Key Bindings, unbound: the wheel can't be held, and each step
+  -- shows the tooltip anyway.
+  PadKeys_Auras = {
+    [MOD .. "MOUSEWHEELDOWN"] = "CLICK PadKeysAura:target",
+    [MOD .. "MOUSEWHEELUP"] = "CLICK PadKeysAura:target-back",
+    ["CTRL-MOUSEWHEELDOWN"] = "CLICK PadKeysAura:mine",
+    ["CTRL-MOUSEWHEELUP"] = "CLICK PadKeysAura:mine-back",
+  },
+  -- All of these work in combat.
+  PadKeys_Targeting = {
+    ["`"] = "CLICK PadKeysAllyMode:LeftButton",  -- ally mode: F targets allies
+    -- Next / previous party or raid member, in raid frame order.
+    ["CTRL-TAB"] = "CLICK PadKeysGroupCycle:LeftButton",
+    ["CTRL-SHIFT-TAB"] = "CLICK PadKeysGroupCycle:RightButton",
+    -- C, next to F: yourself (F1 in WoW's defaults, now the key map), Cmd+C
+    -- your group's tank, Shift+C your target as focus ("TARGETFOCUS"
+    -- would target your focus instead). Ctrl+C is kept free.
+    C = "TARGETSELF",
+    [MOD .. "C"] = "CLICK PadKeysTargetTank:LeftButton",
+    ["SHIFT-C"] = "FOCUSTARGET",
+  },
+  PadKeys_Cursor = {
+    ["SHIFT-`"] = "PADKEYS_CURSOR",           -- the UI cursor, by hand
+    -- Open / close the bags; out of combat the cursor lands on sort bags.
+    B = "CLICK PadKeysBags:LeftButton",
+  },
+  -- Hold to show every faded group, with your experience on the XP bar.
+  PadKeys_Fade = {
+    ["\\"] = "CLICK PadKeysFadeAll:LeftButton",
+  },
+}
+-- Option+G is free on a Mac (on Windows Alt is the Cmd+G key above).
+if MOD ~= "ALT-" then
+  ADDON_KEYS.PadKeys_Radial["ALT-G"] = false
+end
+
 ns.config = {
   bindings = bindings,
+  addon_keys = ADDON_KEYS,
   face_keys = FACE_KEYS,
   mod = MOD,
 }
 
--- Addons that add to the layout. Each loaded one adds its own keys to
--- ns.config.bindings from its Config.lua; /padkeys status lists them.
+-- Every key to bind now: the base keys, then the loaded addons' keys.
+function ns.bindings()
+  local loaded = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
+  local all = {}
+  for key, action in pairs(bindings) do
+    all[key] = action
+  end
+  for addon, keys in pairs(ADDON_KEYS) do
+    if loaded(addon) then
+      for key, action in pairs(keys) do
+        all[key] = action
+      end
+    end
+  end
+  return all
+end
+
+-- The PadKeys_* addons; /padkeys status lists the loaded ones.
 ns.modules = {
   { addon = "PadKeys_Cursor", does = "UI cursor and NPC dialogs" },
   { addon = "PadKeys_Auras", does = "Aura highlight on the wheel: target (Cmd+wheel), your debuffs (Ctrl+wheel)" },

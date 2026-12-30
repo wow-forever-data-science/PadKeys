@@ -149,8 +149,9 @@ keyboard with each layer's keys. It's also published at
 
 Commands: `/padkeys preview`, `apply`, `restore`, `save`, `reset`, `cursor`, `map`, `bar`,
 `fade`, `status` (which PadKeys addons are loaded).
-Each addon has its own `Config.lua` with its keys and settings: edit it,
-`/reload` and `/padkeys apply`. On Windows, set `MOD = "ALT-"` at the top
+Every key PadKeys binds is in `PadKeys/Config.lua`, one table per addon
+(an addon's keys bind only while it is loaded): edit it, `/reload` and
+`/padkeys apply`. Each addon's own `Config.lua` has its other settings. On Windows, set `MOD = "ALT-"` at the top
 of `PadKeys/Config.lua` to use Alt instead of Cmd. Windows has no fifth
 modifier, so there's no Action Bar 5 layer there.
 

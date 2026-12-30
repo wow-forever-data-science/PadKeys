@@ -1,23 +1,9 @@
--- PadKeys_Auras settings. Edit, then /reload and /padkeys apply.
+-- PadKeys_Auras settings. Edit, then /reload. The keys (Cmd+wheel your
+-- target's auras, Ctrl+wheel your own debuffs) are in PadKeys/Config.lua.
+-- Each step shows the aura's tooltip (tooltip_on_step). C is free for
+-- targeting (PadKeys_Targeting's tank key).
 
 local ns = PadKeys
-
--- Inspect auras, in combat too, on the mouse wheel: Cmd+wheel steps
--- through your target's auras, Ctrl+wheel through your own debuffs; wheel
--- down the next, wheel up the previous. Each step shows the aura's
--- tooltip (tooltip_on_step). The plain wheel stays camera zoom
--- (wow-settings). Ctrl+wheel also pages the Ctrl+G menu while it is open
--- (PadKeys_Radial takes it over then). C is free for targeting
--- (PadKeys_Targeting's tank key).
-local b = ns.config.bindings
-local MOD = ns.config.mod
-b[MOD .. "MOUSEWHEELDOWN"] = "CLICK PadKeysAura:target"
-b[MOD .. "MOUSEWHEELUP"] = "CLICK PadKeysAura:target-back"
-b["CTRL-MOUSEWHEELDOWN"] = "CLICK PadKeysAura:mine"
-b["CTRL-MOUSEWHEELUP"] = "CLICK PadKeysAura:mine-back"
--- "Show highlighted aura (hold)" is in Key Bindings, unbound: the wheel
--- can't be held, and each step shows the tooltip anyway. To bind it:
--- b["SHIFT-C"] = "CLICK PadKeysAura:tooltip"
 
 ns.config.auras = {
   -- The auras Cmd+wheel steps through, in order, as Blizzard's aura filters.

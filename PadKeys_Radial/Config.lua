@@ -1,28 +1,15 @@
--- PadKeys_Radial settings. Edit, then /reload (and /padkeys apply if you
--- change a key).
+-- PadKeys_Radial settings. Edit, then /reload. The keys (G, Cmd+G,
+-- Shift+G, Ctrl+G) are in PadKeys/Config.lua.
 
 local ns = PadKeys
 
 -- Hold to open, point with the mouse, release to run the pick. All work in
 -- combat; the page is the key you press. Only G changes with the
--- situation: Bar 6 in a fight, your professions while resting in an inn
+-- situation: Bar 6 in a fight, the town page while resting in an inn
 -- or a city, Bar 7 otherwise, with your consumables as an outer ring
 -- (potions in a fight, food and water out; none while resting). The other
--- keys never change.
-local b = ns.config.bindings
-b.G = "CLICK PadKeysRing:main"              -- Bar 6 in combat, Bar 7 out (main_pick), consumables outside
-b[ns.config.mod .. "G"] = "CLICK PadKeysRing:third" -- Action Bar 8, slots 1-8 (9-12 outside: third_outer)
--- Option+G is free on a Mac (on Windows Alt is the Cmd+G key above).
-if ns.config.mod ~= "ALT-" then
-  b["ALT-G"] = false
-end
--- Not Shift + the side mouse button: Blizzard's ping key there takes a
--- held modifier too (to ping a bar layer's slots), so both would open.
-b["SHIFT-G"] = "CLICK PadKeysRing:markers"
-b["CTRL-G"] = "CLICK PadKeysRing:menu"      -- Blizzard's main menu entries
--- The consumables are G's outer ring (ring.main_outer), so 5 stays free.
--- For them on a key of their own as well: b["5"] = "CLICK PadKeysRing:items"
-
+-- keys never change: Cmd+G Bar 8, Shift+G target markers, Ctrl+G the
+-- main menu.
 ns.config.radial = {
   -- Size against Blizzard's gamepad radial (1 = the same size).
   scale = 0.35,

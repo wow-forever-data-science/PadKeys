@@ -1,5 +1,5 @@
--- Key layout: preview, apply and restore the bindings in Config.lua, plus
--- the keys of the loaded PadKeys_* addons. The first apply saves what each
+-- Key layout: preview, apply and restore the bindings in Config.lua (the
+-- base keys and the keys of the loaded PadKeys_* addons, ns.bindings). The first apply saves what each
 -- key was, so restore can put it back. Binding changes are blocked in
 -- combat. Console variables (soft targeting and so on) are not set here:
 -- they are defaults in the wow-settings repository.
@@ -46,14 +46,15 @@ end
 local function planned_changes()
   local rows = {}
   local own = saved_layout() or {}
-  for key, action in pairs(ns.config.bindings) do
+  local keys = ns.bindings()
+  for key, action in pairs(keys) do
     if own[key] ~= nil then
       action = own[key] ~= "" and own[key] or false
     end
     rows[#rows + 1] = { key = key, action = action, old = GetBindingAction(key) }
   end
   for key, saved in pairs(ns.db.keys or {}) do
-    if ns.config.bindings[key] == nil then
+    if keys[key] == nil then
       rows[#rows + 1] = { key = key, action = saved ~= "" and saved or false,
                           old = GetBindingAction(key), released = true }
     end
@@ -123,7 +124,7 @@ end
 function ns.save_layout()
   local id, name = spec()
   local own, changed = {}, {}
-  for key, action in pairs(ns.config.bindings) do
+  for key, action in pairs(ns.bindings()) do
     local now = GetBindingAction(key)
     if now ~= (action or "") then
       own[key] = now
@@ -143,7 +144,7 @@ function ns.save_layout()
     end
   end
   if #lines == 0 then
-    ns.say(format("your keys and bars match the Config.lua files; nothing saved for %s.", name))
+    ns.say(format("your keys and bars match Config.lua; nothing saved for %s.", name))
     return
   end
   for _, line in ipairs(lines) do

@@ -1,12 +1,8 @@
 -- PadKeys_Cursor settings: the UI cursor and NPC dialogs. Edit, then
--- /reload (and /padkeys apply if you change the cursor key).
+-- /reload. Its keys (Shift+` the cursor, B the bags) are in
+-- PadKeys/Config.lua; the keys below only work while the cursor is on.
 
 local ns = PadKeys
-
--- Toggle the cursor by hand.
-ns.config.bindings["SHIFT-`"] = "PADKEYS_CURSOR"
--- Open / close the bags; out of combat the cursor lands on sort bags.
-ns.config.bindings.B = "CLICK PadKeysBags:LeftButton"
 
 ns.config.cursor = {
   -- Show each button's tooltip as the cursor reaches it. Set to false if
