@@ -91,9 +91,9 @@ ns.config.radial = {
   -- spell is left alone; anything else on a listed slot is replaced. Out
   -- of combat only. Unlisted slots are yours to fill by hand (a mount
   -- from your collection, say). {} for a class places nothing.
-  -- To change a listed slot in game: drag your spell onto it (or clear
-  -- it), then /padkeys save; kept per class and talent tree, and
-  -- /padkeys reset drops it.
+  -- To change a listed slot in game: drag a spell, item or macro onto it
+  -- (or clear it); PadKeys keeps your change per class and talent tree,
+  -- no command needed. /padkeys reset gives the slots back to PadKeys.
   --
   -- Every class follows one map on G, so a direction means the same
   -- thing on every character. Slots go 1 E, 2 NE, 3 N, 4 NW, 5 W, 6 SW,

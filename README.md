@@ -133,11 +133,13 @@ keyboard with each layer's keys. It's also published at
      switches to its saved layout, or to `Config.lua` without one.
      `/padkeys reset` drops this tree's layout. A rebind you don't save is
      undone at the next login.
-   - **Your own spells on the placed slots**: PadKeys_Radial puts spells
-     on some slots (a shaman's totems on Bar 8 and Bar 4 slots 1-4). Drag
-     another spell onto one, or clear it, then `/padkeys save`: that slot
-     keeps your spell (or is left alone) for this class and talent tree.
-     Unsaved, it is placed back at the next login.
+   - **Your own changes on the placed slots**: PadKeys_Radial fills some
+     slots (G's items on Bars 6 and 7, a shaman's totems on Bar 8 and Bar
+     4 slots 1-4). Drag a spell, item or macro onto one, or clear it:
+     PadKeys keeps your change for this class and talent tree, no command
+     needed (chat says "kept your Bar 6 slot 2 (...)"). A spell you put
+     there keeps its place. `/padkeys reset` gives every slot back to
+     PadKeys.
 5. Check that **Action Bars 2, 3, 4 and 5** are on (Options or Edit Mode;
    `wow-settings` turns them on). The Cmd, Shift, Ctrl and Option layers
    fire those bars, so their buttons must exist. Only the first four
@@ -944,7 +946,7 @@ about a third of its size. The modifier you press with G picks the radial:
   Stoneskin, 11 (SW) Mana Spring. Action Bar 4 slots 1-4 (Ctrl+Q E R T):
   Earthbind, Grounding, Tremor, Totemic Recall. Spells you don't know
   yet are skipped; anything else on a listed slot is replaced, so change
-  the list there, or drag and `/padkeys save`.
+  the list there, or drag your own onto the slot (kept for you).
 - **G follows the fight**: which page it opens is a macro condition,
   read on press (`main_pick = "[combat][harm,nodead] actions; [resting]
   town; extra"` under `ring` in `PadKeys_Radial/Config.lua`). Any page
@@ -1946,6 +1948,14 @@ Only with `main_outer = true` (off by default).
     same. Still dims: type `/padkeys why` and wand again; chat names
     each reason the info dims (the mouse moves, a warning, a heavy hit,
     a cast). `/padkeys why` again stops it.
+126. **Hand changes stay**: as any class, drag a spell onto Action Bar 6
+    slot 2 (the trinket slot) and a macro onto Bar 7 slot 2 (food), and
+    clear Bar 6 slot 5 (bandage). Chat says "kept your Bar 6 slot 2 ..."
+    for each. Loot an item, learn a spell, `/reload`, relog: all three
+    stay. Loot a better healing potion: Bar 6 slot 8 still swaps to it
+    (untouched slots follow your bags). `/padkeys reset`: the trinket,
+    food and bandage come back. Something undone anyway: send the chat
+    line "PadKeys: placed ..." that came with it.
 125. **Potions at the mouse once**: in combat with a healing and a mana
     potion, drop under 35% health and 25% mana: one healing potion
     lower right and one mana potion lower left at the mouse, not two
