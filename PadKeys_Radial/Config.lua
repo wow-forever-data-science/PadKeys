@@ -59,8 +59,10 @@ ns.config.radial = {
     -- Any page works: actions, extra, third, markers, menu, items, town.
     main_pick = "[combat][harm,nodead] actions; [resting] town; extra",
     -- The consumables (items, below) as G's outer ring: flick further out
-    -- to use one. false for a single ring. The town page never has one.
-    main_outer = true,
+    -- to use one. Off: Bars 6 and 7 already hold G's items (place.ALL),
+    -- so the outer ring only repeated them. true for two rings. The town
+    -- page never has one.
+    main_outer = false,
     -- Action Bar 6 (Blizzard's MultiBar5) starts at action slot 145.
     first_slot = 145,
     -- G's page out of combat: Action Bar 7 (MultiBar6) starts at slot 157.
@@ -93,27 +95,24 @@ ns.config.radial = {
   -- it), then /padkeys save; kept per class and talent tree, and
   -- /padkeys reset drops it.
   --
-  -- Every class follows one map, so a direction means the same thing on
-  -- every character. Slots go 1 E, 2 NE, 3 N, 4 NW, 5 W, 6 SW, 7 S, 8 SE.
-  -- The wheels hold what your regular bars don't: answers to what the
-  -- readouts show, and the between-fights kit.
+  -- Every class follows one map on G, so a direction means the same
+  -- thing on every character. Slots go 1 E, 2 NE, 3 N, 4 NW, 5 W, 6 SW,
+  -- 7 S, 8 SE. The wheels hold what your regular bars don't: the
+  -- between-fights kit and answers to what the readouts show.
   --
-  -- G holds items (ALL), the same on every class, plus tracking; your
-  -- class spells are on your regular bars and Cmd+G.
+  -- G holds items (ALL), the same on every class, plus tracking. A
+  -- class's table goes over ALL slot by slot (a shaman's Astral Recall).
+  -- Cmd+G (Bar 8) is yours to fill by hand, except the shaman's totems.
   --
-  --   Dir  G in combat (Bar 6)          G out of combat (Bar 7)  Cmd+G (Bar 8)
-  --   E    bombs, grenades              your mount (by hand)     mode 1
-  --   NE   trinket 1                    food                     mode 2
-  --   N    escape (lit: boss)           Hearthstone              mode 3
-  --   NW   trinket 2                    drink                    mode 4
-  --   W    bandage                      tracking                 mode 5
-  --   SW   mana potion (lit: mana)      -                        tool 1
-  --   S    healthstone (lit: health)    -                        tool 2
-  --   SE   healing potion (lit: health) -                        tool 3
-  --
-  -- Modes are what you switch between (stances, forms, aspects, auras,
-  -- demons); tools are what you put down or use now and then (traps,
-  -- seals, teleports). The shaman's Bar 8 is all totems.
+  --   Dir  G in combat (Bar 6)          G out of combat (Bar 7)
+  --   E    bombs, grenades              your mount (by hand)
+  --   NE   trinket 1                    food
+  --   N    escape (lit: boss)           Hearthstone
+  --   NW   trinket 2                    drink
+  --   W    bandage                      tracking
+  --   SW   mana potion (lit: mana)      Astral Recall (shaman)
+  --   S    healthstone (lit: health)    -
+  --   SE   healing potion (lit: health) -
   place = {
     -- G for every class: items, no class spells (those are on your
     -- regular bars and Cmd+G). In combat Bar 6, out of combat Bar 7.
@@ -151,77 +150,11 @@ ns.config.radial = {
         TRACK,                                                -- W
       },
     },
-    WARRIOR = {
-      [8] = {
-        "Battle Stance", "Defensive Stance", "Berserker Stance", -- E NE N
-        [6] = "Demoralizing Shout",                              -- SW
-        [7] = "Thunder Clap",                                    -- S
-        [8] = "Challenging Shout",                               -- SE
-      },
-    },
-    PALADIN = {
-      [8] = {
-        "Devotion Aura", "Retribution Aura", "Concentration Aura", -- E NE N
-        { "Fire Resistance Aura", "Frost Resistance Aura",
-          "Shadow Resistance Aura" },                         -- NW
-        "Sanctity Aura",                                      -- W
-        "Seal of Righteousness",                              -- SW
-        { "Seal of Command", "Seal of the Crusader" },        -- S
-        { "Seal of Wisdom", "Seal of Light" },                -- SE
-      },
-    },
-    HUNTER = {
-      [8] = {
-        "Aspect of the Hawk", "Aspect of the Monkey",
-        "Aspect of the Cheetah", "Aspect of the Pack",        -- E NE N NW
-        { "Aspect of the Wild", "Aspect of the Beast" },      -- W
-        "Freezing Trap", "Frost Trap",                        -- SW S
-        { "Explosive Trap", "Immolation Trap" },              -- SE
-      },
-    },
-    ROGUE = {
-      [8] = {
-        "Stealth", "Pick Pocket", "Distract", "Sap", "Detect Traps",
-        "Disarm Trap", "Pick Lock",                           -- SW S
-      },
-    },
-    PRIEST = {
-      [8] = {
-        "Shadowform", "Fear Ward", "Shackle Undead", "Mind Control",
-        "Mind Soothe",                                        -- E to W
-        "Lightwell", "Holy Nova", "Mana Burn",                -- SW S SE
-      },
-    },
-    MAGE = {
-      -- No modes: teleports top, portals left, then Slow Fall and gems.
-      [8] = {
-        { "Teleport: Stormwind", "Teleport: Orgrimmar" },     -- E
-        { "Teleport: Ironforge", "Teleport: Undercity" },     -- NE
-        { "Teleport: Darnassus", "Teleport: Thunder Bluff" }, -- N
-        { "Portal: Stormwind", "Portal: Orgrimmar" },         -- NW
-        { "Portal: Ironforge", "Portal: Undercity" },         -- W
-        { "Portal: Darnassus", "Portal: Thunder Bluff" },     -- SW
-        "Slow Fall",                                          -- S
-        { "Conjure Mana Ruby", "Conjure Mana Citrine",
-          "Conjure Mana Jade", "Conjure Mana Agate" },        -- SE
-      },
-    },
-    WARLOCK = {
-      [8] = {
-        "Summon Imp", "Summon Voidwalker", "Summon Succubus",
-        "Summon Felhunter", "Eye of Kilrogg",                 -- E to W
-        "Ritual of Summoning", "Enslave Demon",               -- SW S
-        { "Inferno", "Ritual of Doom" },                      -- SE
-      },
-    },
-    DRUID = {
-      [8] = {
-        { "Dire Bear Form", "Bear Form" }, "Cat Form",        -- E NE
-        "Moonkin Form", "Aquatic Form", "Prowl",              -- N NW W
-        "Entangling Roots", "Hibernate", "Soothe Animal",     -- SW S SE
-      },
-    },
     SHAMAN = {
+      -- G out of combat: Astral Recall south-west, the second hearthstone.
+      [7] = {
+        [6] = { "Astral Recall", "Ancestral Recall" },
+      },
       -- Cmd+G (Action Bar 8). Slots 1-8 go E, NE, N, NW, W, SW, S, SE;
       -- 9-11 are the small icons outside SE, S, SW (ring.third_outer).
       [8] = {
