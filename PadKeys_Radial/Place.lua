@@ -1,6 +1,7 @@
 -- Spells and items on their radial slots: at login, and whenever your
 -- spells, bags or gear change, each entry in `place` (Config.lua) for
--- every class (ALL) and for yours is put on its bar slot, so the wheels
+-- every class (ALL) and for yours (over ALL, slot by slot) is put on its
+-- bar slot, so the wheels
 -- always show the same layout. An item entry:
 --   { items = { name, ... } }  the first of these in your bags
 --   { use = "First Aid" }      the bag item whose use is that spell, the
@@ -28,16 +29,18 @@ local ns = PadKeys
 -- First action slot of each bar, as Edit Mode numbers them.
 local FIRST_SLOT = { 1, 61, 49, 25, 37, 145, 157, 169 }
 
--- ALL's bars, with your class's bars over them.
+-- ALL's bars, with your class's slots over them, slot by slot.
 local function wanted()
   local place = ns.config.radial.place or {}
   local _, class = UnitClass("player")
   local bars = {}
-  for bar, slots in pairs(place.ALL or {}) do
-    bars[bar] = slots
-  end
-  for bar, slots in pairs(place[class] or {}) do
-    bars[bar] = slots
+  for _, source in ipairs({ place.ALL or {}, place[class] or {} }) do
+    for bar, slots in pairs(source) do
+      bars[bar] = bars[bar] or {}
+      for i, entry in pairs(slots) do
+        bars[bar][i] = entry
+      end
+    end
   end
   return next(bars) and bars or nil
 end

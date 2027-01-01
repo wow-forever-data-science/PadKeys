@@ -39,7 +39,7 @@ error points at one part:
 | **PadKeys_Cursor** | UI cursor (windows, unit frames, buffs) and NPC dialogs (F = A, Esc = B) | PadKeys |
 | **PadKeys_Auras** | Aura highlight on the mouse wheel: your target's nameplate auras (Cmd+wheel), your debuffs (Ctrl+wheel), next and previous | PadKeys |
 | **PadKeys_Targeting** | Party/raid cycling (Ctrl+Tab), target yourself (C), the tank (Cmd+C) or set focus (Shift+C), F that attacks in combat, and ally mode (\`) where F targets the ally you face, or in a raid picks a raid frame with the mouse | PadKeys |
-| **PadKeys_Radial** | Radials: actions with consumables on an outer ring (G, by combat), Bar 8 (Cmd+G), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
+| **PadKeys_Radial** | Radials: items (G, by combat), Bar 8 (Cmd+G, yours), markers (Shift+G), main menu (Ctrl+G) | PadKeys |
 | **PadKeys_Bar** | One bar that shows the layer you hold (Cmd, Shift, Option, Ctrl) | PadKeys (SpellActivationOverlay optional, for its proc glows) |
 | **PadKeys_Fade** | Blizzard's action bars, micro menu, the PadKeys and totem bars (hidden while resting), bags, player, pet and party frames, experience and reputation bars, quest tracker and chat fade out until you need them (mouseover, a dragged spell, combat, a target, regenerating, talent points, loot, experience gained; chat fades in combat but comes back for whispers, group and raid chat and boss text); each bar is labelled with its PadKeys key (Cmd, Shift, G wheel) | PadKeys |
 | **PadKeys_Look** | Every font in the game in the theme font (Roboto Condensed), and chat windows on a black background | PadKeys |
@@ -83,7 +83,7 @@ keyboard with each layer's keys. It's also published at
 | \` | Ally mode (F targets allies, Cmd+F inspects) | | |
 | Tab / Shift+Tab | Next / previous enemy | Ctrl+F | Last target |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous group member | Cmd+F | Last hostile target |
-| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise, consumables on the outer ring; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C / Cmd+C / Shift+C | Target yourself / the tank / focus your target |
+| G (hold) | Action radial: Bar 6 in combat or with an enemy targeted, town errands while resting, Bar 7 otherwise; with Cmd: Bar 8, Shift: target markers, Ctrl: main menu | C / Cmd+C / Shift+C | Target yourself / the tank / focus your target |
 | Z | Sheathe / draw weapon | Cmd / Ctrl + wheel | Target's next aura / your next debuff (wheel up: previous) |
 | Shift+\` | UI cursor | X | Sit / stand |
 | F1 | Key map | B | Bags, with the UI cursor inside |
@@ -904,8 +904,8 @@ about a third of its size. The modifier you press with G picks the radial:
 
 | Key | Radial | In combat |
 |---|---|---|
-| G | In combat or with an enemy targeted, Action Bar 6, slots 1-8: drag spells, items and macros there. Resting in an inn or a city, the town page: Consumabuddy and town tracking. Otherwise Action Bar 7 (mount, food, buffs). Your consumables on a second ring outside (not on the town page): flick further to pick one | yes |
-| Cmd+G | Action Bar 8, slots 1-8, the same way, and slots 9-12 as small icons on a second ring outside chosen directions (`third_outer`; by default SE, S and SW): flick further to pick one. Where a direction has no outer icon, a far flick still picks the inner one | yes |
+| G | In combat or with an enemy targeted, Action Bar 6, slots 1-8: drag spells, items and macros there. Resting in an inn or a city, the town page: Consumabuddy and town tracking. Otherwise Action Bar 7 (mount, food, Hearthstone, drink, tracking). PadKeys fills Bars 6 and 7 with items | yes |
+| Cmd+G | Action Bar 8, slots 1-8, the same way (yours to fill; PadKeys places only a shaman's totems), and slots 9-12 as small icons on a second ring outside chosen directions (`third_outer`; by default SE, S and SW): flick further to pick one. Where a direction has no outer icon, a far flick still picks the inner one | yes |
 | Shift+G | Target markers on your target, skull at the top | yes |
 | Ctrl+G | Blizzard's main-menu entries, three pages | yes |
 
@@ -913,30 +913,31 @@ about a third of its size. The modifier you press with G picks the radial:
   With `title = true`, an action page's title says which bar to
   fill, e.g. "Actions · Action Bar 6", "More actions · Action Bar 7",
   "Even more actions · Action Bar 8" (from the first slots in `ring`).
-- **One wheel map for every class**: PadKeys fills Bars 6, 7 and 8
+- **One wheel map for every class on G**: PadKeys fills Bars 6 and 7
   itself (`place` in `PadKeys_Radial/Config.lua`, at login and when your
   spells, bags or gear change, out of combat), so a direction means the
   same on every character. G holds items, no class spells (`place.ALL`):
   the best one you carry goes on each slot, and with none of it at hand
-  a spell left there is taken off. Cmd+G holds your class's modes and
-  tools; a slot there can list several spells, the first you know goes
-  there, so talent spells pick themselves per tree.
+  a spell left there is taken off. A class's table goes over `ALL` slot
+  by slot (a shaman's Astral Recall).
 
-  | Dir | G in combat (Bar 6) | G out of combat (Bar 7) | Cmd+G (Bar 8) |
-  |---|---|---|---|
-  | E | Bombs and grenades | Mount (yours, by hand) | Mode 1 (stance, form, aspect, aura, demon) |
-  | NE | Trinket 1 | Food | Mode 2 |
-  | N | Escape (Free Action Potion, net), lit as a boss ability comes | Hearthstone | Mode 3 |
-  | NW | Trinket 2 | Drink | Mode 4 |
-  | W | Bandage | Tracking (gathering first) | Mode 5 |
-  | SW | Mana potion or rune, lit under 25% mana | - | Tool 1 (trap, seal, teleport) |
-  | S | Healthstone, lit red at 50% health or a heavy hit | - | Tool 2 |
-  | SE | Healing potion, lit at 35% health or a heavy hit | - | Tool 3 |
+  | Dir | G in combat (Bar 6) | G out of combat (Bar 7) |
+  |---|---|---|
+  | E | Bombs and grenades | Mount (yours, by hand) |
+  | NE | Trinket 1 | Food |
+  | N | Escape (Free Action Potion, net), lit as a boss ability comes | Hearthstone |
+  | NW | Trinket 2 | Drink |
+  | W | Bandage | Tracking (gathering first) |
+  | SW | Mana potion or rune, lit under 25% mana | Astral Recall (shamans) |
+  | S | Healthstone, lit red at 50% health or a heavy hit | - |
+  | SE | Healing potion, lit at 35% health or a heavy hit | - |
 
-  Your class spells are on your regular bars and Cmd+G. A mount from
-  your collection isn't something PadKeys can place: drag it to Bar 7
-  slot 1. The consumables ring around G still shows too, for now.
-- **Cmd+G for a shaman is all totems**: Action Bar 8: slot 1 (E) Magma,
+  A mount from your collection isn't something PadKeys can place: drag
+  it to Bar 7 slot 1.
+- **Cmd+G is yours**: Action Bar 8 is what you put there (your own
+  buffs, say); PadKeys leaves it alone, except a shaman's totems.
+- **Cmd+G for a shaman is all totems** (and Astral Recall goes on Bar
+  7 south-west): Action Bar 8: slot 1 (E) Magma,
   2 (NE) Searing, 3 (N) Totemic Projection, 4 (NW) Call of the Elements, 5
   (W) Call of the Ancestors, 6 (SW) Healing Stream, 7 (S) Strength of
   Earth, 8 (SE) Windfury; outside, 9 (SE) Grace of Air, 10 (S)
@@ -958,10 +959,11 @@ about a third of its size. The modifier you press with G picks the radial:
   macro, another main-menu entry or your professions (examples in the
   comments).
   Only G changes; Cmd, Shift and Ctrl+G always open the same radial.
-- **Two rings on G**: the action page on the inner ring, the consumables
-  on an outer ring. A short flick picks from the inner ring; past about
-  59 px (halfway between the rings, `outer_from`) from the outer one.
-  `main_outer = false` gives a single ring.
+- **One ring on G**: Bars 6 and 7 already hold G's items, so the
+  consumables outer ring is off (`main_outer = false`). With `true`, the
+  consumables show on an outer ring: a short flick picks from the inner
+  ring; past about 59 px (halfway between the rings, `outer_from`) from
+  the outer one.
 - **Action Bar 6** is Blizzard's bar 6; it can stay hidden in Edit Mode.
   The action radials show the cooldown countdown over each icon, as the
   PadKeys bar does: a spell on cooldown is dimmed with the seconds on
@@ -976,9 +978,11 @@ about a third of its size. The modifier you press with G picks the radial:
   modifier only matters on press.
 - **Z** is sheathe / draw again.
 
-### Consumables (G's outer ring)
+### Consumables (G's outer ring, off)
 
-G's **outer ring** is what's in your bags, picked for you: no
+Off by default (`main_outer = false`): Bars 6 and 7 hold G's items now,
+and the outer ring repeated them. With `main_outer = true`, G's **outer
+ring** is what's in your bags, picked for you: no
 dragging new ranks onto a bar as you level or restock. It shows one set
 in combat and another out of it:
 
@@ -1014,8 +1018,8 @@ sets and their item lists are under `items` in
 A copy of the wheels follows your mouse, but only its **lit segments**
 show: nothing is drawn until a segment's moment comes. Each one sits
 where its icon will be when you open the wheel there: the G wheel (the
-page G opens now) on the inner ring, its consumables on the outer ring,
-so you see which way to flick before you press. It hides while you
+page G opens now) on the inner ring (its consumables on the outer ring
+with `main_outer = true`), so you see which way to flick before you press. It hides while you
 turn with the right mouse button, and while a wheel is open.
 `show = "combat"` brings back the whole faint copy in combat.
 
@@ -1425,6 +1429,8 @@ is loaded.
     doesn't pop up.
 
 **Stage 13: PadKeys_Radial consumables (G's outer ring)**
+
+Only with `main_outer = true` (off by default).
 
 26. **Items**: `/padkeys apply` (5 goes back to unbound). Out of combat,
     hold G: Action Bar 7 inside, and your drink, food, Hearthstone and
@@ -1940,6 +1946,12 @@ is loaded.
     same. Still dims: type `/padkeys why` and wand again; chat names
     each reason the info dims (the mouse moves, a warning, a heavy hit,
     a cast). `/padkeys why` again stops it.
+124. **One ring on G, Cmd+G yours**: `/reload`. Hold G out of combat:
+    one ring only (food, Hearthstone, drink, tracking), no drink or
+    Hearthstone a second time further out. As a shaman: Astral Recall
+    south-west. In combat: one ring too. As any class but a shaman, drag
+    your own buffs onto Action Bar 8 slots 1-8, relog: they stay, and
+    chat names nothing on Bar 8. As a shaman the totems still place.
 123. **G holds items**: log in with a healing potion, bandages and a
     trinket on. Chat says "placed ..." with them on Bar 6; the class
     spells that were there are gone. Pull a mob: G shows the trinket
@@ -1947,14 +1959,6 @@ is loaded.
     the potion is lit. Out of combat with no target: food north-east,
     Hearthstone north, drink north-west, tracking west. Use up the last
     potion, leave combat: the slot empties.
-113. **One wheel map**: log in on each class. Chat says "placed ..." with
-    spells on Bars 6, 7 and 8. Hold G out of combat: tracking west
-    (Find Herbs for an herbalist). Target a mob: G shows your big
-    cooldown east and your interrupt north-west; the mob casts: the
-    north-west slice lights. A warrior without Death Wish gets
-    Recklessness east. Drag another spell onto Bar 6 slot 1,
-    `/padkeys save`, relog: it stays. A spell name that never places:
-    send `/run print(C_Spell.GetSpellInfo("Name"))`.
 112. **Settings beside the sketch**: Esc > Options > AddOns > PadKeys:
     one page, the screen sketch, no pages under PadKeys on the left.
     Click the Bar box (bottom middle): a panel opens left or right of it
