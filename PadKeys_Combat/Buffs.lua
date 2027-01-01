@@ -728,6 +728,17 @@ local function fits_held(item)
   return not any
 end
 
+-- Whether your class can use an item: the client data's class mask, one
+-- bit per class ID (Consumabuddy's Core:ForClass); a mage's familiar
+-- scrolls are for mages only.
+local function for_class(item)
+  if not item.classes then
+    return true
+  end
+  local _, _, class_id = UnitClass("player")
+  return not class_id or bit.band(item.classes, 2 ^ (class_id - 1)) > 0
+end
+
 -- The IDs Consumabuddy would list for `profile` at your level: per
 -- section the best TOP with a score above 0 (enchants: the best per
 -- slot), and the best health regeneration. Remembered until the
@@ -745,8 +756,8 @@ local function listed_ids(data, profile)
   local ranked = {}
   local regen
   for _, item in ipairs(data.consumables) do
-    local allowed = not item.slot or not SLOT_CLASSES[item.slot] or
-                    SLOT_CLASSES[item.slot][class]
+    local allowed = (not item.slot or not SLOT_CLASSES[item.slot] or
+                     SLOT_CLASSES[item.slot][class]) and for_class(item)
     local hp5 = item.stats and item.stats.HP5
     if allowed and item.level <= level and hp5 and
        (not regen or hp5 > regen.stats.HP5 or
@@ -806,16 +817,29 @@ local function food_score(id, spell, profile, skip)
   return not for_other_role(spell, skip) and 0 or nil
 end
 
--- How good a stone or oil is for you: its score for your profile, nil at
--- 0 or below (Wizard Oil for a warrior) or when it is for another role
--- (consumables_skip); 0 without a score.
-local function weapon_score(id, spell, profile, skip)
+-- How good a stone, oil or scroll is for you: its score for your
+-- profile, nil at 0 or below (Wizard Oil for a warrior) or when it is
+-- for another role (consumables_skip); 0 without a score.
+local function carried_score(id, spell, profile, skip)
   local item = by_id and by_id[id]
   if item and profile then
     local value = score(item, profile)
     return value > 0 and value or nil
   end
   return not for_other_role(spell, skip) and 0 or nil
+end
+
+-- A scroll: the scroll subclass, or an item named so (Classic item data
+-- files many as plain consumables). English names only.
+local function is_scroll(id, subclass_id)
+  return subclass_id == 4 or (item_name(id) or ""):find("^Scroll of") ~= nil
+end
+
+-- Whether you can use a listed item yet: your level and class; an item
+-- Consumabuddy doesn't list counts.
+local function usable_now(id)
+  local item = by_id and by_id[id]
+  return not item or (item.level <= UnitLevel("player") and for_class(item))
 end
 
 -- Each consumable in your bags (once per item) whose buff you don't have,
@@ -825,7 +849,10 @@ end
 -- cat or a caster, but still feeds you). Stones and oils too: a weapon
 -- holds one at a time, so the best one you carry that fits a bare weapon
 -- shows, not the best 5 there are (a Minor Wizard Oil when Consumabuddy
--- ranks stones you don't carry above it).
+-- ranks stones you don't carry above it). Scrolls too, per buff: ranks
+-- of one scroll don't stack, and Consumabuddy ranks every scroll, rank
+-- and familiar in one section ("Scrolls and other"), so its best 5 are
+-- mostly scrolls you don't carry.
 local function consumable_rows(rows)
   if not cfg.consumables or not buffs_of("player") then
     return
@@ -842,6 +869,7 @@ local function consumable_rows(rows)
   local seen, counts, found = {}, {}, {}
   local fed_listed, fed_best, fed_best_score = false, nil, nil
   local weapon_best, weapon_best_score, weapon_best_slot
+  local scroll_best = {}
   for bag = 0, NUM_BAG_SLOTS or 4 do
     for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
       local id = C_Container.GetContainerItemID(bag, slot)
@@ -854,14 +882,22 @@ local function consumable_rows(rows)
           local wanted
           if class_id == 0 and not ignored[item_name(id) or ""] then
             local kind, buff, spell = consumable_kind(id, subclass_id)
-            if kind == "buff" then
+            if kind == "buff" and is_scroll(id, subclass_id) then
+              -- Picked after the loop: the best one you carry per buff.
+              local value = not has_buff(buff, spell) and usable_now(id) and
+                            carried_score(id, spell, profile, skip)
+              local best = scroll_best[buff or id]
+              if value and (not best or value > best.score) then
+                scroll_best[buff or id] = { id = id, score = value }
+              end
+            elseif kind == "buff" then
               wanted = not has_buff(buff, spell)
             elseif kind == "food" then
               wanted = not has_buff(spell_name(WELL_FED) or "Well Fed", WELL_FED)
             elseif kind == "weapon" then
               -- Picked after the loop: the best one you carry.
               local bare = bare_weapon_slot(by_id and by_id[id] and by_id[id].weapons)
-              local value = bare and weapon_score(id, spell, profile, skip)
+              local value = bare and carried_score(id, spell, profile, skip)
               if value and (not weapon_best_score or value > weapon_best_score) then
                 weapon_best, weapon_best_score, weapon_best_slot = id, value, bare
               end
@@ -886,6 +922,15 @@ local function consumable_rows(rows)
   if fed_best and not fed_listed then
     local icon = item_icon_class(fed_best)
     found[#found + 1] = { id = fed_best, icon = icon }
+  end
+  local scrolls = {}
+  for key, best in pairs(scroll_best) do
+    scrolls[#scrolls + 1] = { key = tostring(key), id = best.id }
+  end
+  table.sort(scrolls, function(a, b) return a.key < b.key end)
+  for _, scroll in ipairs(scrolls) do
+    local icon = item_icon_class(scroll.id)
+    found[#found + 1] = { id = scroll.id, icon = icon }
   end
   if weapon_best then
     local icon = item_icon_class(weapon_best)
@@ -1587,8 +1632,8 @@ events:SetScript("OnEvent", function(_, event, unit)
   end
 end)
 
--- /pkstones: each stone or oil in your bags, and why the bar shows it or
--- not.
+-- /pkstones: each stone, oil or scroll in your bags, and why the bar
+-- shows it or not.
 SLASH_PADKEYSSTONES1 = "/pkstones"
 SlashCmdList.PADKEYSSTONES = function()
   for _, slot in ipairs(SLOTS) do
@@ -1612,17 +1657,23 @@ SlashCmdList.PADKEYSSTONES = function()
       if id and not seen[id] then
         seen[id] = true
         local _, class_id, subclass_id = item_icon_class(id)
-        local kind, spell
+        local kind, buff, spell
         if class_id == 0 then
-          kind, _, spell = consumable_kind(id, subclass_id)
+          kind, buff, spell = consumable_kind(id, subclass_id)
         end
         local item = by_id and by_id[id]
-        if kind == "weapon" or (item and item.weapons) then
+        if kind == "buff" and is_scroll(id, subclass_id) then
+          ns.say(format("%s (%d): scroll, buff %s on %s, usable %s, score %s",
+                        item_name(id) or "?", id, tostring(buff),
+                        tostring(has_buff(buff, spell)), tostring(usable_now(id)),
+                        tostring(carried_score(id, spell, profile,
+                          (cfg.consumables_skip or {})[ns.is_healer() and "healer" or "other"]))))
+        elseif kind == "weapon" or (item and item.weapons) then
           local slot = bare_weapon_slot(item and item.weapons)
           ns.say(format("%s (%d): kind %s, bare weapon it fits %s, score %s",
                         item_name(id) or "?", id, tostring(kind),
                         slot and slot.name or "none",
-                        tostring(weapon_score(id, spell, profile,
+                        tostring(carried_score(id, spell, profile,
                           (cfg.consumables_skip or {})[ns.is_healer() and "healer" or "other"]))))
         end
       end

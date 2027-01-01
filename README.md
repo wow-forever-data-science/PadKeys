@@ -468,9 +468,10 @@ combat (`fade_in`).
   sharpening stones on blades, weightstones on blunt weapons), a rogue's
   poison on its weapon (`poison_main`, `poison_off`), the pet is called,
   revived or healed. Hover for its name and who is missing it.
-- **`/pkstones`** lists each stone or oil in your bags and why it shows or
-  not: your weapons' subclass and enchant, your profile, whether it
-  fits a bare weapon, and its score for you (nil: not for you).
+- **`/pkstones`** lists each stone, oil or scroll in your bags and why it
+  shows or not: your weapons' subclass and enchant, your profile, whether
+  it fits a bare weapon (stones, oils), whether its buff is on you and
+  you can use it yet (scrolls), and its score for you (nil: not for you).
 - **Consumables that are for you** only, as Consumabuddy lists them:
   among the best 5 of their section for your stat-value profile and
   level. Flagged as a healer (`role` in `PadKeys/Config.lua`, or your
@@ -478,7 +479,10 @@ combat (`fade_in`).
   with the most points. Stones and oils are the exception: a weapon holds
   one at a time, so the best one you carry that fits a bare weapon shows
   (score above 0), even when Consumabuddy ranks 5 you don't carry above
-  it. The best Troll's Blood Elixir you can use always counts as for you
+  it. Scrolls too: the best one you carry per buff (ranks of one scroll
+  don't stack), score above 0, your level and class (a mage's familiar
+  scrolls for mages only); Consumabuddy ranks every scroll in one section
+  with other items, so its best 5 are mostly ones you don't carry. The best Troll's Blood Elixir you can use always counts as for you
   (health regeneration has no stat value), as in Consumabuddy. Needs
   Consumabuddy loaded (`stat_values`); items
   it doesn't list, or without it, go by the words in `consumables_skip`
@@ -1685,6 +1689,12 @@ is loaded.
     only a Minor Wizard Oil, out of combat: the oil shows. Add a
     weightstone that fits the weapon: only the weightstone shows. If the
     oil doesn't show, send the `/pkstones` lines.
+    Scrolls you carry: as a warrior away from a city, out of combat, carry a Scroll of
+    Stamina and a Scroll of Stamina II (at level 20 or more) and a Scroll
+    of Agility: Stamina II and Agility show, not Stamina I. Read Stamina
+    II: it goes, Stamina I does not come back. As a non-mage, a familiar
+    scroll never shows. If a scroll doesn't show, send the `/pkstones`
+    lines (score nil: not for you).
 
 68. **Cmd+G outer ring (totems)**: as a shaman, put Windfury in
     Action Bar 8 slot 8 and Grace of Air in slot 9. Hold Cmd+G: Windfury

@@ -76,7 +76,8 @@ ns.config.combat.buffs = {
   -- a healer (PadKeys/Config.lua role, or your group role): your class's
   -- healing profile; otherwise the profile of your talent tree with the
   -- most points. Stones and oils: a weapon holds one, so the best one you
-  -- carry that fits a bare weapon (score above 0), and the
+  -- carry that fits a bare weapon (score above 0). Scrolls: the best one
+  -- you carry per buff (score above 0, your level and class). And the
   -- best Troll's Blood Elixir always (no stat value, but it stacks with
   -- the other elixirs). Food is the exception: without a food that is for you,
   -- the best other Well Fed food you carry shows (Stamina food is worth 0
