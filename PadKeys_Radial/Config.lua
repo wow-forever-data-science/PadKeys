@@ -280,9 +280,10 @@ ns.config.radial = {
 
   -- A faint copy of the wheels that follows the mouse (Ghost.lua): each
   -- page in `rings` as a ring of small icons around the cursor, the first
-  -- inside ("main" is whatever G opens now). The G ring sits where the G
-  -- wheel's icons will. Lit segments (below) show at full strength with a
-  -- white frame in a dark edge, so they stand out over the map and bags.
+  -- inside ("main" is whatever G opens now). "items" shows only with
+  -- ring.main_outer on. The G ring sits where the G wheel's icons will.
+  -- Lit segments (below) show at full strength with a white frame in a
+  -- dark edge, so they stand out over the map and bags.
   ghost = {
     enabled = true,
     rings = { "main", "items" },

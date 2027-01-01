@@ -1019,7 +1019,7 @@ A copy of the wheels follows your mouse, but only its **lit segments**
 show: nothing is drawn until a segment's moment comes. Each one sits
 where its icon will be when you open the wheel there: the G wheel (the
 page G opens now) on the inner ring (its consumables on the outer ring
-with `main_outer = true`), so you see which way to flick before you press. It hides while you
+only with `main_outer = true`, so a potion never shows twice), so you see which way to flick before you press. It hides while you
 turn with the right mouse button, and while a wheel is open.
 `show = "combat"` brings back the whole faint copy in combat.
 
@@ -1946,6 +1946,10 @@ Only with `main_outer = true` (off by default).
     same. Still dims: type `/padkeys why` and wand again; chat names
     each reason the info dims (the mouse moves, a warning, a heavy hit,
     a cast). `/padkeys why` again stops it.
+125. **Potions at the mouse once**: in combat with a healing and a mana
+    potion, drop under 35% health and 25% mana: one healing potion
+    lower right and one mana potion lower left at the mouse, not two
+    each. Both on cooldown: still one each, with the seconds.
 124. **One ring on G, Cmd+G yours**: `/reload`. Hold G out of combat:
     one ring only (food, Hearthstone, drink, tracking), no drink or
     Hearthstone a second time further out. As a shaman: Astral Recall
