@@ -19,10 +19,12 @@
 -- fight waits for its end. While you hold something on the cursor (a
 -- spell you are dragging) nothing is placed, so it is never dropped.
 --
--- /padkeys save keeps your own changes to these slots for your class and
--- talent tree (PadKeysDB.places): a slot gets the spell you put there,
--- or is left alone if you put anything else there or emptied it.
--- /padkeys reset drops them.
+-- Your own changes are kept (PadKeysDB.places, per class and talent
+-- tree): drag a spell, item or macro onto one of these slots, or clear
+-- it, and PadKeys leaves it so from then on; a spell you put there keeps
+-- its place (a new rank goes there too). No command needed; chat says
+-- "kept". /padkeys save does the same for every slot at once, and
+-- /padkeys reset drops them all: back to Config.lua.
 
 local ns = PadKeys
 
@@ -176,6 +178,93 @@ local function place_item(slot, entry, by_name, ids, placed, bar, i)
   end
 end
 
+-- The spell's name on an action slot, or nil for anything else.
+local function spell_on(slot)
+  local kind, id = GetActionInfo(slot)
+  if kind == "spell" and id then
+    return C_Spell.GetSpellName(id)
+  end
+  return nil
+end
+
+-- --- Your hand changes -------------------------------------------------------
+
+-- What each slot PadKeys fills held after its last placing, as
+-- "kind:id". A slot that changes from that, to something PadKeys would
+-- not put there, was changed by you. A better potion in your bags
+-- doesn't change the slot (the old one stays until PadKeys swaps it).
+local last = {}
+-- Action slot -> { bar, i, entry } for every slot PadKeys fills.
+local managed = {}
+
+local function slot_key(slot)
+  local kind, id = GetActionInfo(slot)
+  return kind and (kind .. ":" .. tostring(id)) or "empty"
+end
+
+local function remember_slots(bars)
+  wipe(managed)
+  for bar, slots in pairs(bars) do
+    local first = FIRST_SLOT[bar]
+    for i, entry in pairs(first and slots or {}) do
+      local slot = first + i - 1
+      managed[slot] = { bar = bar, i = i, entry = entry }
+      last[slot] = slot_key(slot)
+    end
+  end
+end
+
+-- Whether `slot` holds what `entry` (Config.lua's) puts there now; with
+-- `with_own`, your kept change for the slot counts instead.
+local function as_placed(slot, entry, with_own)
+  local m = managed[slot]
+  if with_own and m then
+    local own = spell_for(m.bar, m.i, nil)
+    if own ~= nil then
+      entry = own -- a spell name, or false: leave it
+    end
+  end
+  if entry == false then
+    return false
+  end
+  if is_item_entry(entry) then
+    local by_name, ids = bag_items()
+    local id = item_for(entry, by_name, ids)
+    if id then
+      return holds(slot, id, "item")
+    end
+    return GetActionInfo(slot) == nil
+  end
+  local id = known_id(resolve(entry) or "")
+  return id ~= nil and holds(slot, id)
+end
+
+-- ACTIONBAR_SLOT_CHANGED on a slot PadKeys fills: keep a change you made.
+local function slot_changed(slot)
+  local m = managed[slot]
+  if not m or not last[slot] then
+    return
+  end
+  local now = slot_key(slot)
+  if now == last[slot] then
+    return
+  end
+  last[slot] = now
+  if as_placed(slot, m.entry, true) then
+    return
+  end
+  local id = ns.spec()
+  ns.db.places = ns.db.places or {}
+  ns.db.places[id] = ns.db.places[id] or {}
+  local own = ns.db.places[id]
+  own[m.bar] = own[m.bar] or {}
+  local spell = spell_on(slot)
+  own[m.bar][m.i] = spell or false
+  print(format("|cffffffffPadKeys|r: kept your Bar %d slot %d (%s). " ..
+               "/padkeys reset gives it back to PadKeys.", m.bar, m.i,
+               spell or (now == "empty" and "empty" or "your item or macro")))
+end
+
 local pending = false
 
 local function place_all()
@@ -197,11 +286,14 @@ local function place_all()
     local first = FIRST_SLOT[bar]
     for i, name in pairs(first and slots or {}) do
       local slot = first + i - 1
-      if is_item_entry(name) then
+      local own = spell_for(bar, i, nil)
+      if own ~= nil then
+        name = resolve(own) -- your own: a spell, or false (leave it)
+      elseif is_item_entry(name) then
         place_item(slot, name, by_name, ids, placed, bar, i)
         name = nil
       else
-        name = resolve(spell_for(bar, i, name))
+        name = resolve(name)
       end
       local id = name and known_id(name)
       if id and not holds(slot, id) then
@@ -215,16 +307,9 @@ local function place_all()
   if #placed > 0 then
     print("|cffffffffPadKeys|r: placed " .. table.concat(placed, ", "))
   end
+  remember_slots(bars)
 end
 
--- The spell's name on an action slot, or nil for anything else.
-local function spell_on(slot)
-  local kind, id = GetActionInfo(slot)
-  if kind == "spell" and id then
-    return C_Spell.GetSpellName(id)
-  end
-  return nil
-end
 
 -- /padkeys save: each listed slot that differs from Config.lua. A spell
 -- of yours is kept; anything else (an item, a macro, empty) leaves the
@@ -235,17 +320,23 @@ local function save(id)
   for bar, slots in pairs(bars) do
     local first = FIRST_SLOT[bar]
     for i, entry in pairs(first and slots or {}) do
+      local slot = first + i - 1
+      local mine, name
       if is_item_entry(entry) then
-        entry = nil -- items aren't saved; they follow your bags
-      end
-      local now = entry and spell_on(first + i - 1)
-      local want = resolve(entry)
-      local name = shown(entry)
-      local mine
-      if now and now ~= want then
-        mine = now
-      elseif not now and want and known_id(want) then
-        mine = false
+        -- An item slot: yours when it holds anything but PadKeys' pick.
+        name = "an item"
+        if not as_placed(slot, entry) then
+          mine = spell_on(slot) or false
+        end
+      else
+        local now = spell_on(slot)
+        local want = resolve(entry)
+        name = shown(entry)
+        if now and now ~= want then
+          mine = now
+        elseif not now and want and known_id(want) then
+          mine = false
+        end
       end
       if mine ~= nil then
         own[bar] = own[bar] or {}
@@ -281,7 +372,14 @@ for _, event in ipairs({
 }) do
   pcall(frame.RegisterEvent, frame, event)
 end
-frame:SetScript("OnEvent", function(_, event)
+frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
+frame:SetScript("OnEvent", function(_, event, slot)
+  if event == "ACTIONBAR_SLOT_CHANGED" then
+    if slot and slot > 0 then
+      slot_changed(slot)
+    end
+    return
+  end
   if event == "PLAYER_REGEN_ENABLED" and not pending then
     return
   end
