@@ -1,6 +1,7 @@
 -- A faint copy of the wheels that follows the mouse: each configured page
 -- as a ring of small icons around the cursor (Config.lua, `ghost`; by
--- default the G wheel inside, its consumables outside). The G ring sits
+-- default the G wheel inside, its consumables outside when G has its
+-- outer ring, ring.main_outer). The G ring sits
 -- exactly where the G wheel's icons will when you press G there, so a
 -- glance tells you which way to flick. A lit segment (Lights.lua) shows
 -- at full strength with a white frame in a dark edge; the rest stay faint, or with
@@ -105,7 +106,16 @@ local function set_cooldown(cooldown, duration, cooling)
   end
 end
 
-for r, page in ipairs(c.rings or { "actions" }) do
+-- The consumables ring only with G's outer ring on (ring.main_outer):
+-- without it, Bars 6 and 7 hold the same potions, and they lit twice.
+local pages = {}
+for _, page in ipairs(c.rings or { "actions" }) do
+  if page ~= "items" or config.ring.main_outer then
+    pages[#pages + 1] = page
+  end
+end
+
+for r, page in ipairs(pages) do
   local ring = { page = page, icons = {} }
   local radius_scale = 1 + (r - 1) * ((c.spacing or config.outer_spacing or 1.6) - 1)
   for i = 1, ns.wheel_segments do
